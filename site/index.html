@@ -93,7 +93,7 @@
         <div id="card" role="group" aria-label="Dedication" hidden></div>
         <div id="wait">
           <div class="big">R45</div>
-          <p id="waitText">Loading 300 parts of a full-size motorcycle</p>
+          <p id="waitText">Loading 328 parts of a full-size motorcycle</p>
           <div id="bar"><i></i></div>
         </div>
       </main>
@@ -164,6 +164,54 @@
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
     </script>
-    <script type="module" src="app.js"></script>
+    <script>
+      // Loading can stall if a file goes missing on the way. Then the page fetches its files afresh and tries again, once, by itself.
+      // After that it says so. app.js reports progress through loading(): 0 to 1 while the model arrives, 2 when the bike is ready.
+      (() => {
+        const files = 'app viewer studio scene motion engine-voice content garage gift unpack vendor/three.module.min'.split(' ');
+        let timer,
+          tried = true,
+          over = false;
+        try {
+          tried = sessionStorage.getItem('r45-again') === '1';
+          sessionStorage.setItem('r45-again', tried ? '1' : '0');
+        } catch {} // without storage there is no telling, so it doesn't reload by itself
+        const again = async () => {
+          document.getElementById('waitText').textContent = 'Fetching the missing pieces';
+          await Promise.allSettled(files.map(f => fetch(f + '.js', { cache: 'reload' })));
+          location.reload();
+        };
+        const stuck = () => {
+          if (over) return;
+          over = true;
+          clearTimeout(timer);
+          if (!tried) {
+            sessionStorage.setItem('r45-again', '1');
+            return again();
+          }
+          const b = document.createElement('button');
+          b.className = 'solid go';
+          b.textContent = 'Try again';
+          b.onclick = () => {
+            b.remove();
+            again();
+          };
+          document.getElementById('waitText').textContent = "Part of the page didn't arrive. Check your connection.";
+          document.getElementById('bar').after(b);
+        };
+        window.loading = f => {
+          clearTimeout(timer);
+          if (f === 2) {
+            over = true;
+            try {
+              sessionStorage.removeItem('r45-again');
+            } catch {}
+          } else if (f < 1) timer = setTimeout(stuck, 20000);
+        };
+        window.stalled = stuck;
+        window.loading(0);
+      })();
+    </script>
+    <script type="module" src="app.js" onerror="stalled()"></script>
   </body>
 </html>

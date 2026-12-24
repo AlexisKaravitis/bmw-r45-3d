@@ -64,6 +64,7 @@ More: `docs/ARCHITECTURE.md`, `docs/SOUND.md`, `docs/CAD.md`, `docs/RECIPES.md`.
 - **The old sound was a loop played faster:** it shifts every tone, and no engine does that. Change the model, not the playback speed.
 - **Sound filters depended on the sample rate:** use `K()` in `Voice` for any one-pole filter. Tune at 48 kHz.
 - **A pure tone when testing at steady revs:** real recordings wander. Compare engine orders as well as third octaves.
+- **The loading screen once hung without a word:** a script failed to arrive and nothing noticed. The small script at the end of `index.html` now retries once and then says so. Add new modules to its `files` list.
 - **Browsers start sound only after a press:** `hum()` must run inside a click or key handler.
 
 ## Claude artifact

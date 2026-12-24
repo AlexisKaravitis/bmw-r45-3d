@@ -77,7 +77,11 @@ $('help').onclick = () => {
 };
 
 try {
-  view = await createViewer(canvas, f => ($('bar').firstChild.style.width = f * 100 + '%'));
+  view = await createViewer(canvas, f => {
+    $('bar').firstChild.style.width = f * 100 + '%';
+    window.loading?.(f);
+  });
+  window.loading?.(2);
 } catch (e) {
   console.error(e);
   $('waitText').textContent = /WebGL/i.test(e.message)

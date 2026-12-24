@@ -44,6 +44,19 @@ async def main():
             await g.route(re.compile(r'gift-view'), lambda r: r.continue_()); host = url.replace('127.0.0.1', 'r45.localhost'); await g.goto(host); await g.wait_for_function('window.r45 && document.querySelector("#card h2")', timeout=180000)
             check('the dedication opens first, as plain text', await g.inner_text('#card h2') == '<b>Name</b>' and not await g.evaluate('document.querySelectorAll("#card b").length')); await ctx.close()
 
+            # a file that goes missing on the way
+            hits = []
+            async def lose(r):
+                hits.append(1); await (r.fulfill(status=404, body='') if len(hits) == 1 else r.continue_())
+            ctx = await b.new_context(viewport=dict(width=1000, height=700)); g = await ctx.new_page(); await g.route('**/scene.js', lose); await g.goto(url)
+            try: await g.wait_for_function('window.r45', timeout=120000); back = True
+            except Exception: back = False
+            check('it recovers by itself when a file goes missing', back and len(hits) > 1, len(hits)); await ctx.close()
+            ctx = await b.new_context(viewport=dict(width=1000, height=700)); g = await ctx.new_page(); await g.route('**/scene.js', lambda r: r.fulfill(status=404, body='')); await g.goto(url)
+            try: await g.wait_for_selector('#wait button', timeout=60000); said = await g.inner_text('#waitText')
+            except Exception: said = ''
+            check('and says so when it can\'t', 'arrive' in said, said); await ctx.close()
+
             g = await open_page(b, url, size=(390, 844)); check('it fits a phone', await g.evaluate('document.documentElement.scrollWidth') <= 390); await g.context.close()
         await b.close()
     print('\nall well' if not fails else f'\n{fails} failed'); sys.exit(bool(fails))
