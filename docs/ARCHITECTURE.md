@@ -10,7 +10,7 @@ cad/R45_reference_model.step.zip
 site/model.json   part list: name, file, title, group, box, colours, sizes with their source
 site/model.txt    meshes and edge lines: gzip written as base64 text
         |  site/unpack.js
-one three.js mesh per part and colour, 328 parts, 574,214 triangles
+one three.js mesh per part and colour, 363 parts, 613,852 triangles
 ```
 
 `model.txt` is text because some hosts, Claude artifacts among them, don't serve binary files.

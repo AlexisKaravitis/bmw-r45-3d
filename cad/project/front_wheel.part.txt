@@ -15,7 +15,7 @@ part "Front wheel" {
   let step_a = 360 deg / spokes
   // Lattice: each main spoke sends out two thin ones, which cross their neighbours on the way to the rim
   sketch spoke_plan on yz(-20 mm) {
-    radial = slot(from: [38 mm, 0], to: [r - 13 mm, 0], width: spoke_w, end_width: 7.5 mm)
+    radial = slot(from: [44 mm, 0], to: [r - 13 mm, 0], width: spoke_w, end_width: 7.5 mm)
     slant = slot(from: [branch_r, 0], to: [(r - 13 mm) * cos(0.72 * step_a), (r - 13 mm) * sin(0.72 * step_a)], width: 6.5 mm)
     outline = spin(radial + slant + mirror(slant, across: x), count: spokes)
   }
@@ -26,13 +26,16 @@ part "Front wheel" {
   // Rim, turned about the axle (local X)
   sketch rim_plan on xy { outline = polygon([[-h - 6 mm, r - 4 mm], [-h - 6 mm, r + 12 mm], [-h - 2 mm, r + 14 mm], [-h, r + 11 mm], [-h, r], [-h * 0.6, r - 1 mm], [-h * 0.42, r - 10.5 mm], [h * 0.42, r - 10.5 mm], [h * 0.6, r - 1 mm], [h, r], [h, r + 11 mm], [h + 2 mm, r + 14 mm], [h + 6 mm, r + 12 mm], [h + 6 mm, r - 4 mm], [h * 0.78, r - 7 mm], [h * 0.56, r - 15.5 mm], [-h * 0.56, r - 15.5 mm], [-h * 0.78, r - 7 mm]]) }
   rim = revolve(rim_plan, axis: x)
-  // Hub with its brake disc flange
-  param hub_d = 86 mm in 70..110 mm "Estimated: hub diameter"
-  sketch hub_plan on yz(-38 mm) { hub = circle(d: hub_d) }
+  // Hub: a barrel between the spokes, and a slim end on the left that the disc carrier slips over
+  param hub_d = 100 mm in 90..110 mm "Estimated: from photos, +/- 6 mm: hub barrel"
+  sketch barrel_plan on yz(-17 mm) { barrel = circle(d: hub_d) }
+  barrel = extrude(barrel_plan, 34.1 mm)
+  sketch hub_plan on yz(-38 mm) { hub = circle(d: 62 mm) }
   hub = extrude(hub_plan, 76 mm)
-  hub_edge = chamfer(edges(hub.start), 5 mm)
-  sketch flange_plan on yz(37 mm) { flange = circle(d: 124 mm) }
-  flange = extrude(flange_plan, 9 mm)
+  hub_edge = chamfer(edges(hub.start), 3 mm)
+  // Five bolts go right through and hold the disc carrier
+  sketch bolt_plan on yz { holes = spin(circle(d: 8.5 mm, center: [40 mm, 0]), count: 5) }
+  bolt_holes = cut(bolt_plan)
   // Bearing seats and axle bore
   bearing_r = cut(along: [[-60 mm, 0, 0], [-22 mm, 0, 0]], d: 47 mm)
   bearing_l = cut(along: [[24 mm, 0, 0], [60 mm, 0, 0]], d: 47 mm)

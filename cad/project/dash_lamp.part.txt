@@ -1,0 +1,14 @@
+partdown 3
+part "Indicator tell-tale" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#17865a"
+  bought
+  designation "Green lens, one for each side"
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  // Left lens; the right one is its mirror image
+  frame face = place(origin: [0 mm, -321.574 mm, top_z - 44.282 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch plan on face { lens = polygon([[5 mm, -47 mm], [31 mm, -47 mm], [20.5 mm, -30 mm], [5 mm, -30 mm]], corner: 2 mm) }
+  lens = extrude(plan, 5.6 mm)
+  lens_edge = chamfer(edges(lens.end, lens.sides), 0.8 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

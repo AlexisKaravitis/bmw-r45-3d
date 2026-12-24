@@ -24,7 +24,7 @@ Before you say something works: run `npm test`, run the page test if you touched
 | `site/app.js` | The interface: tabs, panels, tour, keyboard, sound control, storage, dedication, main loop (`tick`, `loop`) |
 | `site/viewer.js` | The 3D view: finishes, springs, chain, cameras, picking, cutting, photo |
 | `site/studio.js` | Light: reflections, tone mapping, smooth normals, and the picture that refines at rest |
-| `site/scene.js` | Lamps, plate, badge, dials, tyre walls, road, weather, mirrors |
+| `site/scene.js` | Lamps, plate, badge, dash, brake hose, tyre walls, road, weather, mirrors |
 | `site/motion.js` | `pose()` (where every group of parts is), valve lift, `Drive` (engine, clutch, gears, road) |
 | `site/engine-voice.js` | The sound model: `Voice` (engine) and `Ears` (listener). See `docs/SOUND.md` |
 | `site/sound-worklet.js` | Runs the sound on the audio thread |

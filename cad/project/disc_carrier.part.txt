@@ -1,0 +1,25 @@
+partdown 3
+part "Brake disc carrier" {
+  material "Cast aluminium AlSi7Mg" (density: 2680 kg/m3)
+  color "#1d1e20"
+  made by cast then machine then coat
+  or made by machine, material "6061-T6"
+  param rim_r = 86 mm in 82..90 mm "Estimated: from photos, +/- 2 mm: outer radius of the flange behind the disc"
+  param depth = 28.8 mm in 20..34 mm "Estimated: from the hub to the disc"
+  // Deep dish, turned about the axle (local X), bolted to the hub at the bottom
+  sketch half on xy { outline = polygon([[46.1 mm - depth, 32.4 mm], [46.1 mm - depth, 50.5 mm], [21.5 mm, 60 mm], [29 mm, 69.5 mm], [37 mm, 74.5 mm], [41.2 mm, 75.5 mm], [41.2 mm, rim_r], [46.1 mm, rim_r], [46.1 mm, 72 mm], [39.5 mm, 70.6 mm], [32 mm, 65.8 mm], [25.8 mm, 57.5 mm], [23.3 mm, 49 mm], [23.3 mm, 32.4 mm]], corner: [0, 2 mm, 8 mm, 8 mm, 4 mm, 1 mm, 0.8 mm, 0.6 mm, 0, 4 mm, 8 mm, 6 mm, 2 mm, 0]) }
+  dish = revolve(half, axis: x)
+  // Ten ribs inside the dish
+  sketch rib_plan on xy { rib = polygon([[22 mm, 47.5 mm], [22 mm, 56 mm], [31 mm, 67 mm], [38.5 mm, 72 mm], [38.5 mm, 69 mm], [31 mm, 59 mm]]) }
+  rib_1 = extrude(rib_plan, 2.6 mm, both: true)
+  ribs = spin(rib_1, count: 10, about: x)
+  // Lugs round the rivets
+  sketch lug_plan on yz(36.6 mm) { lugs = spin(rect(9 mm, 14 mm, center: [79.4 mm, 0], corner: 2 mm), count: 10) }
+  lugs = extrude(lug_plan, 5 mm)
+  sketch rivet_plan on yz(30 mm) { holes = spin(circle(d: 6.1 mm, center: [80 mm, 0]), count: 10) }
+  rivet_holes = cut(rivet_plan)
+  sketch bolt_plan on yz(30 mm) { holes = spin(circle(d: 8.5 mm, center: [40 mm, 0]), count: 5) }
+  bolt_holes = cut(bolt_plan)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_seats = spin(place(origin: [23.3 mm, 40 mm, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 5, about: x)
+}

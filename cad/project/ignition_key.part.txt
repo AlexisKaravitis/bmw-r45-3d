@@ -1,0 +1,15 @@
+partdown 3
+part "Ignition key" {
+  material "360 brass"
+  color "#c9cccf"
+  made by stamp then mill then coat
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  // Blade in the lock, seen on edge by the rider; the bow stands up out of the dash
+  sketch plan on yz(-1.1 mm) {
+    blade = turn(rect(18 mm, 7.6 mm, center: [3 mm, 0]), 44.063 deg)
+    bow = turn(rect(20 mm, 22 mm, center: [21 mm, 0], corner: 7 mm) - circle(d: 5 mm, center: [26 mm, 0]), 44.063 deg)
+    outline = move(blade + bow, by: [-295.403 mm, 1014.428 mm])
+  }
+  key = extrude(plan, 2.2 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

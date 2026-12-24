@@ -1,0 +1,16 @@
+partdown 3
+part "Ignition lock" {
+  material "Steel, chromed" (density: 7850 kg/m3)
+  color "#c9cccf"
+  bought
+  designation "Lock barrel"
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  frame back = place(origin: [0 mm, -303.307 mm, top_z - 73.222 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch plan on back { barrel = circle(d: 18.4 mm) }
+  barrel = extrude(plan, 18.6 mm)
+  barrel_edge = chamfer(edges(barrel.end, barrel.sides), 1.2 mm)
+  frame front = place(origin: [0 mm, -289.941 mm, top_z - 60.287 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch slot_plan on front { key_slot = rect(2.6 mm, 8.6 mm) }
+  key_slot = cut(slot_plan, depth: 14 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

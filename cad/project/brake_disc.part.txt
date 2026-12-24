@@ -7,18 +7,18 @@ part "Front brake disc" {
   param disc_d = 260 mm in 255..265 mm "Published: disc diameter"
   param thick = 5 mm in 4.6..5.5 mm "Estimated: thickness; 4.6 is the published minimum"
   // Local X is the axle; the disc sits on the left of the wheel
+  // Holes counted and measured in the factory photo: 40 columns of two, 9 degrees apart, on four circles
   sketch plan on yz(46.2 mm) {
-    ring = circle(d: disc_d) - circle(d: 164 mm)
-    holes = spin(circle(d: 6 mm, center: [96 mm, 0]) + circle(d: 6 mm, center: [108 mm * cos(7 deg), 108 mm * sin(7 deg)]) + circle(d: 6 mm, center: [120 mm * cos(14 deg), 120 mm * sin(14 deg)]), count: 18)
-    outline = ring - holes
+    ring = circle(d: disc_d) - circle(d: 144 mm)
+    pair_a = circle(d: 7 mm, center: [97.5 mm, 0]) + circle(d: 7 mm, center: [112 mm, 0])
+    pair_b = circle(d: 7 mm, center: [105 mm * cos(9 deg), 105 mm * sin(9 deg)]) + circle(d: 7 mm, center: [119.5 mm * cos(9 deg), 119.5 mm * sin(9 deg)])
+    outline = ring - spin(pair_a + pair_b, count: 20)
   }
   ring = extrude(plan, thick)
-  // Carrier, bolted to the hub flange
-  sketch carrier_plan on yz(46.8 mm) { hat = circle(d: 168 mm) - circle(d: 52 mm) - spin(circle(d: 20 mm, center: [70 mm, 0]), count: 9) }
-  carrier = extrude(carrier_plan, 3.4 mm)
-  sketch bolt_plan on yz(50 mm) { heads = repeat(ngon(6, across: 13 mm), at: ring(center: [0, 0], d: 100 mm, count: 6)) }
-  bolts = extrude(bolt_plan, 6 mm)
-  color carrier "#2b2d30"
-  color bolts "#8f9396"
+  // Ten rivets hold it to the carrier
+  sketch rivet_plan on yz(38 mm) { rivets = spin(circle(d: 6 mm, center: [80 mm, 0]), count: 10) }
+  rivets = extrude(rivet_plan, 14 mm)
+  sketch rivet_head_plan on yz(51.1 mm) { heads = spin(circle(d: 9 mm, center: [80 mm, 0]), count: 10) }
+  rivet_heads = extrude(rivet_head_plan, 1.4 mm)
   frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

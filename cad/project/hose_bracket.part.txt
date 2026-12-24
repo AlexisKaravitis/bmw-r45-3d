@@ -1,0 +1,17 @@
+partdown 3
+part "Brake hose bracket" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by laser then bend then coat
+  // Riveted to the side of the mudguard; the hose ends here and the steel pipe starts
+  sketch plate_plan on yz(53.7 mm) { plate = rect(24 mm, 46 mm, center: [-430 mm, 523 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 2.2 mm)
+  sketch tab_plan on xy(500 mm) { tab = rect(22 mm, 24 mm, center: [64.6 mm, -430 mm], corner: 4 mm) - circle(d: 10.4 mm, center: [64 mm, -430 mm]) }
+  tab = extrude(tab_plan, 2.4 mm)
+  // End fitting of the hose, held by the tab
+  sketch end_plan on xy(499.6 mm) { end = circle(d: 10 mm, center: [64 mm, -430 mm]) }
+  end_piece = extrude(end_plan, 22 mm)
+  sketch collar_plan on xy(502.3 mm) { collar = ngon(6, across: 14 mm, center: [64 mm, -430 mm]) }
+  collar = extrude(collar_plan, 7 mm)
+  frame base = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

@@ -10,12 +10,13 @@ A full-size 1978 to 1981 BMW R45 you can ride, hear, repaint, take apart and loo
 |---|---|
 | ![The engine running](docs/img/engine.jpg) | ![Riding](docs/img/ride.jpg) |
 | ![Cut open](docs/img/cut.jpg) | ![Taken apart](docs/img/apart.jpg) |
+| ![The dash](docs/img/dash.jpg) | ![The front brake](docs/img/brake.jpg) |
 
 ## What it does
 
-- **Explore:** 328 solid CAD parts at full size. Choose any part to see what it does and which of its sizes are known. An eight-step tour explains the engine and the shaft drive.
+- **Explore:** 363 solid CAD parts at full size. Choose any part to see what it does and which of its sizes are known. An eight-step tour explains the engine and the shaft drive.
 - **Garage:** period colours or your own, a custom EU number plate, badge, side cover text and fitted parts. Saves a picture.
-- **Ride:** a road by day, dusk or night, with working lights, dials and mirrors. Times 0 to 100 km/h with 35 or 27 hp.
+- **Ride:** a road by day, dusk or night, with working lights, dials, warning lamps, trip meter and mirrors. Times 0 to 100 km/h with 35 or 27 hp.
 - **Engine:** pistons, valves, chain and gears at the right ratios, in slow motion if you like.
 - **Sound:** no recording and no loop. Each cylinder fills, fires and empties live, and the pulses run through the pipes and silencers.
 - **Take apart, Cut open, Sizes:** strip it layer by layer, slice it anywhere, measure between two points.
@@ -68,7 +69,7 @@ Fork or push this repository, then set **Settings > Pages > Source** to **GitHub
 
 The length follows photographs of real bikes, which measure 2,123 ± 20 mm. That difference isn't explained.
 
-BMW never published drawings of the castings, frame or bodywork. Those shapes were measured from photographs, to about 8 mm in length and height and 15 mm in width. The page marks every size as published, from photos or estimated.
+BMW never published drawings of the castings, frame or bodywork. Those shapes were measured from photographs, to about 8 mm in length and height and 15 mm in width. The page marks every size as published, from photos or estimated. The front brake is the silver ATE caliper of 1978 to 1980, and the dash follows photos of the bare moulding and of 1979 bikes.
 
 The sound was tuned to frequency measurements of public recordings of real R45s, an R65 and one other BMW flat twin. It is within about 3 dB at tick-over and 5 to 6 dB under way. Full throttle at high revs has no recording to compare with.
 

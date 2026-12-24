@@ -277,54 +277,174 @@ export function drawSide(cv, G) {
   fit(c, t, 960, 210);
   c.fillText(t, 512, 134);
 }
-export function drawDial(cv, rev, km, glow) {
-  // a dial face; with glow, only what lights up at night
-  const n = (cv.width = cv.height = 640),
+// Where the two dials sit on the bike, and how their needles turn. The speedometer starts at 10 km/h, where its needle rests on a stop.
+export const DIAL = {
+  x: 67.2,
+  y: -326.533,
+  z: 1030.92,
+  r: 43.8,
+  turn: (rev, v) => (rev ? Math.min(8.7, Math.max(0, v / 1000)) * 29.2 : Math.max(0, Math.min(184, v) - 10) * (240 / 170)),
+};
+export function drawDial(cv, rev, km, trip, glow) {
+  // a dial face, after photos of 1979 instruments; with glow, only what lights up at night
+  const n = (cv.width = cv.height = 768),
     c = cv.getContext('2d'),
     R = n / 2,
     top = rev ? 8.5 : 180,
-    at = v => ((225 - (270 * v) / top) * Math.PI) / 180,
-    ink = glow ? '#fff' : '#eef0ec';
-  c.fillStyle = glow ? '#000' : '#141517';
+    low = rev ? 0 : 10,
+    at = v => ((DIAL.turn(rev, rev ? v * 1000 : v) - 120) * Math.PI) / 180,
+    pale = glow ? '#dff2cf' : '#c9dfba',
+    white = glow ? '#fff' : '#f1f2ec',
+    spot = (v, r) => [r * R * Math.sin(at(v)), -r * R * Math.cos(at(v))],
+    word = (t, x, y, size, w = 500, col = pale) => {
+      c.fillStyle = col;
+      c.font = `${w} ${size}px ${FONT}`;
+      c.fillText(t, x * R, y * R);
+    };
+  c.fillStyle = glow ? '#000' : '#121315';
   c.fillRect(0, 0, n, n);
   c.translate(R, R);
-  const spot = (v, r) => [r * Math.cos(at(v)), -r * Math.sin(at(v))];
-  if (rev) {
-    c.strokeStyle = glow ? '#a01410' : '#c8261e';
-    c.lineWidth = 22;
-    c.beginPath();
-    c.arc(0, 0, R * 0.87, -at(7.65), -at(8.5));
-    c.stroke();
-  }
-  c.strokeStyle = c.fillStyle = ink;
-  const small = rev ? 0.1 : 2,
-    mid = rev ? 0.5 : 10,
-    big = rev ? 1 : 20;
-  for (let i = 0; i <= Math.round(top / small); i++) {
-    const v = i * small,
-      is = d => Math.abs(v / d - Math.round(v / d)) < 1e-6,
-      l = is(big) ? 0.2 : is(mid) ? 0.14 : 0.07;
-    c.lineWidth = is(big) ? 7 : is(mid) ? 5 : 2.2;
-    c.beginPath();
-    c.moveTo(...spot(v, R * 0.93));
-    c.lineTo(...spot(v, R * (0.93 - l)));
-    c.stroke();
-  }
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  c.font = `600 ${rev ? 66 : 52}px ${FONT}`;
-  for (let v = 0; v <= top; v += big) c.fillText(v, ...spot(v, R * 0.59));
-  c.font = `500 34px ${FONT}`;
-  c.fillText(rev ? '1/min × 1000' : 'km/h', 0, rev ? R * 0.62 : -R * 0.27);
-  if (!rev) {
-    const t = String(Math.floor(km) % 1e6).padStart(6, '0'),
-      w = 34;
-    for (let i = 0; i < 6; i++) {
-      c.fillStyle = glow ? '#222' : '#08090a';
-      c.fillRect((i - 3) * w + 1, R * 0.52, w - 2, 48);
-      c.fillStyle = ink;
-      c.font = `600 38px ${FONT}`;
-      c.fillText(t[i], (i - 2.5) * w, R * 0.52 + 26);
+  if (rev) {
+    // stepped warning band that points at 7,650 to 8,350 rpm
+    c.fillStyle = glow ? '#b23a12' : '#e8632b';
+    c.beginPath();
+    c.moveTo(...spot(8.35, 0.17));
+    c.lineTo(...spot(8.35, 0.66));
+    for (let i = 5; i > 0; i--) {
+      const r = 0.17 + (0.49 * i) / 5,
+        q = 7.65 + (5 - i) * 0.05;
+      c.lineTo(...spot(q, r));
+      c.lineTo(...spot(q, r - 0.05));
+      c.lineTo(...spot(q + 0.22, r - 0.05));
+      c.lineTo(...spot(q + 0.22, r - 0.098));
     }
+    c.closePath();
+    c.fill();
   }
+  c.strokeStyle = pale;
+  const step = rev ? 0.25 : 5,
+    big = rev ? 1 : 20;
+  for (let v = low; v <= top + 1e-6; v += step) {
+    const main = Math.abs(v / big - Math.round(v / big)) < 1e-6;
+    c.lineWidth = main ? 10 : 4.5;
+    c.beginPath();
+    c.moveTo(...spot(v, 0.93));
+    c.lineTo(...spot(v, main ? 0.81 : 0.835));
+    c.stroke();
+  }
+  c.fillStyle = pale;
+  c.font = `600 ${rev ? 62 : 56}px ${FONT}`;
+  for (let v = big * Math.ceil(low / big); v <= top; v += big) c.fillText(v, ...spot(v, rev ? 0.68 : 0.665));
+  if (rev) {
+    word('RPM x 1000', 0, -0.27, 30, 600);
+    c.lineWidth = 3;
+    c.beginPath();
+    for (const s of [-1, 1]) {
+      c.moveTo(s * 0.022 * R, 0.13 * R);
+      c.lineTo(s * 0.022 * R, 0.5 * R);
+      c.quadraticCurveTo(s * 0.022 * R, 0.545 * R, s * 0.07 * R, 0.545 * R);
+      c.lineTo(s * (s < 0 ? 0.74 : 0.66) * R, 0.545 * R);
+    }
+    c.stroke();
+    word('GEN.', -0.2, 0.25, 26, 600);
+    word('OIL', 0.2, 0.25, 26, 600);
+    word('NEUTRAL', -0.21, 0.61, 24, 600);
+    word('HIGH BEAM', 0.22, 0.61, 24, 600);
+    word('LEERLAUF', -0.2, 0.855, 22, 500);
+    word('FERNLICHT', 0.2, 0.855, 22, 500);
+  } else {
+    word('km', 0, -0.4, 28, 600);
+    word('km/h', 0, 0.5, 34, 600);
+    const drum = (t, y, w, h, size, tenth) =>
+      [...t].forEach((d, i) => {
+        const x = (i - t.length / 2) * w,
+          last = tenth && i === t.length - 1;
+        c.fillStyle = last ? (glow ? '#a8481c' : '#d9622b') : glow ? '#15171a' : '#08090a';
+        c.fillRect(x + 1.5, y - h / 2, w - 3, h);
+        c.fillStyle = white;
+        c.font = `500 ${size}px ${FONT}`;
+        c.fillText(d, x + w / 2, y + 2);
+      });
+    drum(String(Math.floor(km) % 1e5).padStart(5, '0'), -0.22 * R, 43, 50, 46);
+    drum(String(Math.floor(trip * 10) % 1e4).padStart(4, '0'), 0.25 * R, 38, 46, 42, true);
+  }
+}
+export function drawSwitchRing(cv) {
+  // white marks on the ring round the ignition switch: off, parking light, ignition, side light, headlight
+  const n = (cv.width = cv.height = 512),
+    c = cv.getContext('2d'),
+    R = n / 2;
+  c.clearRect(0, 0, n, n);
+  c.translate(R, R);
+  c.fillStyle = c.strokeStyle = '#e9eae6';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  const put = (deg, f) => {
+    c.save();
+    c.rotate((deg * Math.PI) / 180);
+    c.translate(0, -0.85 * R);
+    f();
+    c.restore();
+  };
+  const rays = (x, k) => {
+    c.lineWidth = 4;
+    for (const y of [-12, 0, 12]) {
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + k * 15, y);
+      c.stroke();
+    }
+  };
+  c.font = `600 34px ${FONT}`;
+  put(-66, () => c.fillText('AUS', 0, 0));
+  put(-32, () => {
+    c.fillText('P', -11, 0);
+    rays(4, 1);
+  });
+  put(0, () => {
+    c.beginPath();
+    c.arc(0, 0, 7, 0, 7);
+    c.fill();
+  });
+  put(32, () => {
+    c.lineWidth = 5;
+    c.beginPath();
+    c.arc(10, 0, 12, 0, 7);
+    c.stroke();
+    rays(-24, 1);
+  });
+  put(64, () => {
+    c.beginPath();
+    c.arc(2, 0, 14, -Math.PI / 2, Math.PI / 2);
+    c.closePath();
+    c.fill();
+    rays(-20, 1);
+  });
+}
+export function drawArrow(cv, left) {
+  // the dark disc with an arrow in each green indicator lamp
+  const n = (cv.width = cv.height = 128),
+    c = cv.getContext('2d');
+  c.clearRect(0, 0, n, n);
+  c.fillStyle = 'rgba(4,38,26,.82)';
+  c.beginPath();
+  c.arc(64, 64, 60, 0, 7);
+  c.fill();
+  c.translate(64, 64);
+  c.scale(left ? 1 : -1, 1);
+  c.fillStyle = '#3fae80';
+  c.beginPath();
+  for (const [x, y] of [
+    [-40, 0],
+    [-6, -32],
+    [-6, -14],
+    [36, -14],
+    [36, 14],
+    [-6, 14],
+    [-6, 32],
+  ])
+    c.lineTo(x, y);
+  c.fill();
 }

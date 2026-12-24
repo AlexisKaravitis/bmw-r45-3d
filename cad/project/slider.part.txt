@@ -21,15 +21,22 @@ part "Fork slider" {
   // Mudguard brace lugs
   sketch lug_plan on yz(side * (leg_x - 12 mm)) { lugs = rect(18 mm, 40 mm, center: [-58.4 mm, 215 mm], corner: 5 mm) }
   lugs = extrude(lug_plan, 40 mm, both: true)
-  // Caliper bracket behind the left leg only
-  let reach = [0.08, 1][(side + 1) / 2]
-  let hole_d = [0.8 mm, 10.2 mm][(side + 1) / 2]
-  sketch bracket_plan on yz(side * leg_x) {
-    plate = polygon([[-58.4 mm, 44 mm], [-58.4 mm + reach * 94 mm, 38 mm], [-58.4 mm + reach * 118 mm, 62 mm], [-58.4 mm + reach * 114 mm, 88 mm], [-58.4 mm + reach * 64 mm, 134 mm], [-58.4 mm, 176 mm]], corner: [0, reach * 10 mm, reach * 10 mm, reach * 10 mm, reach * 10 mm, 0])
-    bolts = circle(d: hole_d, center: [-58.4 mm + reach * 55.058 mm, 109.178 mm]) + circle(d: hole_d, center: [-58.4 mm + reach * 100.364 mm, 69.842 mm])
-    outline = plate - bolts
+  // Two lugs behind the leg carry the caliper. Both legs have them; the right pair stays empty on a bike with one disc
+  sketch web_plan on yz(side * 63.2 mm) {
+    top = polygon([[-58.4 mm, 134 mm], [-58.4 mm, 186 mm], [-44.4 mm, 186 mm], [-31.4 mm, 178 mm], [-31.4 mm, 147 mm]], corner: [0, 0, 5 mm, 5 mm, 5 mm])
+    low = polygon([[-58.4 mm, 40 mm], [-58.4 mm, 94 mm], [-50.4 mm, 94 mm], [-41.4 mm, 82 mm], [-41.4 mm, 52 mm]], corner: [0, 0, 4 mm, 4 mm, 4 mm])
+    webs = top + low
   }
-  bracket = extrude(bracket_plan, [0.5 mm, 14 mm][(side + 1) / 2], both: true)
+  webs = extrude(web_plan, 17.6 mm, both: true)
+  sketch top_lug_plan on yz(side * 53.2 mm) { lug = circle(d: 23 mm, center: [-11.9 mm, 165 mm]) + polygon([[-50.4 mm, 152 mm], [-50.4 mm, 183 mm], [-28.4 mm, 180 mm], [-11.9 mm, 176.5 mm], [-11.9 mm, 153.6 mm], [-28.4 mm, 154 mm]]) }
+  top_lug = extrude(top_lug_plan, 16.2 mm, both: true)
+  sketch low_lug_plan on yz(side * 57.8 mm) { lug = circle(d: 23 mm, center: [-26.4 mm, 60.8 mm]) + polygon([[-53.4 mm, 45 mm], [-53.4 mm, 90 mm], [-38.4 mm, 84 mm], [-23.4 mm, 71.5 mm], [-25.4 mm, 49.4 mm], [-38.4 mm, 47 mm]]) }
+  low_lug = extrude(low_lug_plan, 7 mm, both: true)
+  frame lugs_at = place(origin: [side * 61.4 mm, 0, 0], z: [side, 0, 0], x: [0, 1, 0])
+  lug_holes = hole(lugs_at, at: [[-11.90 mm, side * 165 mm], [-26.40 mm, side * 60.8 mm]], thread: "M10")
+  // Clamp at the foot that grips the axle
+  sketch clamp_plan on yz(side * leg_x) { ears = rect(60 mm, 17 mm, center: [-58.4 mm, -17.5 mm], corner: 3 mm) }
+  clamp_ears = extrude(clamp_plan, 20 mm, both: true)
   // Tapped holes for the mudguard brace
   frame brace_at = place(origin: [side * 59 mm, -58.4 mm, 0], z: [-side, 0, 0], x: [0, 0, 1])
   brace_holes = hole(brace_at, at: [[203 mm, 0], [221 mm, 0]], thread: "M6", depth: 12 mm)
@@ -37,6 +44,9 @@ part "Fork slider" {
   sketch bore_plan on xy(top_z + 1 mm) { hole_o = circle(d: bore, center: p) }
   tube_bore = cut(bore_plan, depth: top_z - 14 mm)
   axle_hole = cut(along: [[side * (leg_x - 60 mm), -58.4 mm, 0], [side * (leg_x + 60 mm), -58.4 mm, 0]], d: 17.1 mm)
+  sketch slit_plan on yz(side * leg_x) { slit = rect(2 mm, 30 mm, center: [-58.4 mm, -21 mm]) }
+  slit = cut(slit_plan)
+  pinch_hole = cut(along: [[side * leg_x, -95 mm, -17.5 mm], [side * leg_x, -20 mm, -17.5 mm]], d: 8.4 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame axle = place(origin: [0, -58.4 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
 }

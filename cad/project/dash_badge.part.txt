@@ -1,0 +1,13 @@
+partdown 3
+part "Dash badge" {
+  material "Aluminium sheet" (density: 2700 kg/m3)
+  color "#c4c8ca"
+  bought
+  designation "Round badge, 38 mm"
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  frame seat = place(origin: [0, -241.610 mm, top_z - 82.705 mm], z: [0, 0.224951, 0.974370], x: [1, 0, 0])
+  sketch plan on seat { disc = circle(d: 38 mm) }
+  disc = extrude(plan, 2.4 mm)
+  disc_edge = fillet(edges(disc.end, disc.sides), 1 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

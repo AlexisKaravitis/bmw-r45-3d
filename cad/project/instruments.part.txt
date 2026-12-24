@@ -1,46 +1,59 @@
 partdown 3
-part "Instrument cowl" {
+part "Dash panel" {
   material "ABS"
   color "#1b1c1e"
   made by injection_mold
   or made by print, material "ABS"
   param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
-  // 224 wide, estimated from photos; rounded off at both ends
-  // Side outline from photos, +/- 6 mm; the sloping face carries the dials
-  sketch mid on yz(-92 mm) { outline = polygon([[-402.0 mm, 977.0 mm], [-414.0 mm, 990.0 mm], [-411.0 mm, 1014.0 mm], [-394.0 mm, 1046.0 mm], [-376.0 mm, 1069.0 mm], [-360.0 mm, top_z], [-344.0 mm, top_z], [-284.0 mm, 1018.0 mm], [-266.0 mm, 1006.0 mm], [-238.0 mm, 1000.0 mm], [-239.0 mm, 960.0 mm], [-285.0 mm, 955.0 mm], [-320.0 mm, 962.0 mm]], corner: [9.8 mm, 13.7 mm, 39.2 mm, 49.0 mm, 23.5 mm, 13.7 mm, 2.0 mm, 15.7 mm, 15.7 mm, 7.8 mm, 5.9 mm, 19.6 mm, 19.6 mm]) }
-  body = extrude(mid, 184 mm)
-  sketch cap_0 on yz(92 mm) { outline = polygon([[-402.0 mm, 977.0 mm], [-414.0 mm, 990.0 mm], [-411.0 mm, 1014.0 mm], [-394.0 mm, 1046.0 mm], [-376.0 mm, 1069.0 mm], [-360.0 mm, top_z], [-344.0 mm, top_z], [-284.0 mm, 1018.0 mm], [-266.0 mm, 1006.0 mm], [-238.0 mm, 1000.0 mm], [-239.0 mm, 960.0 mm], [-285.0 mm, 955.0 mm], [-320.0 mm, 962.0 mm]], corner: [9.8 mm, 13.7 mm, 39.2 mm, 49.0 mm, 23.5 mm, 13.7 mm, 2.0 mm, 15.7 mm, 15.7 mm, 7.8 mm, 5.9 mm, 19.6 mm, 19.6 mm]) }
-  sketch cap_1 on yz(97 mm) { outline = polygon([[-400.8 mm, 977.5 mm], [-412.7 mm, 990.3 mm], [-409.7 mm, 1013.9 mm], [-393.0 mm, 1045.5 mm], [-375.2 mm, 1068.1 mm], [-359.5 mm, 1079.0 mm], [-343.7 mm, 1079.0 mm], [-284.6 mm, 1017.9 mm], [-266.9 mm, 1006.1 mm], [-239.3 mm, 1000.1 mm], [-240.3 mm, 960.8 mm], [-285.6 mm, 955.8 mm], [-320.1 mm, 962.7 mm]], corner: [9.7 mm, 13.5 mm, 38.6 mm, 48.3 mm, 23.2 mm, 13.5 mm, 1.9 mm, 15.4 mm, 15.4 mm, 7.7 mm, 5.8 mm, 19.3 mm, 19.3 mm]) }
-  sketch cap_2 on yz(102 mm) { outline = polygon([[-398.1 mm, 978.6 mm], [-409.6 mm, 991.0 mm], [-406.7 mm, 1013.8 mm], [-390.6 mm, 1044.2 mm], [-373.4 mm, 1066.0 mm], [-358.2 mm, 1076.5 mm], [-343.1 mm, 1076.5 mm], [-286.1 mm, 1017.6 mm], [-268.9 mm, 1006.2 mm], [-242.4 mm, 1000.5 mm], [-243.3 mm, 962.5 mm], [-287.0 mm, 957.8 mm], [-320.2 mm, 964.4 mm]], corner: [9.3 mm, 13.0 mm, 37.2 mm, 46.5 mm, 22.3 mm, 13.0 mm, 1.9 mm, 14.9 mm, 14.9 mm, 7.4 mm, 5.6 mm, 18.6 mm, 18.6 mm]) }
-  sketch cap_3 on yz(107 mm) { outline = polygon([[-393.5 mm, 980.6 mm], [-404.2 mm, 992.2 mm], [-401.5 mm, 1013.6 mm], [-386.4 mm, 1042.0 mm], [-370.4 mm, 1062.5 mm], [-356.1 mm, 1072.3 mm], [-341.9 mm, 1072.3 mm], [-288.5 mm, 1017.1 mm], [-272.5 mm, 1006.4 mm], [-247.6 mm, 1001.1 mm], [-248.5 mm, 965.5 mm], [-289.4 mm, 961.0 mm], [-320.6 mm, 967.3 mm]], corner: [8.7 mm, 12.2 mm, 34.9 mm, 43.6 mm, 20.9 mm, 12.2 mm, 1.7 mm, 14.0 mm, 14.0 mm, 7.0 mm, 5.2 mm, 17.4 mm, 17.4 mm]) }
-  sketch cap_4 on yz(112 mm) { outline = polygon([[-382.8 mm, 985.2 mm], [-391.8 mm, 995.0 mm], [-389.5 mm, 1013.0 mm], [-376.8 mm, 1037.0 mm], [-363.2 mm, 1054.2 mm], [-351.2 mm, 1062.5 mm], [-339.2 mm, 1062.5 mm], [-294.2 mm, 1016.0 mm], [-280.8 mm, 1007.0 mm], [-259.8 mm, 1002.5 mm], [-260.5 mm, 972.5 mm], [-295.0 mm, 968.8 mm], [-321.2 mm, 974.0 mm]], corner: [7.3 mm, 10.3 mm, 29.4 mm, 36.8 mm, 17.6 mm, 10.3 mm, 1.5 mm, 11.8 mm, 11.8 mm, 5.9 mm, 4.4 mm, 14.7 mm, 14.7 mm]) }
-  cap_l = loft([cap_0, cap_1, cap_2, cap_3, cap_4])
-  cap_r = mirror(cap_l, across: yz)
-  // Room underneath for the handlebar clamps
-  sketch under_plan on yz { room = rect(60 mm, 40 mm, center: [-240 mm, 956 mm], corner: 4 mm) }
-  under = cut(under_plan, both: true, depth: 134 mm)
-  bar_room_l = cut(along: [[50 mm, -239 mm, 941.6 mm], [84 mm, -239 mm, 941.6 mm], [143 mm, -236.37 mm, 988.23 mm]], d: 30 mm, bend: 34 mm)
-  bar_room_r = cut(along: [[-50 mm, -239 mm, 941.6 mm], [-84 mm, -239 mm, 941.6 mm], [-143 mm, -236.37 mm, 988.23 mm]], d: 30 mm, bend: 34 mm)
-  frame face = place(origin: [0, -314 mm, top_z - 31 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
-  // Dial recesses
-  frame above = place(origin: [0, -314 mm + 2.156 mm, top_z - 31 mm + 2.086 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
-  sketch dial_plan on above { dials = circle(d: 76 mm, center: [54 mm, 0]) + circle(d: 76 mm, center: [-54 mm, 0]) }
-  dials = cut(dial_plan, depth: 9.2 mm)
-  // Five warning lamps between the dials
-  sketch lamp_plan_0 on face { lamp = circle(d: 8 mm, center: [0, 26 mm]) }
-  lamp_0 = extrude(lamp_plan_0, 1.5 mm)
-  color lamp_0 "#2f6fd0"
-  sketch lamp_plan_1 on face { lamp = circle(d: 8 mm, center: [0, 13 mm]) }
-  lamp_1 = extrude(lamp_plan_1, 1.5 mm)
-  color lamp_1 "#2f9a4a"
-  sketch lamp_plan_2 on face { lamp = circle(d: 8 mm, center: [0, 0 mm]) }
-  lamp_2 = extrude(lamp_plan_2, 1.5 mm)
-  color lamp_2 "#c8261e"
-  sketch lamp_plan_3 on face { lamp = circle(d: 8 mm, center: [0, -13 mm]) }
-  lamp_3 = extrude(lamp_plan_3, 1.5 mm)
-  color lamp_3 "#e8850c"
-  sketch lamp_plan_4 on face { lamp = circle(d: 8 mm, center: [0, -26 mm]) }
-  lamp_4 = extrude(lamp_plan_4, 1.5 mm)
-  color lamp_4 "#c8261e"
+  param dial_x = 67.2 mm in 62..72 mm "Estimated: from photos, +/- 2 mm: half the distance between the dials"
+  param opening_d = 101 mm in 98..106 mm "Estimated: openings, to suit instruments sold as 100 mm"
+  // Face that carries the dials: 46 degrees from level. On it, x points to the bike's left and y points down toward the rider
+  frame face = place(origin: [0 mm, -318.700 mm, top_z - 41.500 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  frame under_face = place(origin: [0 mm, -321.574 mm, top_z - 44.282 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  // Round hoods over both dials, joined in the middle. Outline scaled from photos of the bare moulding, +/- 3 mm
+  sketch hood_plan on face { hood = slot(from: [-dial_x, 0], to: [dial_x, 0], width: 117.2 mm) & rect(300 mm, 104 mm, center: [0, -8 mm]) }
+  hood = extrude(hood_plan, 43 mm, down: true)
+  hood_edge = chamfer(edges(hood.start, hood.sides), 2.2 mm)
+  
+  // Pad over the handlebar clamps, bent down at its end; the outline is cut afterwards
+  sketch pad_plan on yz { pad = polygon([[-292.97 mm, 1011.91 mm], [-283.58 mm, 1002.21 mm], [-216.35 mm, 986.69 mm], [-199.51 mm, 942.81 mm], [-202.68 mm, 941.59 mm], [-218.87 mm, 983.78 mm], [-285.33 mm, 999.13 mm], [-295.41 mm, 1009.55 mm]], corner: [0, 22 mm, 7 mm, 1 mm, 0.6 mm, 3.8 mm, 18 mm, 0]) }
+  pad = extrude(pad_plan, 290 mm, both: true)
+  // Raised middle with the round badge on it
+  sketch hump_plan on yz { hump = polygon([[-274.17 mm, 998.50 mm], [-261.02 mm, 1002.13 mm], [-211.52 mm, 992.25 mm], [-191.57 mm, 945.86 mm], [-201.37 mm, 942.10 mm], [-217.83 mm, 984.98 mm]], corner: [0, 14 mm, 8 mm, 1 mm, 0, 0]) }
+  hump = extrude(hump_plan, 48 mm, both: true)
+  hump_edge = chamfer(edges(hump.start + hump.end, hump.side(hump.edge[1]) + hump.side(hump.edge[2])), 2.4 mm)
+  // Blanks for two extra switches, each in a narrow groove
+  sketch gap_plan on yz(51.1 mm) { gap = polygon([[-249.45 mm, 998.44 mm], [-213.38 mm, 990.11 mm], [-206.56 mm, 972.35 mm], [-211.97 mm, 970.27 mm], [-217.69 mm, 985.15 mm], [-250.76 mm, 992.79 mm]]) }
+  gap_l = cut(gap_plan, depth: 25.4 mm)
+  gap_r = mirror(gap_l, across: yz)
+  sketch blank_plan on yz(26.6 mm) { blank = polygon([[-249.14 mm, 995.80 mm], [-215.23 mm, 987.97 mm], [-209.21 mm, 972.29 mm], [-212.48 mm, 971.04 mm], [-217.83 mm, 984.98 mm], [-249.93 mm, 992.39 mm]], corner: [1 mm, 8 mm, 1 mm, 0, 0, 0]) }
+  blank_l = extrude(blank_plan, 23.6 mm)
+  blank_r = mirror(blank_l, across: yz)
+  sketch outline_plan on face { outline = polygon([[0 mm, -90 mm], [127 mm, -90 mm], [127 mm, 0 mm], [120.5 mm, 25 mm], [108.6 mm, 37 mm], [107.4 mm, 51.7 mm], [112 mm, 83 mm], [135 mm, 109 mm], [123 mm, 132.5 mm], [60 mm, 131.5 mm], [20 mm, 146 mm], [0 mm, 150 mm], [-20 mm, 146 mm], [-60 mm, 131.5 mm], [-123 mm, 132.5 mm], [-135 mm, 109 mm], [-112 mm, 83 mm], [-107.4 mm, 51.7 mm], [-108.6 mm, 37 mm], [-120.5 mm, 25 mm], [-127 mm, 0 mm], [-127 mm, -90 mm]], corner: [0, 0, 0, 0, 6 mm, 6 mm, 6 mm, 5 mm, 5 mm, 5 mm, 5 mm, 0, 5 mm, 5 mm, 5 mm, 5 mm, 6 mm, 6 mm, 6 mm, 0, 0, 0]) }
+  outline_cut = cut(outline_plan, outside: true)
+  // Hollow behind the face
+  sketch hollow_plan on under_face { hollow = offset(slot(from: [-dial_x, 0], to: [dial_x, 0], width: 117.2 mm), -3.2 mm) & rect(300 mm, 104.2 mm, center: [0, -8 mm]) }
+  hollow = cut(hollow_plan, depth: 42 mm)
+  // Openings for the dials
+  sketch dial_plan on face { dials = circle(d: opening_d, center: [dial_x, 0]) + circle(d: opening_d, center: [-dial_x, 0]) }
+  dials = cut(dial_plan, depth: 41 mm)
+  // Raised ring round the ignition switch
+  sketch ring_plan on face { ring = circle(d: 43.6 mm, center: [0, 33.5 mm]) }
+  ring = extrude(ring_plan, 2.4 mm)
+  ring_edge = chamfer(edges(ring.end, ring.sides), 0.8 mm)
+  frame ring_top = place(origin: [0 mm, -316.975 mm, top_z - 39.831 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch barrel_plan on ring_top { barrel = circle(d: 30.4 mm, center: [0, 33.5 mm]) }
+  barrel = cut(barrel_plan, depth: 12 mm)
+  // Blank for a third switch, and windows for the two green indicator lamps
+  sketch switch_plan on face { groove = rect(24.6 mm, 33.2 mm, center: [0, -5.2 mm], corner: 1.6 mm) - rect(22.2 mm, 30.8 mm, center: [0, -5.2 mm], corner: 1 mm) }
+  switch_groove = cut(switch_plan, depth: 2.4 mm)
+  sketch lamp_plan on face { right_way = polygon([[5 mm, -47 mm], [31 mm, -47 mm], [20.5 mm, -30 mm], [5 mm, -30 mm]], corner: 2 mm)
+    lamps = offset(right_way, 0.3 mm) + mirror(offset(right_way, 0.3 mm), across: y) }
+  lamps = cut(lamp_plan, depth: 6 mm)
+  // Seat for the badge
+  frame badge_at = place(origin: [0, -241.397 mm, top_z - 81.780 mm], z: [0, 0.224951, 0.974370], x: [1, 0, 0])
+  frame badge_above = place(origin: [0, -240.722 mm, top_z - 78.857 mm], z: [0, 0.224951, 0.974370], x: [1, 0, 0])
+  sketch badge_plan on badge_above { seat = circle(d: 38.6 mm) }
+  badge_seat = cut(badge_plan, depth: 4 mm)
   frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
 }

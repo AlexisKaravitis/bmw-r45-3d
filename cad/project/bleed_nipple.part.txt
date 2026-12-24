@@ -1,0 +1,15 @@
+partdown 3
+part "Bleed nipple" {
+  material "Steel, zinc plated" (density: 7850 kg/m3)
+  color "#c3c7ca"
+  bought
+  designation "Bleed nipple, M7"
+  // Stands on the slanted face at the top of the caliper
+  shank = tube(along: [[56 mm, 5.072 mm, 147.478 mm], [56 mm, 11.986 mm, 156.033 mm]], d: 7 mm)
+  frame hex_at = place(origin: [56 mm, 10.729 mm, 154.478 mm], z: [0, 0.6285, 0.7778], x: [1, 0, 0])
+  sketch hex_plan on hex_at { hex = ngon(6, across: 9 mm) }
+  hex = extrude(hex_plan, 5 mm)
+  neck = tube(along: [[56 mm, 13.243 mm, 157.589 mm], [56 mm, 17.014 mm, 162.256 mm]], d: 4.6 mm)
+  bead = tube(along: [[56 mm, 16.699 mm, 161.867 mm], [56 mm, 19.213 mm, 164.978 mm]], d: 6.4 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Front brake pipe" {
+  material "1018 steel"
+  color "#6d6f63"
+  made by bend then coat
+  param pipe_d = 4.8 mm in 4..6 mm "Estimated: pipe diameter"
+  // From the hose on the mudguard, round the tyre, to the inner half of the caliper
+  pipe = tube(along: [[42 mm, -471.01 mm, 422.03 mm], [42 mm, -447.27 mm, 432.63 mm], [54 mm, -432 mm, 462 mm], [64 mm, -430 mm, 484 mm], [64 mm, -430 mm, 499.4 mm]], d: pipe_d, bend: 10 mm)
+  nut_low = tube(along: [[42 mm, -476.49 mm, 419.59 mm], [42 mm, -470.10 mm, 422.44 mm]], d: 9 mm)
+  frame nut_at = place(origin: [42 mm, -469.01 mm, 422.93 mm], z: [0, 0.91311, 0.40769], x: [1, 0, 0])
+  sketch nut_plan on nut_at { nut = ngon(6, across: 11 mm) }
+  nut_head = extrude(nut_plan, 7.5 mm)
+  sketch top_plan on xy(488 mm) { nut = ngon(6, across: 11 mm, center: [64 mm, -430 mm]) }
+  nut_top = extrude(top_plan, 11.4 mm)
+  frame base = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

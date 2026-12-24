@@ -12,7 +12,7 @@ def info(f):
     P=[]
     for n,v,d in re.findall(r'^\s*param (\w+)(?:: \w+)? = (.+?)(?: in [^"]+)? "([^"]*)"',t,re.M):
         kind=d.split(':')[0]
-        if n in('side','turned','at_y','at_x','at_z','turn_by','pedal','back'): continue
+        if n in('side','turned','at_y','at_x','at_z','turn_by','pedal','back','plate_x','lining_x','hollow_x','place_y','place_z'): continue
         P.append([n,v.strip(),d[len(kind)+1:].strip(),'p' if kind=='Published' else 'f' if 'photo' in d else 'e'])
     return dict(m=m.group(1) if m else '',k=made,p=P)
 files={}

@@ -1,0 +1,29 @@
+partdown 3
+part "Front brake caliper, inner half" {
+  material "Cast aluminium AlSi7Mg" (density: 2680 kg/m3)
+  color "#a9abab"
+  bought
+  designation "Two-piston fixed caliper, 36 mm pistons, as fitted 1978 to 1980"
+  param piston_d = 36 mm in 34..40 mm "Published: piston diameter (BMW manual)"
+  // Same outline as the outer half, without the two mounting eyes, and kept clear of the disc carrier
+  sketch plate_plan on yz(22.5 mm) {
+    body = polygon([[-26.9 mm, 131 mm], [-25.4 mm, 147 mm], [-18.4 mm, 150.5 mm], [-10.4 mm, 150.5 mm], [-2.4 mm, 154.5 mm], [3.6 mm, 159 mm], [16.6 mm, 148.5 mm], [36.6 mm, 125 mm], [56.1 mm, 109.8 mm], [58.1 mm, 108.5 mm], [58.6 mm, 104 mm], [65.1 mm, 89.3 mm], [67.9 mm, 86.8 mm], [66.6 mm, 84 mm], [57.6 mm, 71.5 mm], [49.6 mm, 65 mm], [29.6 mm, 62.5 mm], [13.6 mm, 68 mm], [-13.4 mm, 80 mm], [-20.4 mm, 88 mm], [-27.4 mm, 104 mm], [-28.9 mm, 118 mm]], corner: 2 mm) + circle(d: 45 mm, center: [4.4 mm, 88 mm])
+    window = polygon([[56.2 mm, 110 mm], [50.6 mm, 99.5 mm], [45.6 mm, 94.5 mm], [32.6 mm, 90.5 mm], [28.6 mm, 93 mm], [24.1 mm, 101 mm], [16.6 mm, 106.5 mm], [8.6 mm, 109.5 mm], [4.1 mm, 112.5 mm], [2.9 mm, 118 mm], [3.1 mm, 129 mm], [5.6 mm, 136 mm], [12.6 mm, 147 mm], [26.6 mm, 158 mm], [67.6 mm, 126 mm]], corner: 3.5 mm)
+    fingers = slot(from: [10.6 mm, 105 mm], to: [18.8 mm, 119.6 mm], width: 5 mm) + slot(from: [25.6 mm, 97.5 mm], to: [32.8 mm, 109 mm], width: 5 mm)
+    outline = body - window + fingers
+  }
+  plate = extrude(plate_plan, 13.5 mm)
+  sketch bridge_plan on yz(35.9 mm) { blocks = polygon([[-26.9 mm, 131 mm], [-25.4 mm, 147 mm], [-18.4 mm, 150.5 mm], [-10.4 mm, 150.5 mm], [-2.4 mm, 154.5 mm], [3.6 mm, 159 mm], [16.6 mm, 148.5 mm], [12.6 mm, 147 mm], [5.6 mm, 136 mm], [2.1 mm, 128.5 mm], [-4.4 mm, 123.5 mm], [-20.4 mm, 128 mm]], corner: 2 mm) + polygon([[46.6 mm, 95 mm], [50.6 mm, 99.5 mm], [56.1 mm, 109.8 mm], [58.1 mm, 108.5 mm], [58.6 mm, 104 mm], [65.1 mm, 89.3 mm], [67.9 mm, 86.8 mm], [66.6 mm, 84 mm], [57.6 mm, 71.5 mm], [55.1 mm, 68.5 mm], [49.6 mm, 76.5 mm]], corner: 1.5 mm) }
+  bridges = extrude(bridge_plan, 12.8 mm)
+  sketch tab_plan on yz(31 mm) { tabs = circle(d: 12 mm, center: [8.6 mm, 118 mm]) + circle(d: 12 mm, center: [33.6 mm, 97 mm]) }
+  tabs = extrude(tab_plan, 5 mm)
+  sketch boss_plan on yz(17 mm) { boss = circle(d: 42 mm, center: [4.4 mm, 88 mm]) }
+  boss = extrude(boss_plan, 6 mm)
+  sketch bore_plan on yz(36.1 mm) { bore_o = circle(d: piston_d + 0.2 mm, center: [4.4 mm, 88 mm]) }
+  bore = cut(bore_plan, depth: 16.6 mm)
+  sketch hole_plan on yz(30 mm) { holes = circle(d: 6.8 mm, center: [-13.0 mm, 132.7 mm]) + circle(d: 6.8 mm, center: [53.4 mm, 79.1 mm]) + circle(d: 5.2 mm, center: [8.6 mm, 118 mm]) + circle(d: 5.2 mm, center: [33.6 mm, 97 mm]) }
+  holes = cut(hole_plan)
+  // Tapping for the brake pipe
+  inlet = cut(along: [[42 mm, 12.614 mm, 156.811 mm], [42 mm, 3.815 mm, 145.922 mm]], d: 9.2 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

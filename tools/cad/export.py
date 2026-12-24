@@ -94,14 +94,11 @@ def paint(name,file,F):
             if np.abs(P[:,0]).max()<83.2 and P[:,1].min()>963.7 and P[:,2].min()>714 and P[:,2].max()<791.3: out[i]=BK
     for i,(P,T) in enumerate(F):
         X=np.abs(P[:,0])
-        if file=='brake_disc':
-            R=np.hypot(P[:,1]+600,P[:,2]-al[:,2].mean());R=np.hypot(P[:,1]-(al[:,1].max()+al[:,1].min())/2,P[:,2]-(al[:,2].max()+al[:,2].min())/2)
-            if R.max()<84.3: out[i]='#8f9396' if P[:,0].max()>50.5 else '#2b2d30'
         if file=='carburettor' and P[:,2].max()<=377.1: out[i]='#5f6264'
         if file=='headlight_lens':
             cx,cz=(al[:,0].max()+al[:,0].min())/2,(al[:,2].max()+al[:,2].min())/2;R0=(al[:,0].max()-al[:,0].min())/2
             if np.hypot(P[:,0]-cx,P[:,2]-cz).min()>R0-11.3: out[i]='#dde1e4'
-        if file=='headlight_bracket' and X.min()>95.8: out[i]='#dde1e4'
+        if file=='headlight_bracket' and X.min()>95.8 and X.max()>96.2: out[i]='#dde1e4'
         if file=='indicator':
             fr=al[:,1].mean()<0;e=al[:,1].min() if fr else al[:,1].max()
             if np.abs(P[:,1]-e).max()<LENS+.1: out[i]='#e8850c'
@@ -114,21 +111,12 @@ def paint(name,file,F):
             if file=='strut_rod' and t.min()>254.6-32.88-1: out[i]=BK
             if file=='strut_body' and t.max()<20.6: out[i]='#a7abae'
         if file=='dial':
-            o=np.array([sd*54,-314-4.22,1049-4.08]);h=((P-o)@np.array([0,.718579,.695445])).max()
+            o=np.array([sd*67.2,-326.533,1030.92]);h=((P-o)@np.array([0,.718579,.695445])).max()
             if h>2.4: out[i]='needle'
             elif h>1.6: out[i]='#eef0ec'
         if file=='mirror':
             n=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]).sum(0);a=np.linalg.norm(n)/2
             if a>4500 and n[1]/2/a>.6 and np.abs((P-P.mean(0))@(n/np.linalg.norm(n))).max()<.3: out[i]='#9fb4c4'
-        if file=='instruments':
-            v=np.array([0,-.695445,.718579])
-            if np.ptp(P[:,0])<8.3 and X.max()<4.3 and np.ptp((P-P.mean(0))@v)<8.3:
-                out[i]=('v',float(P.mean(0)@v))
-    if file=='instruments':
-        ks=[i for i,c in out.items()];vs=sorted({round(out[i][1]/5) for i in ks})
-        V=np.array([out[i][1] for i in ks]);mid=(V.max()+V.min())/2 if len(V) else 0
-        for i in ks:
-            k=int(round((26-(out[i][1]-mid))/13));out[i]=['#2f6fd0','#2f9a4a','#c8261e','#e8850c','#c8261e'][min(4,max(0,k))]
     pts={}
     for m in re.finditer(r'color \S+\.near\(\[([-\d.]+) mm, ([-\d.]+) mm, ([-\d.]+) mm\]\) "(#\w+)"',open(f'{proj}/{file}.part.txt').read()):
         q=np.array([float(v) for v in m.groups()[:3]]);out[int(np.argmin([near(P,T,q) for P,T in F]))]=m.group(4)

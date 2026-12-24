@@ -1,0 +1,22 @@
+Front brake and dash: what they were redrawn from, 25 December 2026
+----------------------------------------------------------------------------------------------------
+The first version had a plain block for a caliper and a one-piece cowl with 75 mm dials. Both were wrong. Photographs belong to others and are not in this repository; only sizes and notes are.
+
+FRONT CALIPER
+Which one | 1978 to 08/1980: silver ATE, fixed, two 36 mm pistons. From 09/1980: black Brembo of the same layout | parts listings (Motorworks, Bayer-Motor, eBay UK) and the bmwr65.org thread "Brembo vs ATE". The model shows the ATE
+Shape | triangle with a mounting eye at the top and one low at the front, two screws that join the halves, a round cylinder cap in the middle, a window at the back closed by a black plastic cap, bleed nipple and pipe side by side on the slanted top | eBay UK "BMW R45 R65 R65LS ATE Brake Caliper Right Side"; Motorworks "Brake caliper, rebuilt"; two photos of ATE calipers fitted to R65s
+Scale | the four bolts as measured in BMW's factory side photo of the R45, set against the same four in the close-up. Both agree to 2 to 3 mm, and the 36 mm piston and the 260 mm disc then fit without forcing | +/-2 in the outline, +/-3 in thickness
+Place, from the front axle, along and square to the fork leg | top eye 165, 46.5 ; low eye 60.8, 32 ; screws 132.7, 45.4 and 79.1, 111.8 ; pistons 88, 62.8 | +/-3
+Fork leg | both legs have the two lugs; the right pair is empty on a bike with one disc | Motorradteile Stark, R45/R65 fork; File:Bmw_r45.jpg on Wikimedia Commons shows the empty pair
+Pipe and hose | steel pipe from the caliper to a bracket on the mudguard, rubber hose from there up behind the leg | factory side photo, 1978 press photo. Its path above the lower yoke is a guess
+
+FRONT DISC
+Holes | 80 of about 7 mm: 40 columns of two, 9 degrees apart, on circles of radius 97.5, 105, 112 and 119.5 | counted and measured in the factory photo, unrolled to a strip
+Carrier | deep black dish, ten rivets on radius 80, five bolts on radius 40 that go through the hub | Euro MotoElectrics, disc 34 11 1 236 005; BMW parts drawing 00026278, "Front wheel brake", R45 (248). The model's dish is 29 deep; the photo suggests more, which the wheel in the model has no room for
+
+DASH
+Dials | MotoMeter, 100 mm nominal, rolled black bezel ; R45 speedometer to 180 km/h, others 200 ; early ones have plain glass with the trip reset at the back ; electronic rev counter | Velobanjogent, "BMW Motometer instruments... the R45, R80ST, R65 and R65LS", May 2012
+Faces | speedometer scale starts at 10, 100 stands 7 degrees right of the top, 28.2 degrees for each 20 km/h ; rev counter 0 to 8.5, 29.2 degrees for each 1000 ; stepped warning band near 8 | angles measured in photos of a 180 km/h MotoMeter (Bayer-Motor) and of a 1979 R45 (Auto Geek forum)
+Lamps | charge and oil red, neutral green, high beam blue, all in the rev counter ; two green indicator lamps between the dials | the same 1979 R45, and a BMW brochure page
+Cover | two mouldings. Panel: 252 wide over the dials, 270 over the pad ; dial centres 134 apart ; 46 degrees from level ; pad about 13. Shell: about 93 deep in all, with an arch over the headlight | Ulis Motorradladen, eBay "BMW R45 Cock Pit Speedometer Fairing Cover", Stark, Bayer-Motor. Scaled from a 101 mm opening, +/-3 ; depth and angles from the factory side photo, +/-5
+Height | the top stands at BMW's 1080, about 10 higher than the side photo alone would put it

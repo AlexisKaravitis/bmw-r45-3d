@@ -1,0 +1,24 @@
+partdown 3
+part "Brake pad cover" {
+  material "PA66 plastic" (density: 1140 kg/m3)
+  color "#17181a"
+  made by injection_mold
+  or made by print, material "PA12"
+  param length = 52.6 mm in 45..54 mm "Estimated: from photos, +/- 2 mm: length along the window"
+  // Black cap that closes the window over the pads
+  frame end_at = place(origin: [0, -15.478 mm, 103.811 mm], z: [0, 0.7826, -0.6225], x: [1, 0, 0])
+  sketch section_plan on end_at { section = polygon([[36.6 mm, -33.4 mm], [36.6 mm, -38.5 mm], [42 mm, -46.4 mm], [55.6 mm, -46.4 mm], [61.0 mm, -38.5 mm], [61.0 mm, -33.4 mm]]) }
+  cap = extrude(section_plan, length)
+  // Two bands round it
+  frame band_1_at = place(origin: [0, -3.113 mm, 93.976 mm], z: [0, 0.7826, -0.6225], x: [1, 0, 0])
+  sketch band_1_plan on band_1_at { band = polygon([[36.3 mm, -33.4 mm], [36.3 mm, -38.9 mm], [41.7 mm, -47.4 mm], [55.9 mm, -47.4 mm], [61.3 mm, -38.9 mm], [61.3 mm, -33.4 mm]]) }
+  band_1 = extrude(band_1_plan, 2.4 mm)
+  frame band_2_at = place(origin: [0, 10.817 mm, 82.895 mm], z: [0, 0.7826, -0.6225], x: [1, 0, 0])
+  sketch band_2_plan on band_2_at { band = polygon([[36.3 mm, -33.4 mm], [36.3 mm, -38.9 mm], [41.7 mm, -47.4 mm], [55.9 mm, -47.4 mm], [61.3 mm, -38.9 mm], [61.3 mm, -33.4 mm]]) }
+  band_2 = extrude(band_2_plan, 2.4 mm)
+  // Hollow, open toward the pads
+  frame hollow_at = place(origin: [0, 24.278 mm, 72.189 mm], z: [0, 0.7826, -0.6225], x: [1, 0, 0])
+  sketch hollow_plan on hollow_at { hollow = polygon([[38.4 mm, -30 mm], [38.4 mm, -38 mm], [42.8 mm, -44.6 mm], [54.8 mm, -44.6 mm], [59.4 mm, -38 mm], [59.4 mm, -30 mm]]) }
+  hollow = cut(hollow_plan, depth: 49 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

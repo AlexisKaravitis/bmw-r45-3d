@@ -1,0 +1,15 @@
+partdown 3
+part "Caliper piston" {
+  material "Steel, hard chromed" (density: 7850 kg/m3)
+  color "#c3c7ca"
+  bought
+  designation "Piston, 36 mm"
+  param piston_d = 36 mm in 34..40 mm "Published: piston diameter (BMW manual)"
+  param at_x = 60.1 mm in 15..80 mm "Estimated: where the piston starts"
+  param hollow_x = 71.1 mm in 15..80 mm "Estimated: where its hollow ends, seen from the wheel"
+  sketch plan on yz(at_x) { piston = circle(d: piston_d, center: [4.4 mm, 88 mm]) }
+  piston = extrude(plan, 16 mm)
+  sketch hollow_plan on yz(hollow_x) { hollow = circle(d: 26 mm, center: [4.4 mm, 88 mm]) }
+  hollow = cut(hollow_plan, depth: 11.1 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

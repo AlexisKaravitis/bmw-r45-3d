@@ -1,0 +1,22 @@
+partdown 3
+part "Ignition switch" {
+  material "Zinc die casting" (density: 6600 kg/m3)
+  color "#23252b"
+  bought
+  designation "Ignition and light switch"
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  frame back = place(origin: [0 mm, -321.271 mm, top_z - 90.608 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch plan on back { body = circle(d: 30 mm) }
+  body = extrude(plan, 38 mm)
+  frame front = place(origin: [0 mm, -293.965 mm, top_z - 64.182 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  // Collar with two small screw holes
+  sketch collar_plan on front { collar = circle(d: 27 mm) }
+  collar = extrude(collar_plan, 2.6 mm)
+  collar_edge = chamfer(edges(collar.end, collar.sides), 0.8 mm)
+  frame front_2 = place(origin: [0 mm, -292.097 mm, top_z - 62.373 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch lock_plan on front_2 { lock_o = circle(d: 18.6 mm) }
+  lock_hole = cut(lock_plan, depth: 16 mm)
+  sketch dot_plan on front_2 { dots = circle(d: 2.4 mm, center: [0, 11.2 mm]) + circle(d: 2.4 mm, center: [0, -11.2 mm]) }
+  dots = cut(dot_plan, depth: 1.2 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

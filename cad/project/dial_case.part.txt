@@ -1,0 +1,25 @@
+partdown 3
+part "Dial case" {
+  material "Steel sheet, black" (density: 7850 kg/m3)
+  color "#15161a"
+  bought
+  designation "Instrument case with a black bezel"
+  param side: count = 1 in -1..1 "Estimated: 1 is the speedometer on the left, -1 the rev counter"
+  param bezel_d = 97.4 mm in 90..100 mm "Estimated: bezel, to suit instruments sold as 100 mm"
+  param glass_d = 88 mm in 84..92 mm "Estimated: from photos, +/- 2 mm: what shows of the face"
+  frame back = place(origin: [side * 67.2 mm, -356.066 mm, 1080 mm - 77.663 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch can_plan on back { can = circle(d: 92 mm) }
+  can = extrude(can_plan, 44 mm)
+  frame rim_at = place(origin: [side * 67.2 mm, -325.886 mm, 1080 mm - 48.454 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch bezel_plan on rim_at { bezel = circle(d: bezel_d) }
+  bezel = extrude(bezel_plan, 8 mm)
+  bezel_edge = fillet(edges(bezel.end, bezel.sides), 2.6 mm)
+  frame flange_at = place(origin: [side * 67.2 mm, -324.017 mm, 1080 mm - 46.646 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  // Rubber seat behind the opening
+  sketch flange_plan on flange_at { flange = circle(d: 107 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  frame front = place(origin: [side * 67.2 mm, -320.137 mm, 1080 mm - 42.891 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch glass_plan on front { glass = circle(d: glass_d) }
+  glass_well = cut(glass_plan, depth: 9 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

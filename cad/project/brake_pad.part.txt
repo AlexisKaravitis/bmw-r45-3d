@@ -1,14 +1,25 @@
 partdown 3
 part "Front brake pad" {
   material "Friction material on steel" (density: 3200 kg/m3)
-  color "#5a4a3a"
+  color "#4b4641"
   bought
   designation "Front pad pair, 42 cm2 in total per disc"
-  param at_x = 51.4 mm in 35..60 mm "Estimated: place beside the disc"
+  param plate_x = 57 mm in 35..60 mm "Estimated: where the steel plate starts"
+  param lining_x = 51.4 mm in 35..60 mm "Estimated: where the lining starts"
   param pad_area = 21 cm2 in 18..24 cm2 "Published: 42 cm2 of pad for the disc, so 21 for each pad (BMW manual)"
-  let length = pad_area / 42 mm
-  frame pad_at = place(origin: [at_x, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch plan on pad_at { pad = rect(42 mm, length, center: [-7 mm, 0], corner: 2 mm) }
-  pad = extrude(plan, 8.6 mm)
+  let height = 39 mm
+  let length = pad_area / height
+  frame lining_at = place(origin: [lining_x, 4.40 mm, 88 mm], z: [1, 0, 0], x: [0, 0.7826, -0.6225])
+  sketch lining_plan on lining_at { lining = rect(length, height, center: [0, -0.5 mm], corner: 3 mm) - rect(2 mm, height + 2 mm, center: [0, -0.5 mm]) }
+  lining = extrude(lining_plan, 5.7 mm)
+  // Steel plate, with two ears that hang on the pins
+  frame plate_at = place(origin: [plate_x, 4.40 mm, 88 mm], z: [1, 0, 0], x: [0, 0.7826, -0.6225])
+  sketch plate_plan on plate_at {
+    plate = rect(length, height, center: [0, -0.5 mm], corner: 3 mm)
+    ears = slot(from: [-15.39 mm, 14 mm], to: [-15.39 mm, 26.09 mm], width: 12 mm) + slot(from: [17.25 mm, 14 mm], to: [17.25 mm, 25.22 mm], width: 12 mm)
+    pins = circle(d: 5.6 mm, center: [-15.39 mm, 26.09 mm]) + circle(d: 5.6 mm, center: [17.25 mm, 25.22 mm])
+    outline = plate + ears - pins
+  }
+  plate = extrude(plate_plan, 3 mm)
   frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

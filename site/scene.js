@@ -1,6 +1,6 @@
 // Everything around the bike: lamps that light up, day and night, the road, and the owner's plate, badge and dial faces.
 import * as THREE from 'three';
-import { drawPlate, drawBadge, drawSide, drawDial, drawWall, SHAPES } from './garage.js';
+import { drawPlate, drawBadge, drawSide, drawDial, drawSwitchRing, drawArrow, drawWall, SHAPES, DIAL } from './garage.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z),
   D = Math.PI / 180,
   still = m => {
@@ -104,12 +104,13 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
   const L = {
     head: lampMat('#fff1d6', '#dfe7ec', { metalness: 0.8, roughness: 0.2 }),
     tail: lampMat('#ff1408', '#a11019'),
-    high: lampMat('#2f7bff', '#274f8c'),
-    neutral: lampMat('#1fdd4e', '#256b39'),
-    red: lampMat('#ff2414', '#8c1f19'),
-    turn: lampMat('#ff9a14', '#a3600f'),
+    high: lampMat('#2f7bff', '#121c38', { clearcoat: 0, roughness: 0.6, envMapIntensity: 0.5 }),
+    neutral: lampMat('#1fdd4e', '#0f2a19', { clearcoat: 0, roughness: 0.6, envMapIntensity: 0.5 }),
+    red: lampMat('#ff2414', '#47120f', { clearcoat: 0, roughness: 0.6, envMapIntensity: 0.5 }),
+    tl: lampMat('#22ff9c', '#0f6b46', { clearcoat: 0.2, roughness: 0.45, envMapIntensity: 0.7 }),
+    tr: lampMat('#22ff9c', '#0f6b46', { clearcoat: 0.2, roughness: 0.45, envMapIntensity: 0.7 }),
   };
-  L.needle = lampMat('#ff7a3c', '#f4f5f0', { clearcoat: 0, roughness: 0.6 });
+  L.needle = lampMat('#eaf6da', '#f4f5f0', { clearcoat: 0, roughness: 0.6 });
   for (const k of ['fl', 'fr', 'rl', 'rr']) L[k] = lampMat('#ff8a00', '#d9790d');
   const lampOf = (p, c) =>
     p.file === 'headlight_lens' && c === '#e6eef2'
@@ -120,8 +121,8 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
           ? L[p.name.replace(/^indicator_(.)\w+_(.)$/, '$1$2')]
           : c === 'needle'
             ? L.needle
-            : p.file === 'instruments'
-              ? { '#2f6fd0': L.high, '#2f9a4a': L.neutral, '#c8261e': L.red, '#e8850c': L.turn }[c]
+            : p.file === 'dash_lamp'
+              ? L[p.name === 'dash_lamp_l' ? 'tl' : 'tr']
               : null;
   const glow = canvasTex(128, 128, (c, w) => {
     const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -215,6 +216,17 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
     const n = V(s * 0.97513, -0.08317, 0.20544);
     decal(new THREE.CircleGeometry(33.4, 64), badgeM, 'tank', basis(V(s * 131.3, -46, 800).addScaledVector(n, 1.75), n, V(0, 0, 1)), hasBadge);
   }
+  {
+    // the same badge, smaller, on the pad below the dials
+    const n = V(0, 0.224951, 0.97437);
+    decal(
+      new THREE.CircleGeometry(17.7, 48),
+      sheet({ map: badgeT, color: '#b4b4b4', clearcoat: 0.25, roughness: 0.55, envMapIntensity: 0.6 }),
+      'dash_badge',
+      basis(V(0, -241.397, 998.22).addScaledVector(n, 1.6), n, V(0, -0.97437, 0.224951)),
+      hasBadge,
+    );
+  }
   const sideT = canvasTex(1024, 256),
     sideM = sheet({ map: sideT, alphaTest: 0.25 });
   for (const [s, n] of [
@@ -288,32 +300,138 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
       decal(g, m, n, new THREE.Matrix4(), () => true);
     }
   }
+  // ---------- the dash ----------
   const nd = V(0, 0.718579, 0.695445),
+    upDash = V(0, -0.695445, 0.718579),
+    dashAt = (x, down, out) => basis(V(x, -318.7, 1038.5).addScaledVector(upDash, -down).addScaledVector(nd, out), nd, upDash), // from the middle of the dash: right of the bike's centre is minus x
     faces = [];
+  const glassD = new THREE.MeshPhysicalMaterial({ color: '#000', roughness: 0.04, metalness: 0, specularIntensity: 0.22, fog: false, ...GLOW });
   for (const [n, s] of [
     ['dial_l', 1],
     ['dial_r', -1],
   ]) {
-    const t = canvasTex(640),
-      e = canvasTex(640);
+    const t = canvasTex(768),
+      e = canvasTex(768),
+      o = V(s * DIAL.x, DIAL.y, DIAL.z);
     faces.push([t, e, s < 0]);
     const d = decal(
-      new THREE.CircleGeometry(37.2, 72),
-      new THREE.MeshStandardMaterial({ map: t, emissiveMap: e, emissive: '#ffe2ad', emissiveIntensity: 0, roughness: 0.55, fog: false }),
+      new THREE.CircleGeometry(DIAL.r, 72),
+      new THREE.MeshStandardMaterial({
+        map: t,
+        emissiveMap: e,
+        emissive: '#d9ffc4',
+        emissiveIntensity: 0,
+        color: '#c4c4c4',
+        roughness: 0.85,
+        envMapIntensity: 0.55,
+        fog: false,
+      }),
       n,
-      basis(V(s * 54, -318.22, 1044.92).addScaledVector(nd, 1.95), nd, V(0, -0.695445, 0.718579)),
+      basis(o.clone().addScaledVector(nd, 1.95), nd, upDash),
       () => true,
     );
     d.dial = true;
+    decal(new THREE.CircleGeometry(DIAL.r + 0.1, 72), glassD, n, basis(o.clone().addScaledVector(nd, 6.5), nd, upDash), () => true).m.renderOrder = 3;
+    if (s < 0)
+      // four lamps in the lower half of the rev counter: charge and oil in red, neutral in green, high beam in blue
+      for (const [m, x, y, w, h] of [
+        [L.red, 0.2, 0.405, 0.31, 0.17],
+        [L.red, -0.2, 0.405, 0.31, 0.17],
+        [L.neutral, 0.2, 0.735, 0.27, 0.13],
+        [L.high, -0.2, 0.735, 0.27, 0.13],
+      ])
+        decal(
+          new THREE.PlaneGeometry(w * DIAL.r, h * DIAL.r),
+          m,
+          n,
+          basis(
+            o
+              .clone()
+              .add(V(x * DIAL.r, 0, 0))
+              .addScaledVector(upDash, -y * DIAL.r)
+              .addScaledVector(nd, 2.2),
+            nd,
+            upDash,
+          ),
+          () => true,
+        );
   }
-  let kmDrawn = -1;
-  const dials = km => {
+  for (const s of [1, -1]) {
+    const t = canvasTex(128);
+    drawArrow(t.image, s > 0);
+    decal(
+      new THREE.CircleGeometry(4.6, 32),
+      sheet({ map: t, alphaTest: 0.05, roughness: 0.3 }),
+      s > 0 ? 'dash_lamp_l' : 'dash_lamp_r',
+      dashAt(s * 13.8, -38.3, 1.72),
+      () => true,
+    );
+  }
+  const ringT = canvasTex(512),
+    ringM = sheet({ map: ringT, alphaTest: 0.05, roughness: 0.7 });
+  decal(new THREE.RingGeometry(15.3, 21.6, 64), ringM, 'instruments', dashAt(0, 33.5, 2.5), () => true);
+  let kmDrawn = -1,
+    tripDrawn = -1,
+    km = 0,
+    trip = 0;
+  const dials = (all = true) => {
     kmDrawn = Math.floor(km);
+    tripDrawn = Math.floor(trip * 10);
     for (const [t, e, r] of faces) {
-      drawDial(t.image, r, km, false);
-      drawDial(e.image, r, km, true);
+      if (r && !all) continue;
+      drawDial(t.image, r, km, trip, false);
+      drawDial(e.image, r, km, trip, true);
       t.needsUpdate = e.needsUpdate = true;
     }
+  };
+  // ---------- bare and machined bands on the front disc and its carrier ----------
+  for (const [n, r0, r1, x, o] of [
+    ['brake_disc', 72.2, 91.4, 51.23, { color: '#aeaaa8', metalness: 0.9, roughness: 0.52 }],
+    ['disc_carrier', 32.6, 47.2, 23.34, { color: '#a4a8aa', metalness: 0.8, roughness: 0.42 }],
+  ])
+    decal(
+      new THREE.RingGeometry(r0, r1, 96),
+      new THREE.MeshStandardMaterial({ fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, ...o }),
+      n,
+      basis(V(x, -600, 317), V(1, 0, 0), V(0, 0, 1)),
+      () => true,
+    );
+  // ---------- the brake hose, which bends as the bars turn and the fork moves ----------
+  const hoseP = [
+      [64, -430, 519, 1],
+      [66, -424, 560, 1],
+      [84, -388, 640, 0.55],
+      [90, -352, 720, 0],
+      [88, -318, 785, 0],
+      [66, -318, 860, 0],
+      [56, -326, 920, 0],
+      [20, -312, 950, 0],
+      [-60, -290, 952, 0],
+      [-120, -262, 977, 0],
+      [-150, -257, 984, 0],
+    ],
+    hose = add(
+      still(new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: '#17181a', roughness: 0.72, fog: false }))),
+      body,
+    );
+  hose.castShadow = hose.receiveShadow = true;
+  hose.frustumCulled = false;
+  let hoseKey = '';
+  const bendHose = ok => {
+    const low = byName.get('hose_bracket'),
+      high = byName.get('master_cylinder');
+    hose.visible = ok && S.explode < 0.004 && [low, high].every(p => p && p.show > 0.9 && !p.hidden && !p.gone && (!S.solo || S.solo.has(p.i)));
+    if (!hose.visible) return;
+    const key = [...low.m.elements, ...high.m.elements].map(v => v.toFixed(2)).join();
+    if (key === hoseKey) return;
+    hoseKey = key;
+    const pts = hoseP.map(([x, y, z, k]) =>
+      V(x, y, z)
+        .applyMatrix4(high.m)
+        .lerp(V(x, y, z).applyMatrix4(low.m), k),
+    );
+    hose.geometry.dispose();
+    hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 96, 4.6, 12);
   };
   let walled = false;
   function redraw() {
@@ -341,7 +459,10 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
     }
     drawSide(sideT.image, G);
     sideT.needsUpdate = true;
-    dials(G.km || 0);
+    drawSwitchRing(ringT.image);
+    ringT.needsUpdate = true;
+    km = G.km || 0;
+    dials();
   }
 
   // ---------- ground at dusk and night, when the bike stands in the studio ----------
@@ -548,7 +669,8 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
       high: l.head === 3 ? 3 : 0,
       neutral: ign && !S.gear ? 2.6 : 0,
       red: ign && !running ? 2.8 : 0,
-      turn: blink ? 2.8 : 0,
+      tl: blink && l.turn !== 'r' ? 1.5 : 0,
+      tr: blink && l.turn !== 'l' ? 1.5 : 0,
       needle: l.head && S.time !== 'day' ? 0.9 : 0,
     };
     for (const [k, side] of [
@@ -669,6 +791,7 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
         d.m.matrixWorldNeedsUpdate = true;
       }
     }
+    bendHose(ok);
     run.position.y = S.roadY % P;
     bendU.value = S.bend;
     sky.position.set(camera.position.x, camera.position.y, 0);
@@ -685,8 +808,14 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
     setTime,
     redraw,
     plateArea: () => plate,
-    setKm: km => {
-      if (Math.floor(km) !== kmDrawn) dials(km);
+    setKm: v => {
+      km = v;
+      if (Math.floor(km) !== kmDrawn) dials(false);
+    },
+    // kilometres ridden since the page opened, on the trip meter
+    ride: d => {
+      trip += d;
+      if (Math.floor(trip * 10) !== tripDrawn) dials(false);
     },
     setBadge: img => {
       badgeImg = img;

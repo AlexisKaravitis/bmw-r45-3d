@@ -1,0 +1,24 @@
+partdown 3
+part "Dash shell, lower half" {
+  material "ABS"
+  color "#1b1c1e"
+  made by injection_mold
+  or made by print, material "ABS"
+  param top_z = 1080 mm in 1060..1100 mm "Published: overall height without mirrors"
+  param dial_x = 67.2 mm in 62..72 mm "Estimated: from photos, +/- 2 mm: half the distance between the dials"
+  param deep = 50 mm in 45..70 mm "Estimated: from the factory side photo, +/- 5 mm: depth ahead of the seam"
+  // Smooth padded front of the dash, screwed to the panel along a seam
+  frame seam = place(origin: [0 mm, -349.886 mm, top_z - 71.682 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch plan on seam { body = slot(from: [-dial_x, 0], to: [dial_x, 0], width: 117.2 mm) }
+  body = extrude(plan, deep, down: true, draft: 3 deg)
+  nose = fillet(edges(body.end, body.sides), 33 mm)
+  hollow = shell(open: body.start, wall: 3 mm)
+  // Open underneath, with an arch over the headlight
+  frame floor_at = place(origin: [0 mm, -364.258 mm, top_z - 85.591 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  sketch floor_plan on floor_at { gap = rect(208 mm, 90 mm, center: [0, 30 mm], corner: 12 mm) + circle(d: 104 mm, center: [0, 12 mm]) }
+  floor_gap = cut(floor_plan, depth: 90 mm)
+  // Lower side walls end above the forks
+  sketch side_plan on seam { low = rect(300 mm, 60 mm, center: [0, 77 mm]) }
+  low = cut(side_plan)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

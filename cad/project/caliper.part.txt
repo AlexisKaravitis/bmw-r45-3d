@@ -1,32 +1,53 @@
 partdown 3
-part "Front brake caliper" {
+part "Front brake caliper, outer half" {
   material "Cast aluminium AlSi7Mg" (density: 2680 kg/m3)
-  color "#26282a"
+  color "#a9abab"
   bought
-  designation "Two-piston fixed caliper, 36 mm pistons"
+  designation "Two-piston fixed caliper, 36 mm pistons, as fitted 1978 to 1980"
   param piston_d = 36 mm in 34..40 mm "Published: piston diameter (BMW manual)"
-  param length = 88 mm in 75..100 mm "Estimated: caliper length along the disc"
-  // Fork axes; x of this frame points out from the axle
-  frame inner_at = place(origin: [25 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch plan on inner_at { body = rect(62 mm, length, center: [2 mm, 0], corner: 12 mm) }
-  body = extrude(plan, 51.6 mm)
-  // Slot for the disc and pads, open toward the axle
-  frame slot_at = place(origin: [57 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch slot_plan on slot_at { slot_o = rect(62 mm, length + 4 mm, center: [-14.4 mm, 0]) }
-  slot_cut = cut(slot_plan, depth: 16.5 mm)
-  // Pad pockets
-  frame pad_at = place(origin: [60.5 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch pad_plan on pad_at { pads_o = rect(46 mm, 58 mm, center: [-7 mm, 0], corner: 3 mm) }
-  pads_room = cut(pad_plan, depth: 23.6 mm)
-  // Piston caps
-  frame cap_at = place(origin: [21 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch cap_plan on cap_at { cap = circle(d: piston_d + 8 mm, center: [-4 mm, 0]) }
-  cap = extrude(cap_plan, 5 mm)
-  // Two mounting lugs that reach the bracket on the fork leg
-  frame lug_at = place(origin: [76.5 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  sketch lug_plan on lug_at { lugs = circle(d: 24 mm, center: [2 mm, 30 mm]) + circle(d: 24 mm, center: [2 mm, -30 mm]) }
-  lugs = extrude(lug_plan, 7.4 mm)
-  frame bolt_at = place(origin: [83.9 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
-  bolt_holes = hole(bolt_at, at: [[2 mm, 30 mm], [2 mm, -30 mm]], thread: "M10", depth: 18 mm)
+  param plate_t = 13 mm in 10..16 mm "Estimated: from photos, +/- 3 mm: thickness of the plate"
+  // Outline traced from a photo of the real part, scaled by its four bolts and 36 mm pistons, +/- 2 mm
+  sketch plate_plan on yz(61.5 mm) {
+    body = polygon([[-22.4 mm, 50.8 mm], [19.1 mm, 51.8 mm], [23.6 mm, 53 mm], [52.6 mm, 65 mm], [57.6 mm, 71.5 mm], [66.6 mm, 84 mm], [67.9 mm, 86.8 mm], [65.1 mm, 89.3 mm], [58.6 mm, 104 mm], [58.1 mm, 108.5 mm], [56.1 mm, 109.8 mm], [36.6 mm, 125 mm], [16.6 mm, 148.5 mm], [3.6 mm, 159 mm], [-1.4 mm, 161.5 mm], [-11.9 mm, 165 mm], [-22.4 mm, 163 mm], [-24.9 mm, 147 mm], [-28.9 mm, 118 mm], [-32.7 mm, 96 mm], [-36.4 mm, 72 mm], [-37.7 mm, 60 mm]], corner: 3 mm)
+    eyes = circle(d: 21.4 mm, center: [-11.9 mm, 165 mm]) + circle(d: 22.8 mm, center: [-26.4 mm, 60.8 mm])
+    window = polygon([[56.2 mm, 110 mm], [50.6 mm, 99.5 mm], [45.6 mm, 94.5 mm], [32.6 mm, 90.5 mm], [28.6 mm, 93 mm], [24.1 mm, 101 mm], [16.6 mm, 106.5 mm], [8.6 mm, 109.5 mm], [4.1 mm, 112.5 mm], [2.9 mm, 118 mm], [3.1 mm, 129 mm], [5.6 mm, 136 mm], [12.6 mm, 147 mm], [26.6 mm, 158 mm], [67.6 mm, 126 mm]], corner: 3.5 mm)
+    fingers = slot(from: [10.6 mm, 105 mm], to: [18.8 mm, 119.6 mm], width: 5 mm) + slot(from: [25.6 mm, 97.5 mm], to: [32.8 mm, 109 mm], width: 5 mm)
+    outline = body + eyes - window + fingers
+  }
+  plate = extrude(plate_plan, plate_t)
+  // The halves meet over the edge of the disc, at the top and at the back
+  sketch bridge_plan on yz(48.7 mm) { blocks = polygon([[-26.9 mm, 131 mm], [-25.4 mm, 147 mm], [-18.4 mm, 150.5 mm], [-10.4 mm, 150.5 mm], [-2.4 mm, 154.5 mm], [3.6 mm, 159 mm], [16.6 mm, 148.5 mm], [12.6 mm, 147 mm], [5.6 mm, 136 mm], [2.1 mm, 128.5 mm], [-4.4 mm, 123.5 mm], [-20.4 mm, 128 mm]], corner: 2 mm) + polygon([[46.6 mm, 95 mm], [50.6 mm, 99.5 mm], [56.1 mm, 109.8 mm], [58.1 mm, 108.5 mm], [58.6 mm, 104 mm], [65.1 mm, 89.3 mm], [67.9 mm, 86.8 mm], [66.6 mm, 84 mm], [57.6 mm, 71.5 mm], [55.1 mm, 68.5 mm], [49.6 mm, 76.5 mm]], corner: 1.5 mm) }
+  bridges = extrude(bridge_plan, 13 mm)
+  // Tabs that carry the pad pins
+  sketch tab_plan on yz(61.5 mm) { tabs = circle(d: 12 mm, center: [8.6 mm, 118 mm]) + circle(d: 12 mm, center: [33.6 mm, 97 mm]) }
+  tabs = extrude(tab_plan, 5 mm)
+  // Cylinder for the outer piston, with a raised disc on its cap
+  sketch boss_plan on yz(74 mm) { boss = circle(d: 50 mm, center: [4.4 mm, 88 mm]) }
+  boss = extrude(boss_plan, 12.5 mm, draft: 9 deg)
+  boss_rim = fillet(edges(boss.end, boss.sides), 2.5 mm)
+  sketch groove_plan on yz(86.5 mm) { groove = circle(d: 37.5 mm, center: [4.4 mm, 88 mm]) - circle(d: 35 mm, center: [4.4 mm, 88 mm]) }
+  groove = cut(groove_plan, depth: 0.9 mm)
+  sketch cap_plan on yz(86.4 mm) { cap = circle(d: 28.4 mm, center: [4.4 mm, 88 mm]) }
+  cap = extrude(cap_plan, 0.9 mm)
+  sketch bore_plan on yz(81 mm) { bore_o = circle(d: piston_d + 0.2 mm, center: [4.4 mm, 88 mm]) }
+  bore = cut(bore_plan, depth: 20 mm)
+  // Hollows between the cast ribs
+  sketch rib_plan on yz(61.5 mm + plate_t) {
+    inside = offset(polygon([[-22.4 mm, 50.8 mm], [19.1 mm, 51.8 mm], [23.6 mm, 53 mm], [52.6 mm, 65 mm], [57.6 mm, 71.5 mm], [66.6 mm, 84 mm], [67.9 mm, 86.8 mm], [65.1 mm, 89.3 mm], [58.6 mm, 104 mm], [58.1 mm, 108.5 mm], [56.1 mm, 109.8 mm], [36.6 mm, 125 mm], [16.6 mm, 148.5 mm], [3.6 mm, 159 mm], [-1.4 mm, 161.5 mm], [-11.9 mm, 165 mm], [-22.4 mm, 163 mm], [-24.9 mm, 147 mm], [-28.9 mm, 118 mm], [-32.7 mm, 96 mm], [-36.4 mm, 72 mm], [-37.7 mm, 60 mm]], corner: 3 mm) - polygon([[56.2 mm, 110 mm], [50.6 mm, 99.5 mm], [45.6 mm, 94.5 mm], [32.6 mm, 90.5 mm], [28.6 mm, 93 mm], [24.1 mm, 101 mm], [16.6 mm, 106.5 mm], [8.6 mm, 109.5 mm], [4.1 mm, 112.5 mm], [2.9 mm, 118 mm], [3.1 mm, 129 mm], [5.6 mm, 136 mm], [12.6 mm, 147 mm], [26.6 mm, 158 mm], [67.6 mm, 126 mm]], corner: 3.5 mm), -3.2 mm)
+    lands = circle(d: 26 mm, center: [-11.9 mm, 165 mm]) + circle(d: 26 mm, center: [-26.4 mm, 60.8 mm]) + circle(d: 20 mm, center: [-13.0 mm, 132.7 mm]) + circle(d: 20 mm, center: [53.4 mm, 79.1 mm]) + circle(d: 54 mm, center: [4.4 mm, 88 mm])
+    top_land = polygon([[-28.4 mm, 150 mm], [-25.4 mm, 136 mm], [1.6 mm, 136 mm], [13.6 mm, 146 mm], [1.6 mm, 170 mm], [-28.4 mm, 170 mm]])
+    ribs = stroke([[4.4 mm, 88 mm], [-2.4 mm, 128 mm]], width: 4 mm) + stroke([[4.4 mm, 88 mm], [-20.4 mm, 128 mm]], width: 3 mm) + stroke([[4.4 mm, 88 mm], [-32.4 mm, 99 mm]], width: 3 mm) + stroke([[4.4 mm, 88 mm], [20.6 mm, 50 mm]], width: 3.4 mm) + stroke([[4.4 mm, 88 mm], [55.6 mm, 66 mm]], width: 3 mm) + stroke([[4.4 mm, 88 mm], [47.6 mm, 92 mm]], width: 3.4 mm)
+    hollows = round(inside - lands - top_land - ribs, 0.6 mm)
+  }
+  hollows = cut(rib_plan, depth: 3.4 mm)
+  // Mounting bolts, and the two screws that join the halves
+  sketch hole_plan on yz(48 mm) { holes = circle(d: 10.6 mm, center: [-11.9 mm, 165 mm]) + circle(d: 10.6 mm, center: [-26.4 mm, 60.8 mm]) + circle(d: 8.4 mm, center: [-13.0 mm, 132.7 mm]) + circle(d: 8.4 mm, center: [53.4 mm, 79.1 mm]) + circle(d: 5.2 mm, center: [8.6 mm, 118 mm]) + circle(d: 5.2 mm, center: [33.6 mm, 97 mm]) }
+  holes = cut(hole_plan)
+  sketch sink_plan on yz(61.5 mm + plate_t) { sink = circle(d: 14.4 mm, center: [-13.0 mm, 132.7 mm]) }
+  sink = cut(sink_plan, depth: 8.6 mm)
+  sketch spot_plan on yz(61.5 mm + plate_t) { spot = circle(d: 15 mm, center: [53.4 mm, 79.1 mm]) }
+  spot = cut(spot_plan, depth: 4 mm)
+  // Tapping for the bleed nipple, in the slanted face on top
+  bleed = cut(along: [[56 mm, 12.614 mm, 156.811 mm], [56 mm, 3.815 mm, 145.922 mm]], d: 7.2 mm)
   frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

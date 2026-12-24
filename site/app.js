@@ -160,7 +160,20 @@ for (const p of parts) {
     if (p.file === 'tappet') p.off.x *= 0.35;
     if (p.file === 'front_axle') p.off.x -= 330;
     if (p.file === 'rear_axle') p.off.x -= 420;
-    if (p.file === 'instruments') p.off.y += 30;
+    if (p.file === 'instruments') p.off.y += 90;
+    if (p.file === 'dash_badge') p.off.set(0, p.off.y + 170, p.off.z + 30);
+    if (p.file === 'dash_lamp') p.off.set(p.off.x * 0.3, p.off.y + 130, p.off.z + 90);
+    if (/^ignition/.test(p.file)) p.off.y += { ignition_switch: 30, ignition_lock: 150, ignition_key: 210 }[p.file];
+    if (p.file === 'dial') p.off.y += 40;
+    if (p.file === 'dial_case') p.off.y -= 10;
+    if (p.file === 'dash_shell') p.off.y -= 110;
+    if (p.file === 'disc_carrier') p.off.x -= 90;
+    if (p.file === 'caliper') p.off.x += 170;
+    if (p.file === 'caliper_piston') p.off.x += p.name.endsWith('_o') ? 120 : -20;
+    if (p.file === 'brake_pad') p.off.x += p.name.endsWith('_o') ? 80 : 20;
+    if (p.file === 'caliper_inner') p.off.x -= 60;
+    if (/^(pad_cover|pad_pin|bleed_nipple)$/.test(p.file)) p.off.set(p.off.x + (p.file === 'pad_pin' ? 230 : 60), p.off.y + 110, p.off.z + 70);
+    if (/^(brake_pipe|hose_bracket)$/.test(p.file)) p.off.set(p.off.x, p.off.y + 60, p.off.z + 200);
   }
 }
 const share = p => {
@@ -1730,6 +1743,7 @@ function tick(dt) {
   S.shaft = drive.shaft;
   S.rpm += (drive.rpm - S.rpm) * Math.min(1, real * 10);
   S.kmh = drive.v * 3.6;
+  if (drive.v > 0) view.X.ride((drive.v * real) / 1000);
   if (spreadTo !== null) {
     const d = spreadTo - S.explode;
     S.explode = Math.abs(d) < 0.004 || still ? spreadTo : S.explode + d * Math.min(1, real * 3.2);

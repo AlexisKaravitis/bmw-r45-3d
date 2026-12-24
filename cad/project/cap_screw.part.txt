@@ -1,0 +1,17 @@
+partdown 3
+part "Cap screw" {
+  material "Steel, class 8.8, zinc plated" (density: 7850 kg/m3)
+  color "#9a9ea1"
+  bought
+  designation "ISO 4762 M{d:mm} x {length:mm}, 8.8"
+  param d = 8 mm in 5..12 mm "Estimated: thread size"
+  param length = 40 mm in 10..80 mm "Estimated: length under the head"
+  sketch head_plan on xy { head = circle(d: 1.6 * d) }
+  head = extrude(head_plan, d)
+  head_rim = chamfer(edges(head.top, head.sides), 0.6 mm)
+  sketch key_plan on xy(d) { key = ngon(6, across: 0.75 * d) }
+  key = cut(key_plan, depth: 0.5 * d)
+  sketch shank_plan on xy(0.01 mm) { shank = circle(d: d) }
+  shank = extrude(shank_plan, length + 0.01 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

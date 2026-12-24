@@ -6,7 +6,7 @@ import { pose, valveOpen, SPRING_HOME, pistonX, CRANK_Z, YL, YR } from './motion
 import { unzip, points, normals, indices } from './unpack.js';
 import { createScene } from './scene.js';
 import { reflections, smooth, createSettle } from './studio.js';
-import { STOCK } from './garage.js';
+import { STOCK, DIAL } from './garage.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z),
   ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -17,14 +17,14 @@ const CHROME =
     ' ',
   );
 const SHINY =
-  /^(exhaust_pipes|silencer|handlebar|mirror|stanchion|tank|front_mudguard|headlight\w*|side_cover_\w|tail\w*|rocker_cover|seat|rear_mudguard|fork_leg\w*|instruments)$/;
+  /^(exhaust_pipes|silencer|handlebar|mirror|stanchion|tank|front_mudguard|headlight\w*|side_cover_\w|tail\w*|rocker_cover|seat|rear_mudguard|fork_leg\w*|instruments|dash_shell)$/;
 const CASTINGS = 'crankcase cylinder head front_cover timing_cover top_cover sump gearbox_case gearbox_cover rear_drive airbox rocker_cover'.split(
   ' ',
 );
 function finish(file, color, mat, G) {
   const c = color === 'needle' ? '#f4f5f0' : color,
     o = { color: c, metalness: 0, roughness: 0.6 };
-  if (file === 'brake_disc' && !/1[0-9a-f]1[0-9a-f]/.test(color)) return { color: '#c9cdd1', metalness: 1, roughness: 0.27 };
+  if (file === 'brake_disc') return { color: '#c9cdd1', metalness: 1, roughness: 0.27 };
   if (file === 'timing_chain') return { color: '#a7adb3', metalness: 0.75, roughness: 0.34 };
   if (G.exhaust === 'black' && /^(exhaust_pipes|silencer|exhaust_clamp|exhaust_nut)$/.test(file))
     Object.assign(o, { color: '#121314', metalness: 0.3, roughness: 0.5 });
@@ -49,7 +49,7 @@ function finish(file, color, mat, G) {
     Object.assign(o, { roughness: 0.22, clearcoat: 1, emissive: c, emissiveIntensity: 0.08 });
   else if (color === '#161719') Object.assign(o, { color: G.frame, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 });
   else if (/ubber|vinyl/.test(mat) || /tyre|seat$|boot|grip/.test(file)) Object.assign(o, { roughness: 0.86 });
-  else if (/ABS|1b1c1e|26282a|202123/.test(mat + color)) Object.assign(o, { roughness: 0.5 });
+  else if (/ABS|PA66|1b1c1e|26282a|202123|1d1e20|17181a|15161a|23252b/.test(mat + color)) Object.assign(o, { roughness: 0.5 });
   else if (/A356|AlSi7|cast alum/i.test(mat)) Object.assign(o, { metalness: 0.72, roughness: 0.48 });
   else if (/steel|alum|6061|7075|bronze|iron|6082|AlSi12|chain/i.test(mat)) Object.assign(o, { metalness: 0.88, roughness: 0.32 });
   return o;
@@ -67,8 +67,26 @@ function patch(m, tint) {
         '#include <dithering_fragment>',
         '#include <dithering_fragment>\nif(uCut>.5&&!gl_FrontFacing){vec2 q=gl_FragCoord.xy;float h=uHatch>.5?q.x+q.y:q.x-q.y;float l=smoothstep(1.5,.5,abs(mod(h,13.)-6.5));gl_FragColor=vec4(mix(uTint,uTint*.62,l),1.);}',
       );
+    if (!m.userData.grain) return;
+    // the pebbled skin of the dash mouldings, about 1 mm across; it fades out before it would flicker
+    s.vertexShader = s.vertexShader
+      .replace('void main() {', 'varying vec3 vSkin;varying mat3 vTurn;\nvoid main() {')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSkin=position*.9;vTurn=mat3(modelViewMatrix);');
+    s.fragmentShader = s.fragmentShader
+      .replace(
+        'void main() {',
+        `varying vec3 vSkin;varying mat3 vTurn;
+vec3 h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+vec3 pebble(vec3 q){vec3 i=floor(q),f=fract(q),g=vec3(0.);for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 o=vec3(x,y,z),d=f-o-h33(i+o)*.8;float r=dot(d,d);if(r<.7){float k=.7-r;g+=d*k*k;}}return g;}
+void main() {`,
+      )
+      .replace(
+        '#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>
+{float k=1.-smoothstep(.3,.95,length(fwidth(vSkin)));if(k>0.)normal=normalize(normal+vTurn*pebble(vSkin)*k*.55);}`,
+      );
   };
-  m.customProgramCacheKey = () => 'cut';
+  m.customProgramCacheKey = () => (m.userData.grain ? 'grain' : 'cut');
   return m;
 }
 const GLASS = new Map();
@@ -357,7 +375,7 @@ export async function createViewer(canvas, onProgress) {
     const nm = needles.find(q => q[1] === n)?.[0];
     if (!nm) continue;
     const a = nm.geometry.attributes.position,
-      c = V(n === 'dial_l' ? 54 : -54, -318.22, 1044.92),
+      c = V(n === 'dial_l' ? DIAL.x : -DIAL.x, DIAL.y, DIAL.z),
       v = V(0, 0, 0),
       o = V(0, 0, 0);
     for (let i = 0; i < a.count; i++) o.add(v.fromBufferAttribute(a, i).sub(c));
@@ -411,6 +429,7 @@ export async function createViewer(canvas, onProgress) {
     m.polygonOffsetUnits = 1;
     m.userData.hatch = p.i % 2;
     m.userData.ghost = ghost;
+    m.userData.grain = S.look === 'paint' && /^(instruments|dash_shell)$/.test(p.file);
     if (!ghost) patch(m, TINTS[(p.tint ?? p.i) % TINTS.length]);
     pool.set(k, m);
     return m;
@@ -507,9 +526,8 @@ export async function createViewer(canvas, onProgress) {
     for (const [m, n] of needles) {
       m.matrix.copy(byName.get(n).m);
       const sd = n === 'dial_l' ? 1 : -1,
-        f = sd > 0 ? S.kmh / 180 : S.rpm / 8500,
-        c = V(sd * 54, -318.22, 1044.92),
-        a = tmp.makeRotationAxis(nd, (-Math.min(1.02, f) * 270 * Math.PI) / 180),
+        c = V(sd * DIAL.x, DIAL.y, DIAL.z),
+        a = tmp.makeRotationAxis(nd, (-DIAL.turn(sd < 0, sd > 0 ? S.kmh : S.rpm) * Math.PI) / 180),
         q = c.clone().applyMatrix4(a);
       a.setPosition(c.x - q.x, c.y - q.y, c.z - q.z);
       m.matrix.multiply(a);

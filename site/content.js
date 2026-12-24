@@ -610,10 +610,10 @@ export const SYSTEMS = [
           [
             'frontbrake',
             'Front brake',
-            'brake_disc caliper brake_pad',
+            'brake_disc disc_carrier caliper caliper_inner caliper_piston brake_pad pad_pin pad_cover bleed_nipple brake_pipe hose_bracket',
             2,
             [330, -820, 0],
-            'One drilled disc on the left side, squeezed by a caliper behind the fork leg.',
+            'One drilled disc on the left. The caliper behind the fork leg is the silver ATE of 1978 to 1980: two halves, with a piston in each. From September 1980 a black Brembo of the same layout took its place.',
             [
               ['Disc', '260 mm, 4.6 mm at least', 'm'],
               ['Caliper pistons', '36 mm', 'm'],
@@ -679,11 +679,11 @@ export const SYSTEMS = [
           ],
           [
             'dials',
-            'Speedometer and rev counter',
-            'instruments dial',
+            'Dash and dials',
+            'instruments dash_shell dial dial_case dash_lamp dash_badge ignition_switch ignition_lock ignition_key',
             0,
             [0, -520, 620],
-            'The needles in the model follow the engine when it runs.',
+            'A 180 km/h speedometer on the left and an electronic rev counter on the right, in a padded cover that hides the handlebar clamps. The charge, oil, neutral and high-beam lamps sit in the rev counter, the two green indicator lamps above it. The needles follow the engine and the wheel.',
             [
               ['Speedometer', '10 to 180 km/h', 's'],
               ['Rev counter', '0 to 8,500 rpm', 's'],
@@ -739,7 +739,7 @@ export const SYSTEMS = [
           [
             'bolts',
             'Bolts, studs and nuts',
-            'bolt nut stud_bolt engine_bolt',
+            'bolt nut cap_screw stud_bolt engine_bolt',
             2,
             [0, 0, 0],
             'The visible bolts are modelled without threads. Their sizes are estimates.',

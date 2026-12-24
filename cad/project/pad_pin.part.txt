@@ -1,0 +1,14 @@
+partdown 3
+part "Brake pad pin" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8f9396"
+  bought
+  designation "Pad pin, 5 mm"
+  param place_y = 8.60 mm in 0..40 mm "Estimated: from photos, +/- 2 mm: place along the caliper"
+  param place_z = 118 mm in 80..130 mm "Estimated: from photos, +/- 2 mm: height above the axle"
+  sketch plan on yz(28 mm) { pin = circle(d: 5 mm, center: [place_y, place_z]) }
+  pin = extrude(plan, 40 mm)
+  sketch head_plan on yz(66.6 mm) { head = circle(d: 7.5 mm, center: [place_y, place_z]) }
+  head = extrude(head_plan, 2 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

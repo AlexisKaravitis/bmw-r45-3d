@@ -3,6 +3,7 @@ import asyncio, json, pathlib, re, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from playwright.async_api import async_playwright
 from browser import SITE, launch, open_page, server
+PARTS = len(json.loads((SITE / 'model.json').read_text())['parts'])
 fails = 0
 def check(name, ok, seen=''):
     global fails; fails += not ok; print(('ok    ' if ok else 'FAIL  ') + name + (f'   {seen}' if seen != '' else ''), flush=True)
@@ -13,7 +14,7 @@ async def main():
         with server() as url:
             g = await open_page(b, url); ev = g.evaluate
             click = lambda s: ev(f'document.querySelector({json.dumps(s)}).click()')
-            check('all 328 parts load', await ev('r45.view.parts.length') == 328)
+            check('every part loads', await ev('r45.view.parts.length') == PARTS)
             for t in ['garage', 'ride', 'run', 'apart', 'cut', 'sizes', 'shop', 'look']:
                 await click('#t-' + t); await ev('stepFrames(20)'); check('tab ' + t, await ev('document.getElementById("app").dataset.mode') == t)
             await ev('document.querySelector("[data-do=tour]").click()'); seen = []
