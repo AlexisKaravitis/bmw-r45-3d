@@ -601,8 +601,8 @@ export async function createViewer(canvas, onProgress) {
     apart: [[0.78, -0.72, 0.3], [0, 40, 430], 3150],
     'rear drive': [[-0.8, 0.7, 0.35], [-60, 780, 340], 620],
   };
-  function go(view, ms = 900, span) {
-    // fly to a named view, or to a box
+  function go(view, ms = 900, span, from) {
+    // fly to a named view, or to a box, seen from where the camera is or from a given side
     rideCam();
     let dir, at, w;
     if (typeof view === 'string') {
@@ -613,7 +613,7 @@ export async function createViewer(canvas, onProgress) {
     } else {
       at = view.getCenter(V(0, 0, 0));
       w = Math.max(130, view.getSize(V(0, 0, 0)).length() * 1.25);
-      dir = camera.position.clone().sub(controls.target);
+      dir = from ? V(...from) : camera.position.clone().sub(controls.target);
     }
     const uw = Math.max(80, W - inset.l - inset.r),
       uh = Math.max(80, H - inset.t - inset.b),

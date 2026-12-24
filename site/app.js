@@ -285,6 +285,8 @@ const box = it => {
   for (const p of it.parts) if (!p.hidden) b.union(p.box.clone().applyMatrix4(M.copy(p.m).premultiply(view.scene.children[0].matrix)));
   return b.isEmpty() ? new THREE.Box3().union(it.parts[0].box) : b;
 };
+// the side that some items are best seen from
+const SIDE = { dials: [0.12, 0.62, 0.77], frontbrake: [0.94, 0.12, 0.3] };
 function choose(it, fly) {
   chosen = it || null;
   S.sel = new Set(it ? it.parts.map(p => p.i) : []);
@@ -299,7 +301,7 @@ function choose(it, fly) {
   view.repaint();
   if (it && fly) {
     view.drawNow();
-    view.go(box(it));
+    view.go(box(it), 900, 0, SIDE[it.id]);
   }
   marks();
   panel();
@@ -347,7 +349,9 @@ function sizes(it) {
         });
       seen.get(k).v.add(v);
     }
-  return [...seen.values()].sort((a, b) => 'pfe'.indexOf(a.k) - 'pfe'.indexOf(b.k));
+  // parts that share a size list it once
+  const one = new Map([...seen.values()].map(q => [q.t + [...q.v], q]));
+  return [...one.values()].sort((a, b) => 'pfe'.indexOf(a.k) - 'pfe'.indexOf(b.k));
 }
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function card(it) {
