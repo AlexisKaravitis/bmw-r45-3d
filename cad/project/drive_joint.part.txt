@@ -1,0 +1,23 @@
+partdown 3
+part "Universal joint" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#7e848a"
+  made by forge then machine
+  param flange_d = 66 mm in 60..80 mm "Estimated: joint flange diameter"
+  param cross_d = 15 mm in 12..18 mm "Estimated: cross journal diameter"
+  // Flange bolted to the gearbox, with four twelve-sided bolts
+  sketch flange_plan on xz(-316.1 mm) { disc = circle(d: flange_d) }
+  flange = extrude(flange_plan, 8 mm, down: true)
+  sketch bolt_plan on xz(-323.5 mm) { heads = repeat(ngon(12, across: 10 mm), at: ring(center: [0, 0], d: 52 mm, count: 4, start: 45 deg)) }
+  bolts = extrude(bolt_plan, 7 mm, down: true)
+  // Yoke ears
+  sketch ear_plan on yz(-22 mm) { ear = slot(from: [329 mm, 0], to: [388 mm, 0], width: 24 mm) }
+  ear = extrude(ear_plan, 8 mm)
+  other_ear = repeat(ear, count: 2, by: [36 mm, 0, 0])
+  // Cross
+  sketch cross_x on yz(-21 mm) { rod = circle(d: cross_d, center: [388 mm, 0]) }
+  journal_x = extrude(cross_x, 42 mm)
+  sketch cross_z on xy(-21 mm) { rod = circle(d: cross_d, center: [0, 388 mm]) }
+  journal_z = extrude(cross_z, 42 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

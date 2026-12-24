@@ -1,0 +1,22 @@
+partdown 3
+part "Headlight insert and rim" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#e6eef2"
+  bought
+  designation "H4 60/55 W headlight insert"
+  param lens_d = 183 mm in 165..200 mm "Estimated: from photos, +/- 10 mm: chrome rim"
+  param cz = 885 mm in 860..905 mm "Estimated: from photos, +/- 8 mm: centre height"
+  param front_y = 457 mm in 440..475 mm "Estimated: from photos, +/- 8 mm: front of the rim ahead of the engine datum"
+  param bulge = 10 mm in 6..16 mm "Estimated: from photos, +/- 4 mm: how far the glass stands ahead of the rim"
+  let r = lens_d / 2
+  sketch half on xy(cz) { outline = path([0, -front_y + 25 mm], line([r - 9.5 mm, -front_y + 25 mm]), line([r - 9.5 mm, -front_y + 3 mm]), arc([0, -front_y - bulge], radius: 264 mm, way: cw)) }
+  lens = revolve(half, axis: y)
+  // Upright flutes moulded in the glass
+  sketch flute_plan on xz(front_y + 60 mm) { flutes = repeat(rect(3 mm, 200 mm, center: [0, cz]), at: row(from: [-66 mm, 0], to: [66 mm, 0], count: 13)) & circle(d: 150 mm, center: [0, cz]) }
+  flutes = offset(lens.near([0, -front_y - bulge, cz]), by: -0.8 mm, within: flute_plan, down: true)
+  // Chrome rim
+  sketch rim_plan on xy(cz) { ring = polygon([[r - 10 mm, -front_y + 25 mm], [r - 1 mm, -front_y + 25 mm], [r, -front_y + 23 mm], [r, -front_y + 9 mm], [r - 3 mm, -front_y + 2 mm], [r - 8 mm, -front_y], [r - 11 mm, -front_y + 2 mm], [r - 10 mm, -front_y + 6 mm]], corner: [0, 1 mm, 1 mm, 6 mm, 4 mm, 2 mm, 1 mm, 0]) }
+  rim = revolve(rim_plan, axis: y)
+  color rim "#dde1e4"
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

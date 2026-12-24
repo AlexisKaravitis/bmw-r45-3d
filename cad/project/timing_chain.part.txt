@@ -1,0 +1,19 @@
+partdown 3
+part "Timing chain" {
+  material "Chain steel" (density: 6000 kg/m3)
+  color "#565b60"
+  bought
+  designation "Single roller chain 3/8 x 7/32, 50 links"
+  param pitch = 9.525 mm in 9..10 mm "Published: chain pitch, 3/8 inch (BMW manual)"
+  param centres = 105 mm in 100..110 mm "Estimated: crank to cam, worked back from the published 50 links"
+  let r1 = pitch / sin(10 deg) / 2
+  let r2 = pitch / sin(5 deg) / 2
+  // rough: drawn as a band, without its separate links
+  sketch plan on xz {
+    outer = slot(from: [0, 0], to: [0, -centres], width: 2 * r1 + 8 mm, end_width: 2 * r2 + 8 mm)
+    inner = slot(from: [0, 0], to: [0, -centres], width: 2 * r1 + 5 mm, end_width: 2 * r2 + 5 mm)
+    outline = outer - inner
+  }
+  band = extrude(plan, 9 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

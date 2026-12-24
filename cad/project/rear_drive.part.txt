@@ -1,0 +1,52 @@
+partdown 3
+part "Rear drive housing" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param housing_d = 192 mm in 180..205 mm "Estimated: housing diameter"
+  param axle_y = 790 mm in 780..800 mm "Estimated: rear axle behind the crank datum"
+  param axle_z = 331 mm in 325..335 mm "Estimated: from photos, +/- 4 mm: rear tyre radius"
+  let r = housing_d / 2
+  // Round housing, turned about the axle
+  sketch half on xy(axle_z) { outline = polygon([[-56 mm, axle_y], [-56 mm, axle_y + r - 3 mm], [-64 mm, axle_y + r], [-90 mm, axle_y + r - 3 mm], [-107 mm, axle_y + r - 18 mm], [-119 mm, axle_y + 48 mm], [-125 mm, axle_y + 24 mm], [-125 mm, axle_y]], corner: [0, 3 mm, 4 mm, 10 mm, 14 mm, 14 mm, 4 mm, 0]) }
+  housing = revolve(half, axis: x, at: axle_y)
+  // Nose that meets the swinging arm
+  sketch nose_plan on xz(-692.2 mm) { disc = circle(d: 62 mm, center: [-86 mm, axle_z]) }
+  nose = extrude(nose_plan, 22 mm, down: true)
+  sketch neck_plan on xz(-712 mm) { disc = circle(d: 62 mm, center: [-86 mm, axle_z]) }
+  neck = extrude(neck_plan, 60 mm, down: true)
+  // Lug for the right strut
+  sketch lug_plan on yz(-119.5 mm) { lug = slot(from: [axle_y - 72 mm, axle_z + 46 mm], to: [axle_y - 52 mm, axle_z + 30 mm], width: 30 mm) }
+  lug = extrude(lug_plan, 50 mm)
+  // Flange that is bolted to the swinging arm with four studs
+  frame flange_at = place(origin: [-86 mm, 692.2 mm, axle_z], z: [0, -1, 0], x: [1, 0, 0])
+  sketch flange_plan on flange_at { flange = (circle(d: 98 mm) & rect(78.5 mm, 98 mm, center: [-9.75 mm, 0])) - rect(30 mm, 30 mm, center: [-48 mm, 48 mm]) }
+  flange = extrude(flange_plan, 16 mm, down: true)
+  // Bosses for the brake cam below and the shoes' pivot pin above
+  sketch cam_plan on yz(-112 mm) { boss = circle(d: 26 mm, center: [axle_y, axle_z - 88 mm]) }
+  cam_boss = extrude(cam_plan, 56 mm)
+  sketch pivot_plan on yz(-91 mm) { boss = circle(d: 26 mm, center: [axle_y, axle_z + 88 mm]) }
+  pivot_boss = extrude(pivot_plan, 35 mm)
+  // Room for the bevel gears
+  sketch room_plan on xy(axle_z) { room = polygon([[-57 mm, axle_y], [-57 mm, axle_y + 78 mm], [-76 mm, axle_y + 78 mm], [-104 mm, axle_y + 40 mm], [-106 mm, axle_y]], corner: 3 mm) }
+  gear_room = cut(room_plan, axis: x, at: axle_y)
+  sketch pinion_room on xz(-692 mm) { room = circle(d: 52 mm, center: [-86 mm, axle_z]) }
+  pinion_bore = cut(pinion_room, depth: 70 mm)
+  // Opening for the wheel drive and the axle
+  open = cut(along: [[-70 mm, axle_y, axle_z], [-40 mm, axle_y, axle_z]], d: 64 mm)
+  axle_bore = cut(along: [[-140 mm, axle_y, axle_z], [-40 mm, axle_y, axle_z]], d: 20.2 mm)
+  // Filler plug on top, drain plug below, and the cover nuts
+  sketch filler_plan on xy(axle_z + r - 14 mm) { plug = move(ngon(6, across: 19 mm), by: [-78 mm, axle_y - 24 mm]) }
+  filler = extrude(filler_plan, 20 mm)
+  sketch nut_plan on yz(-111 mm) { nuts = repeat(ngon(6, across: 10 mm), at: ring(center: [axle_y, axle_z], d: 142 mm, count: 8, start: 22.5 deg)) }
+  nuts = extrude(nut_plan, 14 mm)
+  cam_bore = cut(along: [[-120 mm, axle_y, axle_z - 88 mm], [-50 mm, axle_y, axle_z - 88 mm]], d: 14.1 mm)
+  pin_bore = cut(along: [[-86.1 mm, axle_y, axle_z + 88 mm], [-50 mm, axle_y, axle_z + 88 mm]], d: 14.05 mm)
+  flange_taps = hole(flange_at, at: [[12.5 mm, 37.5 mm], [12.5 mm, -37.5 mm], [-31 mm, 25.5 mm], [-31 mm, -25.5 mm]], thread: "M8", depth: 15 mm)
+  frame strut_at = place(origin: [-119.5 mm, axle_y - 72 mm, axle_z + 46 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  strut_tap = hole(strut_at, at: [0, 0], thread: "M12", depth: 34 mm)
+  frame cam_axis = place(origin: [0, axle_y, axle_z - 88 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle = place(origin: [-86 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

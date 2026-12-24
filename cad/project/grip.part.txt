@@ -1,0 +1,11 @@
+partdown 3
+part "Handlebar grip" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Grip, 22 mm bar"
+  param side: count = 1 in -1..1 "Estimated: 1 is the left side, -1 the right"
+  grip_body = tube(along: [[side * 225 mm, -209.52 mm, 982.05 mm], [side * 319 mm, -184.6 mm, 953.8 mm]], d: 33 mm)
+  bore = cut(along: [[side * 212 mm, -213 mm, 986 mm], [side * 340 mm, -179 mm, 947.5 mm]], d: 23 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

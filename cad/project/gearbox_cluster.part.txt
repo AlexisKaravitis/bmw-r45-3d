@@ -1,0 +1,35 @@
+partdown 3
+// Order along the shaft from the manual drawing: 5th, 3rd, 2nd, 4th, 1st. Tooth counts are estimated, chosen to match the five published ratios.
+part "Gearbox cluster shaft" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by machine then "hobbing" then heat_treat
+  param gear_module = 2.5 mm in 2..3 mm "Estimated: gear module"
+  sketch shaft_plan on xz(-174 mm) { rod = circle(d: 24 mm) }
+  shaft = extrude(shaft_plan, 117 mm, down: true)
+  frame g0_at = place(origin: [0, 180 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Driven by the input shaft
+  sketch g0_plan on g0_at { g = gear(36, module: gear_module, backlash: 0.1 mm, turn: 323.5412 deg) }
+  primary = extrude(g0_plan, 13 mm)
+  // Gear 1
+  frame g1_at = place(origin: [0, 262 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch g1_plan on g1_at { g = gear(18, module: gear_module, backlash: 0.1 mm) }
+  gear_1 = extrude(g1_plan, 11 mm)
+  // Gear 2
+  frame g2_at = place(origin: [0, 230 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch g2_plan on g2_at { g = gear(24, module: gear_module, backlash: 0.1 mm) }
+  gear_2 = extrude(g2_plan, 11 mm)
+  // Gear 3
+  frame g3_at = place(origin: [0, 214 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch g3_plan on g3_at { g = gear(29, module: gear_module, backlash: 0.1 mm) }
+  gear_3 = extrude(g3_plan, 11 mm)
+  // Gear 4
+  frame g4_at = place(origin: [0, 246 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch g4_plan on g4_at { g = gear(32, module: gear_module, backlash: 0.1 mm) }
+  gear_4 = extrude(g4_plan, 11 mm)
+  // Gear 5
+  frame g5_at = place(origin: [0, 198 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch g5_plan on g5_at { g = gear(34, module: gear_module, backlash: 0.1 mm) }
+  gear_5 = extrude(g5_plan, 11 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

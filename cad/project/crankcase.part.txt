@@ -1,0 +1,92 @@
+partdown 3
+// Crank axis runs front to back through X=0. Front of the bike is toward -Y.
+part "Crankcase" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param half_w = 75 mm in 72..80 mm "Estimated: crank centre to cylinder face"
+  param offset = 38 mm in 30..44 mm "Estimated: from photos, +/- 12 mm: left cylinder ahead of right"
+  param crank_z = 410 mm in 390..430 mm "Estimated: crank axis in the engine axes; the engine sits 30 lower on the bike"
+  param main_bore = 65 mm in 64..66 mm "Published: main bearing bore in the case (BMW manual)"
+  param tappet_bore = 22 mm in 21.98..22.01 mm "Published: tappet bore, 21.985 to 22.006"
+  // Main casting: tunnel-type case, seen from the side
+  sketch side_plan on yz(-half_w) { outline = polygon([[-100 mm, 250 mm], [-100 mm, 510 mm], [-65 mm, 545 mm], [80 mm, 545 mm], [112 mm, 513 mm], [112 mm, 250 mm]], corner: [4 mm, 22 mm, 40 mm, 40 mm, 14 mm, 4 mm]) }
+  body = extrude(side_plan, 2 * half_w)
+  // Stiffening ribs along the outside of both walls
+  sketch rib_plan on yz(-half_w - 4 mm) { ribs = rect(196 mm, 5 mm, center: [6 mm, 272 mm]) + rect(196 mm, 5 mm, center: [6 mm, 528 mm]) }
+  ribs = extrude(rib_plan, 2 * half_w + 8 mm)
+  // Side walls above the cylinders, level with the starter housing
+  sketch flank_plan on yz(half_w - 2 mm) { flank = rect(210 mm, 38 mm, center: [6 mm, 526 mm]) }
+  flank_l = extrude(flank_plan, 23 mm)
+  flank_r = mirror(flank_l, across: yz)
+  // Crank chamber
+  sketch chamber_plan on xz(48 mm) { room = rect(2 * half_w - 18 mm, 148 mm, center: [0, crank_z - 3 mm], corner: 30 mm) }
+  chamber = cut(chamber_plan, depth: 96 mm)
+  // Camshaft tunnel and the oil drain down to the sump
+  sketch cam_plan on xz(60 mm) { room = rect(56 mm, 90 mm, center: [0, crank_z - 95 mm], corner: 26 mm) }
+  cam_room = cut(cam_plan, depth: 120 mm)
+  sketch drain_plan on xy(250 mm) { room = rect(118 mm, 150 mm, center: [0, 0], corner: 12 mm) }
+  drain = cut(drain_plan, both: true, depth: 52 mm)
+  // Main bearing line and camshaft bearings
+  sketch main_plan on xz { bores = circle(d: main_bore, center: [0, crank_z]) }
+  mains = cut(main_plan)
+  sketch cam_front_plan on xz(101 mm) { bore = circle(d: 40.02 mm, center: [0, crank_z - 105 mm]) }
+  cam_front = cut(cam_front_plan, depth: 45 mm)
+  sketch cam_rear_plan on xz(-55 mm) { bore = circle(d: 24.01 mm, center: [0, crank_z - 105 mm]) }
+  cam_rear = cut(cam_rear_plan, depth: 40 mm)
+  // Room for the flywheel flange
+  sketch flange_plan on xz(-74.5 mm) { room = circle(d: 92 mm, center: [0, crank_z]) }
+  flange_room = cut(flange_plan, depth: 40 mm)
+  // Cylinder seats, left ahead of right
+  sketch left_plan on yz(half_w + 5 mm) { seat = circle(d: 78.3 mm, center: [-offset / 2, crank_z]) }
+  left_seat = cut(left_plan, depth: 30 mm)
+  sketch right_plan on yz(-half_w + 25 mm) { seat = circle(d: 78.3 mm, center: [offset / 2, crank_z]) }
+  right_seat = cut(right_plan, depth: 30 mm)
+  tappet_lf = cut(along: [[20 mm, -49 mm, crank_z + -99.276 mm], [96 mm, -49 mm, crank_z + -77.524 mm]], d: tappet_bore)
+  tube_lf = cut(along: [[71.5 mm, -49 mm, crank_z + -84.536 mm], [96 mm, -49 mm, crank_z + -77.524 mm]], d: 24 mm)
+  tappet_lr = cut(along: [[20 mm, 11 mm, crank_z + -99.276 mm], [96 mm, 11 mm, crank_z + -77.524 mm]], d: tappet_bore)
+  tube_lr = cut(along: [[71.5 mm, 11 mm, crank_z + -84.536 mm], [96 mm, 11 mm, crank_z + -77.524 mm]], d: 24 mm)
+  tappet_rf = cut(along: [[-20 mm, -11 mm, crank_z + -99.276 mm], [-96 mm, -11 mm, crank_z + -77.524 mm]], d: tappet_bore)
+  tube_rf = cut(along: [[-71.5 mm, -11 mm, crank_z + -84.536 mm], [-96 mm, -11 mm, crank_z + -77.524 mm]], d: 24 mm)
+  tappet_rr = cut(along: [[-20 mm, 49 mm, crank_z + -99.276 mm], [-96 mm, 49 mm, crank_z + -77.524 mm]], d: tappet_bore)
+  tube_rr = cut(along: [[-71.5 mm, 49 mm, crank_z + -84.536 mm], [-96 mm, 49 mm, crank_z + -77.524 mm]], d: 24 mm)
+  // Stud threads
+  sketch stud_l on yz(half_w + 5 mm) { holes = repeat(circle(d: 10.02 mm), at: grid(center: [-offset / 2, crank_z], count: [2, 2], step: [93 mm, 72 mm])) }
+  studs_l = cut(stud_l, depth: 13 mm)
+  sketch stud_r on yz(-half_w + 8 mm) { holes = repeat(circle(d: 10.02 mm), at: grid(center: [offset / 2, crank_z], count: [2, 2], step: [93 mm, 72 mm])) }
+  studs_r = cut(stud_r, depth: 13 mm)
+  // Tunnel and hole for the front engine bolt, under the camshaft
+  sketch tunnel_plan on yz { tunnel_o = circle(d: 25 mm, center: [-4 mm, 266 mm]) }
+  bolt_tunnel = extrude(tunnel_plan, 2 * half_w + 8 mm, both: true)
+  sketch bolt_plan on yz { bore = circle(d: 14 mm, center: [-4 mm, 266 mm]) }
+  engine_bolt = cut(bolt_plan)
+  sketch band_plan on yz(95.4 mm) { band = rect(208.9 mm, 12.9 mm, center: [5.55 mm, 538.45 mm]) }
+  band_l = extrude(band_plan, 1.6 mm)
+  band_r = mirror(band_l, across: yz)
+  color band_l "#1b1c1e"
+  color band_r "#1b1c1e"
+  sketch rib_plan_l on yz(96 mm) { field = rect(18.5 mm, 21.5 mm, center: [-89.25 mm, 519.25 mm]) }
+  rib_field_l = cut(rib_plan_l, depth: 2.5 mm)
+  sketch rib_plan_r on yz(-93.5 mm) { field = rect(18.5 mm, 21.5 mm, center: [-89.25 mm, 519.25 mm]) }
+  rib_field_r = cut(rib_plan_r, depth: 3.5 mm)
+  color rib_field_l "#1b1c1e"
+  color rib_field_r "#1b1c1e"
+  sketch rib_rib_plan on yz(93.1 mm) { ribs = repeat(rect(3 mm, 21.5 mm), at: row(from: [-93.875 mm, 519.25 mm], to: [-84.625 mm, 519.25 mm], count: 2)) }
+  rib_ribs_l = extrude(rib_rib_plan, 3.4 mm)
+  rib_ribs_r = mirror(rib_ribs_l, across: yz)
+  sketch low_rib_plan_l on yz(75 mm) { field = rect(19 mm, 204 mm, center: [-89.5 mm, 402 mm]) }
+  low_rib_field_l = cut(low_rib_plan_l, depth: 2 mm)
+  sketch low_rib_plan_r on yz(-73 mm) { field = rect(19 mm, 204 mm, center: [-89.5 mm, 402 mm]) }
+  low_rib_field_r = cut(low_rib_plan_r, depth: 3 mm)
+  color low_rib_field_l "#1b1c1e"
+  color low_rib_field_r "#1b1c1e"
+  sketch low_rib_rib_plan on yz(72.6 mm) { ribs = repeat(rect(3 mm, 204 mm), at: row(from: [-94.25 mm, 402 mm], to: [-84.75 mm, 402 mm], count: 2)) }
+  low_rib_ribs_l = extrude(low_rib_rib_plan, 2.9 mm)
+  low_rib_ribs_r = mirror(low_rib_ribs_l, across: yz)
+  frame crank_line = place(origin: [0, 0, crank_z], z: [0, 1, 0], x: [1, 0, 0])
+  frame cam_line = place(origin: [0, 0, crank_z - 105 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat_l = place(origin: [0, -offset / 2, crank_z], z: [1, 0, 0], x: [0, 0, 1])
+  frame seat_r = place(origin: [0, offset / 2, crank_z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

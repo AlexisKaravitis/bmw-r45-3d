@@ -1,0 +1,14 @@
+partdown 3
+part "Locknut with washer" {
+  material "Steel, class 8, zinc plated" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "ISO 7040 M{d:mm} locknut, class 8"
+  param d = 8 mm in 4..14 mm "Estimated: thread size"
+  sketch washer_plan on xy { washer = circle(d: 2 * d) }
+  washer = extrude(washer_plan, 0.16 * d)
+  sketch nut_plan on xy(0.16 * d - 0.01 mm) { nut = ngon(6, across: 1.6 * d) }
+  nut = extrude(nut_plan, 0.95 * d)
+  bore = cut(along: [[0, 0, -1 mm], [0, 0, 2 * d]], d: d + 0.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

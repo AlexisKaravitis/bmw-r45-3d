@@ -1,0 +1,22 @@
+partdown 3
+part "Crank sprocket" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#767c82"
+  made by machine then "hobbing" then heat_treat
+  param teeth: count = 18 in 15..44 "Estimated: teeth; the cam wheel has exactly twice the crank wheel"
+  param pitch = 9.525 mm in 9..10 mm "Published: chain pitch, 3/8 inch (BMW manual)"
+  param width = 5.2 mm in 4..6 mm "Published: single-row 3/8 x 7/32 inch chain (BMW manual)"
+  let pcd = pitch / sin(180 deg / teeth)
+  // Toothed disc, gaps cut for the 6.35 mm rollers
+  sketch plan on xz {
+    disc = circle(d: pcd + 4.5 mm)
+    gaps = spin(circle(d: 6.5 mm, center: [pcd / 2, 0]), count: teeth)
+    outline = disc - gaps
+  }
+  wheel = extrude(plan, width, both: true)
+  // Hub
+  sketch hub_plan on xz(-9 mm) { hub = circle(d: 48.02 mm) }
+  hub = extrude(hub_plan, 11.6 mm)
+  bore = hole(hub.back, at: [0, 0], d: 35.02 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

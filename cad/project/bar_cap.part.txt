@@ -1,0 +1,15 @@
+partdown 3
+part "Handlebar clamp, cap" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#4a4d50"
+  made by forge then machine
+  or made by machine, material "6061-T6"
+  param width = 24 mm in 18..32 mm "Estimated: clamp width"
+  frame post = place(origin: [46 mm, -20 mm, 721.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Upper half, with a gap below so that the bolts grip the bar
+  sketch plan on post { block = rect(width, 46 mm, corner: 4 mm) }
+  block = extrude(plan, 13.8 mm)
+  bar_bore = cut(along: [[20 mm, -20.3 mm, 720.4 mm], [70 mm, -20.3 mm, 720.4 mm]], d: 22 mm)
+  bolt_holes = hole(block.top, at: [[46 mm, -3.5 mm], [46 mm, -36.5 mm]], d: 6.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

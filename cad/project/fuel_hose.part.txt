@@ -1,0 +1,11 @@
+partdown 3
+part "Fuel hose" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Fuel hose, 8 mm bore"
+  param back = 0 mm in 0..40 mm "Estimated: how far this side's carburettor sits behind the left one"
+  hose = tube(along: spline([[112 mm, 70 mm, 571 mm], [112 mm, 70.5 mm, 548 mm], [130 mm, 104 mm + 0.2 * back, 520 mm], [178 mm, 180 mm + 0.6 * back, 500 mm], [205 mm, 206 mm + back, 470 mm], [207 mm, 208 mm + back, 432 mm], [207 mm, 208 mm + back, 405.2 mm]]), d: 10.5 mm)
+  bore = cut(along: [[112 mm, 70 mm, 580 mm], [112 mm, 70 mm, 555.5 mm]], d: 8.1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Side reflector" {
+  material "Acrylic and ABS" (density: 1150 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "Amber side reflector"
+  param length = 124 mm in 100..135 mm "Estimated: from photos, +/- 5 mm: length along the fork leg"
+  param width = 31 mm in 24..38 mm "Estimated: from photos, +/- 4 mm: width"
+  // Local X points away from the bike, local Z up the leg; the back follows the slider
+  sketch case_plan on yz(17 mm) { case = rect(width, length, corner: 4 mm) }
+  case = extrude(case_plan, 11 mm)
+  sketch face_plan on yz(28 mm) { face = rect(width - 6 mm, length - 6 mm, corner: 3 mm) }
+  face = extrude(face_plan, 2 mm)
+  color face "#e8920f"
+  back = cut(along: [[0, 0, -80 mm], [0, 0, 80 mm]], d: 47.1 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Headlight shell" {
+  material "ABS"
+  color "#1b1c1e"
+  made by injection_mold
+  or made by print, material "ABS"
+  param lens_d = 183 mm in 165..200 mm "Estimated: from photos, +/- 10 mm: chrome rim"
+  param cz = 885 mm in 860..905 mm "Estimated: from photos, +/- 8 mm: centre height"
+  param front_y = 457 mm in 440..475 mm "Estimated: from photos, +/- 8 mm: front of the rim ahead of the engine datum"
+  let r = lens_d / 2
+  param depth = 100 mm in 85..125 mm "Estimated: shell depth"
+  // Bucket, turned about its own axis, open at the front
+  sketch half on xy(cz) { outline = path([r - 5 mm, -front_y + 25.2 mm], line([r - 5 mm, -front_y + 48 mm]), arc([40 mm, -front_y + depth], radius: 80 mm, way: ccw), line([0, -front_y + depth]), line([0, -front_y + depth - 4 mm]), line([38 mm, -front_y + depth - 4 mm]), arc([r - 9 mm, -front_y + 48 mm], radius: 76 mm, way: cw), line([r - 9 mm, -front_y + 25.2 mm])) }
+  bucket = revolve(half, axis: y)
+  // Mounting bosses
+  sketch boss_plan on yz(r - 9 mm) { boss = circle(d: 19 mm, center: [-front_y + 35 mm, cz]) }
+  boss_l = extrude(boss_plan, 9.6 mm)
+  boss_r = mirror(boss_l, across: yz)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

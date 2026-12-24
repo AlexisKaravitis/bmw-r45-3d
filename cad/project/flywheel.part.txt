@@ -1,0 +1,21 @@
+partdown 3
+part "Flywheel and starter ring" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#7b8187"
+  made by forge then turn
+  or made by machine, material "1018 steel"
+  param ring_d = 226 mm in 200..240 mm "Estimated: starter ring outside"
+  param teeth: count = 111 in 80..130 "Estimated: starter ring teeth"
+  param thick = 12 mm in 8..18 mm "Estimated: disc thickness"
+  sketch plan on xz(-112.6 mm) { disc = circle(d: ring_d - 14 mm) }
+  disc = extrude(plan, thick, down: true)
+  sketch ring_plan on xz(-112.6 mm) { ring = circle(d: ring_d) - spin(rect(5 mm, 2.8 mm, center: [ring_d / 2 - 1 mm, 0]), count: teeth) - circle(d: 170 mm) }
+  gear_ring = extrude(ring_plan, 10 mm, down: true)
+  // Friction ring for the clutch plate
+  sketch face_plan on xz(-112.6 mm - thick + 1 mm) { ring = circle(d: 172 mm) - circle(d: 100 mm) }
+  face = extrude(face_plan, 4 mm, down: true)
+  // Five flywheel bolts
+  sketch bolt_plan on xz(-112.6 mm - thick + 0.5 mm) { heads = repeat(ngon(6, across: 17 mm), at: ring(center: [0, 0], d: 54 mm, count: 5)) }
+  bolts = extrude(bolt_plan, 4.4 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

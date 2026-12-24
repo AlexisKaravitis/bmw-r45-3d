@@ -1,0 +1,33 @@
+partdown 3
+part "Piston" {
+  material "Piston alloy AlSi12" (density: 2680 kg/m3)
+  color "#cfd2d4"
+  made by cast then turn
+  param piston_d = 69.97 mm in 69.9..70.5 mm "Published: piston diameter, grade B 69.965 to 69.975"
+  param crown = 37.45 mm in 35..40 mm "Estimated: pin centre to crown edge"
+  param dome = 5.7 mm in 0..8 mm "Estimated: height of the convex crown, set to give the published 9.2:1 ratio"
+  param skirt = 21 mm in 18..24 mm "Estimated: skirt below the pin"
+  param pin_d = 22.005 mm in 21.9..22.1 mm "Published: pin bore in the piston, 22.002 to 22.007"
+  let r = piston_d / 2
+  let dome_r = (r * r + dome * dome) / (2 * dome)
+  // Outside, with its convex crown
+  sketch half on xy { outline = path([-skirt, 0], line([-skirt, r]), line([crown, r]), arc([crown + dome, 0], radius: dome_r, way: cw)) }
+  body = revolve(half, axis: x)
+  // Pockets that clear both valves near the top of the stroke
+  valve_pocket_in = cut(along: [[10.98 mm + 36.2 mm * cos(29 deg), 36.2 mm * sin(29 deg), 0], [10.98 mm + 70 mm * cos(29 deg), 70 mm * sin(29 deg), 0]], d: 36.8 mm)
+  valve_pocket_ex = cut(along: [[10.98 mm + 36.2 mm * cos(29 deg), -36.2 mm * sin(29 deg), 0], [10.98 mm + 70 mm * cos(29 deg), -70 mm * sin(29 deg), 0]], d: 36.8 mm)
+  // Three ring grooves
+  sketch groove_plan on xy { grooves = rect(1.54 mm, 6.4 mm, center: [crown - 7.75 mm, r]) + rect(2.07 mm, 6.4 mm, center: [crown - 13 mm, r]) + rect(3.56 mm, 6.4 mm, center: [crown - 19.75 mm, r]) }
+  grooves = cut(groove_plan, axis: x)
+  // Room for the rod between the pin bosses
+  sketch slot_plan on body.left { gap = circle(d: 58 mm) & rect(24 mm, 80 mm) }
+  rod_gap = cut(slot_plan, depth: crown + skirt - 9 mm)
+  // Lightening pockets either side of the pin bosses
+  sketch side_plan on yz(-skirt) { pockets = circle(d: 58 mm) - rect(80 mm, 33 mm) }
+  side_pockets = cut(side_plan, both: true, depth: 2 * (crown + skirt - 9 mm))
+  // Pin bore
+  sketch pin_plan on xz { bore = circle(d: pin_d) }
+  pin_bore = cut(pin_plan)
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

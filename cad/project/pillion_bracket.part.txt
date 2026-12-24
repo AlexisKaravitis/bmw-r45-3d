@@ -1,0 +1,20 @@
+partdown 3
+part "Pillion footrest and silencer plate" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by laser then weld then coat
+  param plate_t = 10 mm in 6..12 mm "Estimated: plate thickness"
+  param peg_d = 22 mm in 16..26 mm "Estimated: peg diameter"
+  // Plate bolted to the frame at the swinging arm pivot; its lower end carries the silencer
+  sketch plate_plan on yz(152.1 mm) {
+    plate = polygon([[398 mm, 380 mm], [400 mm, 406 mm], [466 mm, 406 mm], [560 mm, 392 mm], [576 mm, 376 mm], [578 mm, 340 mm], [616 mm, 292 mm], [610 mm, 270 mm], [588 mm, 270 mm], [544 mm, 330 mm], [474 mm, 344 mm], [446 mm, 379 mm]], corner: 7 mm)
+    holes = circle(d: 8.4 mm, center: [412 mm, 390 mm]) + circle(d: 8.4 mm, center: [452 mm, 388 mm]) + circle(d: 8.4 mm, center: [600 mm, 284.4 mm])
+    outline = plate - holes
+  }
+  plate = extrude(plate_plan, plate_t)
+  peg = tube(along: [[158 mm, 554 mm, 372 mm], [262 mm, 554 mm, 372 mm]], d: peg_d)
+  // Gusset under the peg
+  sketch gusset_plan on xz(-550 mm) { gusset = polygon([[159 mm, 364 mm], [208 mm, 364 mm], [159 mm, 330 mm]]) }
+  gusset = extrude(gusset_plan, 8 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

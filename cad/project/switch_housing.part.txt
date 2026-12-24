@@ -1,0 +1,16 @@
+partdown 3
+part "Left switch housing" {
+  material "ABS"
+  color "#1b1c1e"
+  made by injection_mold
+  or made by print, material "ABS"
+  param box_w = 44 mm in 34..54 mm "Estimated: height of the switch box"
+  // Ring round the bar, screwed to the end of the lever perch
+  ring = tube(along: [[168.139 mm, -227.853 mm, 987.471 mm], [175.716 mm, -225.296 mm, 987.210 mm]], d: 40 mm)
+  sketch box_plan on xy(984 mm - box_w / 2) { box = rect(12.5 mm, 19 mm, center: [169.3 mm, -253 mm], corner: 3 mm) }
+  box = extrude(box_plan, box_w)
+  bar_bore = cut(along: [[150 mm, -234 mm, 988 mm], [212 mm, -213 mm, 986 mm]], d: 22.6 mm)
+  frame screws_at = place(origin: [168.139 mm, -227.853 mm, 987.471 mm], z: [-0.947083, -0.319641, 0.032556], x: [0.030834, 0.010406, 0.999470])
+  screw_holes = hole(screws_at, at: [[16.3 mm, 0], [-16.3 mm, 0]], d: 5.3 mm, depth: 9 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

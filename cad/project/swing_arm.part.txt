@@ -1,0 +1,59 @@
+partdown 3
+part "Swinging arm" {
+  material "Steel tube, painted" (density: 7850 kg/m3)
+  color "#161719"
+  made by weld then coat
+  // rough: tubes are drawn thick-walled, so the weight is stated
+  mass 4.5 kg
+  param tube_d = 50 mm in 46..60 mm "Estimated: drive-side tube outside"
+  param left_d = 38 mm in 32..46 mm "Estimated: plain-side tube outside"
+  param pivot_y = 424 mm in 405..440 mm "Estimated: from photos, +/- 15 mm: pivot 366 ahead of the rear axle"
+  param pivot_z = 355 mm in 345..385 mm "Estimated: from photos, +/- 15 mm: pivot above the ground"
+  // Right tube, which houses the drive shaft
+  frame right_line = place(origin: [-72.080 mm, 457.793 mm, 351.881 mm], z: [-0.061163, 0.993902, -0.091745], x: [1, 0, 0])
+  sketch right_plan on right_line { tube_o = circle(d: tube_d) }
+  right_tube = extrude(right_plan, 227.595 mm)
+  // Left tube
+  left_tube = tube(along: [[76 mm, pivot_y, pivot_z], [84 mm, 500 mm, 350 mm], [84 mm, 772 mm, 332 mm]], d: left_d, bend: 60 mm)
+  // Cross member at the pivot, stepped round the universal joint
+  sketch cross_plan on xy(pivot_z - 21 mm) { plate = polygon([[-36 mm, 403 mm], [70 mm, 403 mm], [84 mm, 446 mm], [-18 mm, 446 mm], [-54 mm, 480 mm], [-72 mm, 480 mm], [-72 mm, 456 mm], [-36 mm, 441 mm]], corner: 3 mm) }
+  cross = extrude(cross_plan, 42 mm)
+  // Pivot bosses
+  sketch boss_r_plan on yz(-121 mm) { boss = slot(from: [pivot_y, pivot_z], to: [500 mm, 350 mm], width: 50 mm) }
+  right_boss = extrude(boss_r_plan, 25 mm)
+  sketch boss_l_plan on yz(62 mm) { boss = circle(d: 50 mm, center: [pivot_y, pivot_z]) }
+  left_boss = extrude(boss_l_plan, 60 mm)
+  // Axle boss on the left
+  sketch axle_plan on yz(66 mm) { boss = circle(d: 54 mm, center: [790 mm, 331 mm]) }
+  axle_boss = extrude(axle_plan, 36 mm)
+  // Lug for the left strut
+  sketch lug_plan on yz(78 mm) { lug = slot(from: [718 mm, 336 mm], to: [718 mm, 377 mm], width: 30 mm) }
+  strut_lug = extrude(lug_plan, 41.5 mm)
+  // Flange that carries the rear drive
+  frame nose_at = place(origin: [-86 mm, 684 mm, 331 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch nose_plan on nose_at { flange = circle(d: 98 mm) & rect(78.5 mm, 98 mm, center: [-9.75 mm, 0]) }
+  nose = extrude(nose_plan, 8 mm)
+  cup_plate = tube(along: [[-86 mm, 650 mm, 331 mm], [-86 mm, 685 mm, 331 mm]], d: 62 mm)
+  // Bore for the drive shaft, wider at the coupling
+  bore = cut(along: [[-71.223 mm, 443.878 mm, 353.165 mm], [-86.122 mm, 685.988 mm, 330.817 mm]], d: 40 mm)
+  bore_end = cut(along: [[-86 mm, 646 mm, 331 mm], [-86 mm, 704 mm, 331 mm]], d: 53 mm)
+  joint_room = cut(along: [[-70 mm, 370 mm, pivot_z], [-70 mm, 446 mm, pivot_z]], d: 67 mm)
+  axle_bore = cut(along: [[40 mm, 790 mm, 331 mm], [120 mm, 790 mm, 331 mm]], d: 20.2 mm)
+  pivot_l = cut(along: [[96 mm, pivot_y, pivot_z], [130 mm, pivot_y, pivot_z]], d: 28 mm)
+  pivot_r = cut(along: [[-130 mm, pivot_y, pivot_z], [-94 mm, pivot_y, pivot_z]], d: 28 mm)
+  // Stud holes in the flange, and the tapped hole for the left strut
+  frame studs_at = place(origin: [-86 mm, 692 mm, 331 mm], z: [0, 1, 0], x: [1, 0, 0])
+  stud_holes = hole(studs_at, at: [[12.5 mm, 37.5 mm], [12.5 mm, -37.5 mm], [-31 mm, 25.5 mm], [-31 mm, -25.5 mm]], d: 8.4 mm, depth: 9 mm)
+  frame strut_at = place(origin: [119.5 mm, 718 mm, 377 mm], z: [1, 0, 0], x: [0, 1, 0])
+  strut_tap = hole(strut_at, at: [0, 0], thread: "M12", depth: 25 mm)
+  // Flat that clears the tyre
+  sketch tyre_plan on yz { tyre = circle(r: 339 mm, center: [790 mm, 331 mm]) }
+  tyre_flat = cut(tyre_plan, both: true, depth: 111.6 mm)
+  frame pivot = place(origin: [0, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle = place(origin: [0, 790 mm, 331 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame strut_l = place(origin: [133 mm, 718 mm, 377 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame strut_r = place(origin: [-133 mm, 718 mm, 377 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame shaft_line = place(origin: [-70 mm, 424 mm, 355 mm], z: [-0.061163, 0.993902, -0.091745], x: [1, 0, 0])
+  frame pinion_line = place(origin: [-86 mm, 0, 331 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Fork spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#c4c7ca"
+  made by form as "Spring winding"
+  param side: count = 1 in -1..1 "Estimated: 1 is the left leg, -1 the right"
+  param wire = 4.25 mm in 4..4.5 mm "Published: wire (BMW manual, partly legible)"
+  param free_length = 490 mm in 480..500 mm "Published: free length (old model's manual figure)"
+  param outer_d = 27 mm in 25..27.8 mm "Estimated: outside, inside the 28 mm tube bore"
+  param fitted = 453.6 mm in 330..480 mm "Estimated: length in the drawn stance"
+  param turns: count = 36 in 25..60 "Estimated: number of turns"
+  frame low = place(origin: [side * 91 mm, -58.4 mm, 237.1 mm + wire / 2], z: [0, 0, 1], x: [1, 0, 0])
+  coil = tube(along: helix(d: outer_d - wire, pitch: (fitted - wire) / turns, turns: turns, about: low), d: wire)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+// Drawn at the left cylinder power-stroke top dead centre. Peak angles follow the published valve timing.
+part "Camshaft" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  made by cast then grind
+  or made by machine, material "1018 steel"
+  param lift = 6.756 mm in 6..7 mm "Published: cam lift (26 kW)"
+  param base_d = 28 mm in 27..29 mm "Published: cam base circle"
+  param front_d = 24.973 mm in 24.9..25 mm "Published: front journal, 24.967 to 24.980"
+  param rear_d = 23.973 mm in 23.9..24 mm "Published: rear journal, 23.967 to 23.980"
+  param nose_r = 10.1 mm in 4..12 mm "Estimated: nose radius, set so the valves open and close at the published angles with 2 mm clearance"
+  let reach = base_d / 2 + lift - nose_r
+  // Peak angles from the published timing: inlet 16/44, exhaust 56/4 degrees, 308 degree cam
+  let a_le = 74.029 deg - 122 deg
+  let a_li = 74.029 deg - 232 deg
+  let a_re = 285.971 deg - 302 deg
+  let a_ri = 285.971 deg - 52 deg
+  // Shaft and journals
+  sketch shaft_plan on xz(-66 mm) { rod = circle(d: 21 mm) }
+  shaft = extrude(shaft_plan, 132 mm)
+  sketch front_plan on xz(60 mm) { rod = circle(d: front_d) }
+  front_journal = extrude(front_plan, 60.4 mm)
+  sketch rear_plan on xz(-92 mm) { rod = circle(d: rear_d) }
+  rear_journal = extrude(rear_plan, 30 mm)
+  // Four lobes: left exhaust, right exhaust, left inlet, right inlet
+  sketch le on xz(42 mm) { lobe = slot(from: [0, 0], to: [reach * sin(a_le), reach * cos(a_le)], width: base_d, end_width: 2 * nose_r) }
+  lobe_le = extrude(le, 14 mm)
+  sketch re on xz(4 mm) { lobe = slot(from: [0, 0], to: [reach * sin(a_re), reach * cos(a_re)], width: base_d, end_width: 2 * nose_r) }
+  lobe_re = extrude(re, 14 mm)
+  sketch li on xz(-18 mm) { lobe = slot(from: [0, 0], to: [reach * sin(a_li), reach * cos(a_li)], width: base_d, end_width: 2 * nose_r) }
+  lobe_li = extrude(li, 14 mm)
+  sketch ri on xz(-56 mm) { lobe = slot(from: [0, 0], to: [reach * sin(a_ri), reach * cos(a_ri)], width: base_d, end_width: 2 * nose_r) }
+  lobe_ri = extrude(ri, 14 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame rim_ex_l = track(le)
+  frame rim_in_l = track(li)
+  frame rim_ex_r = track(re)
+  frame rim_in_r = track(ri)
+}

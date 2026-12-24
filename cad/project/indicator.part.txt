@@ -1,0 +1,22 @@
+partdown 3
+part "Indicator" {
+  material "Acrylic and ABS" (density: 1150 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "Indicator, 21 W"
+  param lens_w = 64 mm in 50..80 mm "Estimated: from photos, +/- 5 mm: lens width"
+  param lens_h = 50 mm in 40..75 mm "Estimated: from photos, +/- 5 mm: lens height"
+  param body_l = 61 mm in 50..80 mm "Estimated: from photos, +/- 5 mm: length of the black body"
+  param lens_t = 15 mm in 10..20 mm "Estimated: lens thickness"
+  // Black body; local Z points the way the lens faces
+  sketch body_plan on xy { body = rect(lens_w - 1 mm, lens_h - 1 mm, corner: 10 mm) }
+  body = extrude(body_plan, body_l, down: true)
+  soft_back = fillet(edges(body.bottom, body.sides), 17 mm)
+  // Amber lens
+  sketch lens_plan on xy { lens = rect(lens_w, lens_h, corner: 10 mm) }
+  lens = extrude(lens_plan, lens_t)
+  soft = fillet(edges(lens.top, lens.sides), 4 mm)
+  color lens "#e8850c"
+  color soft "#e8850c"
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

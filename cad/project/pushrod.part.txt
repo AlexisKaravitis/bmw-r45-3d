@@ -1,0 +1,11 @@
+partdown 3
+part "Pushrod" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#9da2a6"
+  made by turn
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+
+  param rod_d = 8 mm in 6..10 mm "Estimated: pushrod diameter"
+  rod = tube(along: [[61 mm, side * 30 mm, -87.541 mm], [288.5 mm, side * 30 mm, -22.429 mm]], d: rod_d)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

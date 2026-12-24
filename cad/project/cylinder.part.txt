@@ -1,0 +1,44 @@
+partdown 3
+// X runs outward from the crank axis, Y to the rear, Z up. The right side is the mirror image.
+part "Cylinder barrel" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param bore = 70 mm in 69.9..70.6 mm "Published: cylinder bore (grade B is 70.005 to 70.015)"
+  param base_x = 75 mm in 70..80 mm "Estimated: crank centre to barrel base"
+  param top_x = 187 mm in 170..200 mm "Estimated: crank centre to head joint"
+  param core_d = 88 mm in 80..95 mm "Estimated: barrel outside, under the fins"
+  // Fins 168 wide and 187 high, scaled from photos, +/- 8 mm
+  param fin_t = 3.2 mm in 2..5 mm "Estimated: fin thickness"
+  param fins: count = 10 in 6..12 "Estimated: from photos, +/- 1: number of barrel fins"
+  param stud_y = 93 mm in 78..95 mm "Estimated: stud spacing front to back (general airhead figure)"
+  param stud_z = 72 mm in 70..95 mm "Estimated: stud spacing in height (general airhead figure)"
+  let pitch = (top_x - base_x - 18 mm) / fins
+  // The barrel wall itself, from the crankcase face to the head joint
+  sketch wall_plan on yz(base_x) { ring = circle(d: core_d) }
+  wall = extrude(wall_plan, top_x - base_x)
+  // Base flange that sits on the crankcase
+  sketch flange_plan on yz(base_x) { plate = rect(116 mm, 98 mm, corner: 14 mm) }
+  base_flange = extrude(flange_plan, 9 mm)
+  // Cooling fins
+  sketch fin_plan on yz(base_x + 14 mm) { fin = polygon([[-83.8 mm, 23.6 mm], [-61.7 mm, 68.8 mm], [-26.5 mm, 92.4 mm], [11.8 mm, 93.5 mm], [45.6 mm, 73.1 mm], [82.3 mm, 23.6 mm], [80.8 mm, -23.6 mm], [51.4 mm, -66.6 mm], [7.3 mm, -91.4 mm], [-41.2 mm, -84.9 mm], [-76.4 mm, -36.5 mm]], corner: [70.0 mm, 70.0 mm, 61.1 mm, 60.0 mm, 70.0 mm, 62.4 mm, 70.0 mm, 70.0 mm, 67.3 mm, 52.6 mm, 70.0 mm]) }
+  fin = extrude(fin_plan, fin_t)
+  more_fins = repeat(fin, count: fins, by: [pitch, 0, 0])
+  // Spigot that locates the barrel in the crankcase
+  sketch spigot_plan on yz(base_x) { ring = circle(d: 78 mm) }
+  spigot = extrude(spigot_plan, 8 mm, down: true)
+  // Working bore
+  sketch bore_plan on yz { ring = circle(d: bore) }
+  bore_cut = cut(bore_plan)
+  // Clearance for the four long studs
+  sketch stud_plan on yz { holes = repeat(circle(d: 10.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [stud_y, stud_z])) }
+  stud_holes = cut(stud_plan)
+  // Channels in the fins for the two pushrod tubes
+  channel_front = cut(along: [[60 mm, -30 mm, -87.828 mm], [200 mm, -30 mm, -47.759 mm]], d: 18 mm)
+  channel_rear = cut(along: [[60 mm, 30 mm, -87.828 mm], [200 mm, 30 mm, -47.759 mm]], d: 18 mm)
+  frame axis_line = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // Line of the tappets, square to the camshaft
+  frame tappet_line = place(origin: [0, 0, -105 mm], z: [0.961399, 0, 0.275159], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

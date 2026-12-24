@@ -1,0 +1,129 @@
+Working notes on every published size found for the BMW R45, with where each came from. Written while the CAD was drawn.
+They are in reading order, and later batches overrule earlier ones: batches 6 and 7 come straight from BMW's repair manual.
+"Old model" is an earlier 3D page by someone else that this project started from and replaced.
+MANUAL READ = read by eye from the scanned manual. CONFLICT = sources disagree. INFERENCE = reasoned, not printed anywhere.
+----------------------------------------------------------------------------------------------------
+# R45 sources. Batch 1 (from pages already read). mm unless stated
+bore x stroke | 70.0 x 61.5 | horizonsunlimited.com/node/2546, w6rec.com/duane/bmw/engine.htm | VERIFIED
+cylinder bore grade A/B/C | 69.995-70.005 / 70.005-70.015 / 70.015-70.025 | both above | VERIFIED
+piston OD A/B/C | 69.955-.965 / 69.965-.975 / 69.975-.985 ; clearance 0.030-0.050 | both | VERIFIED
+crankpin OD | 47.975-47.991 (nominal 48) | both | VERIFIED
+big end ID / rod big-end width / crankpin width | 52.000-52.015 / 21.883-21.935 / 22.065-22.149 | both | VERIFIED
+small end ID / bush ID | 24.000-24.021 / 22.015-22.020 | both | VERIFIED
+gudgeon pin OD | 21.995-22.000 (nominal 22) | both | VERIFIED
+rings top/2nd/oil | 1.478-1.490 / 2.010-2.022 / 3.478-3.522 | both | VERIFIED
+valve heads in/ex | 34 / 32 | both | VERIFIED
+valve length in/ex | independent 98.8-100.2 / 99.1-99.5 ; manual 100/99.3 (26kW) | both | VERIFIED for 26 kW
+valve guide | 45 long x 14 OD x 7 ID | both | VERIFIED
+valve seat OD | 36.2 | both | VERIFIED
+valve spring wire/free length | 4.25 / 43.5 or 46.0 | both | VERIFIED (wire)
+cam lift/base circle | 6.756 / 28 | both | VERIFIED (26 kW cam)
+tappet OD | 21.955-21.975 (nominal 22) | both | VERIFIED
+width | 688 | motoplanete.us R45 1978 | VERIFIED
+height | 1080 | motoplanete.us | VERIFIED (without mirrors)
+seat height | 770 | motoplanete.us | VERIFIED
+tank | 22 l | motoplanete.us, ultimatespecs | VERIFIED
+length | 2110 (motoplanete) vs 2180 (manual) | CONFLICT, being checked
+wheelbase | 1390 (motoplanete, manual) vs 1400 (totalmotorcycle, cyclechaos R65) | CONFLICT, being checked
+tyres | 3.25-18 front, 4.00-18 rear | totalmotorcycle, ultimatespecs | VERIFIED
+front disc / rear drum | 260 / 200 | totalmotorcycle 1978 R45 | VERIFIED
+# Batch 2 (settled; use these)
+MRR = https://www.motorradundreisen.de/motorraddatenbank/bmw/r-45-10721.html ; CYCLE = https://badcurator.org/resources/Magazines/Cycle-Jul79/BMW-R65.pdf (R65 shares chassis) ; CW = https://issues.cycleworld.com/article/1978/12/1/bmw-r65
+steering head angle | 63 deg from horizontal = 27 deg rake (MRR; same page has 62 deg = 28 deg rake for 1985) ; old model assumed 28 rake | MRR | USE 27 deg for 1978-84. Manual's "fork angle 42 deg" is NOT the head angle: CONFLICT/ERROR in old model, probably the steering lock figure
+trail | 96 | MRR | VERIFIED. At 27 deg rake and 311 front radius the wheel offset from steering axis is 311*sin27-96*cos27 = 55.7
+wheelbase | 1390 (manual, motoplanete) ; 1389 measured (CYCLE) ; 54.8in=1392 (CW) ; 1400 on MRR/totalmotorcycle is a rounding | USE 1390 | VERIFIED
+length | 2110 (MRR + motoplanete) vs 2180 manual | CONFLICT, two sources against one, but the two may share a source ; USE 2110 unless later line says otherwise
+width / height | 688 / 1080 | MRR + motoplanete | VERIFIED
+seat height | 770 (1978-79 MRR, motoplanete; CW Sep78 30.3in=770) ; 750 listed 1980-84 ; 805 measured unladen by CYCLE | USE 770
+ground clearance | manual 105 with 75 kg rider ; CYCLE 127, CW 162 (6.4in), both unladen and measured differently | CONFLICT by load state
+fork tube | 36 | CW | VERIFIED
+fork travel / rear travel | 175 / 110 | MRR, motorcyclespecs.co.za R65 | VERIFIED
+rims | 1.85B x 18 front, 2.50B x 18 rear | MRR, CYCLE | VERIFIED
+front disc / rear drum | 260, dual-piston caliper / 200 single leading shoe (simplex) | CYCLE, MRR | VERIFIED. Old spec line "36 mm caliper piston", 2 pistons, one front disc standard (dual discs on some European bikes)
+gearbox | 4.40/2.86/2.07/1.67/1.50 | CYCLE overall 15.14/9.84/7.12/5.75/5.16 divided by 3.44 | VERIFIED
+engine oil 2.0-2.25 l, gearbox 0.8 l | CYCLE 2.3/0.8 | VERIFIED
+clutch plate | 160 | CW | VERIFIED
+weight 205 kg, gross 398 kg, tank 22 l | MRR | VERIFIED
+handlebar | manual 650 ; CW Sep78 press R65 28.8in = 732 | CONFLICT by market/bar version ; USE 650 (R45 manual)
+engine 56 mm narrower than large airheads | CW | VERIFIED, supports 688 engine width
+new price 5880 DM ; years 1978-85 | MRR | VERIFIED
+# Batch 3 (final). HOG = http://www.hogranch.com/bmwmodels/r45.html ; BGC = bmwgroup-classic.com R 45 page
+length | CONFLICT three ways: 2180 (manual), 2110 (MRR, motoplanete), 2210 (HOG; also R65 on cyclechaos) | USE 2180. THIS REPLACES the 2110 advice above. Tyres alone span 1390+330+311=2031, so 2110 leaves only 79 mm for the tail and plate; 2110 is probably a misprint of 2210 (inference)
+final drive | 3.89 = 35:9 (26 kW), 4.25 = 34:8 (20 kW) | HOG | VERIFIED
+gear ratios, rims, tyres, 260 disc, 200 simplex drum, 205/398 kg, width 688, height 1080 | HOG | VERIFIED again
+carburettors | Bing 64/28/303-304 (26 kW), 64/26/303-304 (20 kW), throats 28/26 | HOG | VERIFIED
+production | 28,158 | HOG, de-academic.com/dic.nsf/dewiki/124635 | VERIFIED ; price 5880 DM, 1978-85 | BGC | VERIFIED
+top speed | 160 km/h (26 kW), 145 (20 kW) | BGC, HOG | old code comment said 148 is "the manual's top speed": CONFLICT
+rear strut length | 320 eye to eye | dappermotor.com YSS RD222-320P for R45 1978-85 | VERIFIED by aftermarket listing ; USE 320
+exhaust header | aftermarket silencers fit a 35 manifold on R45/R65/R65LS (bayermotor.de r45-65-78-84) ; manual says 32 x 1.5 | CONFLICT ; 32 bore + 2x1.5 wall = 35 OD fits both (inference) ; USE 35 OD, 32 ID. Crossovers: one up to 09/1980, two on 09/1980-84 sets
+silencer diameter 87 | MANUAL ONLY
+connecting rod length 118 | MANUAL ONLY (no independent page found; both spec pages say not listed)
+spring 7.5 wire, 57.5 OD, 190.5 installed ; clutch spring 163 ; brake shoe area ; master cylinder ; handlebar tube 22 | MANUAL ONLY
+NO SOURCE (must stay labelled estimated): fork leg centre spacing (old model 194), fork offset (derived 55.7 at 27 deg), crank height above ground, engine fore-aft position, crankcase/gearbox casting outline and length, fin count/pitch/size, cylinder height, bore-to-stud spacing, valve included angle, rocker geometry, frame tube diameter and path, tank/seat/side cover/mudguard shape, silencer length, instrument and headlight sizes, spoke layout, bar bend
+# Old model geometry audit (measured from its code, floor = 0)
+length 2061 (needs 2180) | rider seat top 800-804 (needs 770) | bar top about 1010 without mirrors (needs 1080) ; mirrors 1226 | grips span 664 (needs 650) | wheelbase 1390 OK | engine width 688 OK by left half 344 only (right cylinder removed) | rake 28 (needs 27) | struts 315.7 (needs 320), and set asymmetrically at y -118 / +146 | header 32 OD (needs 35) | lowest point 180, exhaust (Cycle measured 127, CW 162, manual 105 with rider): too high | both wheels touch the floor while the centre stand is down: cannot both be so | valves drawn parallel to bore and about 62 long with no heads (real 100/99.3 long, 34/32 heads, hemispherical chamber implies inclined valves) | wheel spokes: comment says 10 roots, code draws 12
+# Arithmetic: displacement 473.36 cc OK ; stroke/bore 0.879 so 0.87 should print 0.88 ; piston speed 13.3 at 6500 OK, 14.86 at 7250 so manual line is a misprint, as the old page said ; gear ratios x 3.44 match CYCLE ; 5th at 7250 with 3.89 and 1.98 m gives 148 km/h, so published 160 needs about 7860 rpm, above the 7650 limit: unresolved
+# BATCH 4 (manual hunt + part dimensions). Axes for anything placed: rear axle = length origin, front toward -Y, floor Z=0
+MANUAL: German BMW repair manual for R45/R65/R65LS, 286 pages, exists at manualslib.de/manual/97637 (read-only viewer). Only the torque page (PDF p6) and unit table (p7) were seen as images. Its later pages were then put behind a Cloudflare human check, which was left alone, so section 11/23/31/46 drawings were NOT read. The page-22 text layer is OCR rubbish: do not use.
+swing-arm pivot pin 10+2 Nm, locknut 100+20 Nm, strut bolts 35+5 Nm, axle nuts 48 Nm, axle clamp 17 Nm, pinion nut 165 Nm | manual PDF p6, manualslib.de/manual/97637 | VERIFIED (matches old page within its ranges)
+fork inner tube | 36 dia x 545 long, R45/R65 up to 1985 | boxer-parts.eu/fork-tube-36mm-x-545mm-for-r45-r65-1985-chrome | VERIFIED (parts dealer listing) ; old model draws an unbroken 36 tube with only 336 showing
+bevel drive teeth | 34/8 = 4.25 (27 hp), 35/9 = 3.89 (35 hp) | bmwmotorcycletech.info/ringgears.htm | VERIFIED
+gearbox ratios 4.400/2.860/2.070/1.670/1.500 are the standard airhead 5-speed set | same page | VERIFIED ; tooth counts not given there
+cylinder/head stud centres | 93 x 72 | bmwmotorcycletech.info/cylinders.htm | GENERAL AIRHEAD FIGURE, page does not confirm it for the R45 (old model uses 80 x 80, unsourced). Which axis is 93 is not stated
+cylinder base spigot | 97, later 99 | same page | large airheads; NOT confirmed for R45
+wheelbase | 1400 for R45/R65, 1390 for R65LS | forums.bmwmoa.org/threads/39537 | CONFLICT continues ; keep 1390 (manual, plus 1389 measured by Cycle)
+# BATCH 5 (part dimensions). Same axes note as batch 4
+exhaust header OD | 35 (dealer states "35 mm OD") | euromotoelectrics.com/product-p/exmanifold217.htm (09/1980-85 double-crossover set) ; bayermotor lists 35 for the earlier single-crossover set too | VERIFIED. Settles the batch 3 conflict: USE 35 OD ; 32 ID with 1.5 wall is still inference
+exhaust crossovers | front + rear crossover from 09/1980 ; one before | same pages | VERIFIED
+steering head bearings | taper roller 28 x 52 x 16, two ; stem top thread/nut M28 x 1.5 | bobsmotorcycles.com/microfiche/parts/r45-n-ece/31/31_0296 (R45/N fiche) | VERIFIED. So steering stem journal is 28 dia (old model drew 26) and the head-tube seat bore is 52
+fork bridge bolts M10 x 45 | same fiche | VERIFIED
+gearbox bearings, airhead 5-speed in general | input front NU204E 20x47 ; cluster rear 6304 = 20x52x15 ; output front 6403 = 17x62x17 ; seals input 40x26.5x9, output 66.3x40x7, shifter 26x16x7 | largiader.com/tech/airtrans | GENERAL AIRHEAD, page does not name R45. 6304 and NU204 bore/width are standard bearing sizes, not from the page
+crank timing sprocket | BMW 11 21 1 335 586 fits R45 from 09/1978, shared with the larger airheads | euromotoelectrics.com/product-p/timingsprocket586.htm | part shared VERIFIED ; tooth count NOT given. Cam must turn at half crank speed so the cam sprocket has exactly twice the teeth ; chain is 50 links, 3/8 in pitch
+fork tube 545 long, struts 320, header 35, bearings above | VERIFIED items new since the first report
+STILL NOTHING PUBLISHED FOUND: con-rod 118 and silencer 87 (manual only) ; cylinder height ; R45 stud centres ; piston compression height ; yoke/fork leg centres ; frame tube diameter ; silencer length ; headlight, dial, tank and seat sizes ; camshaft-to-crank centre distance ; crank web and flywheel sizes ; sprocket teeth ; gearbox tooth counts and shaft centres ; universal joint ; brake shoe width. Label every one of these ESTIMATED unless photos-2043.txt covers it
+# BATCH 6. MANUAL READ = printed figure read by eye from BMW's German manual scan, manualslib.de/manual/97637. Pn = PDF page ; code = manual page
+# Two table sets: 78-80 = P13-28 (11-0/3 to 11-0/18) ; 81 on = P29 on (11-0/19 on). "same" = identical in both
+rod length centre to centre | 118 +/-0.1 | P24 11-0/14 | MANUAL READ. SETTLED
+valve lengths | R45 BOTH powers: inlet 103 +/-0.2, exhaust 102.5 +/-0.2 ; 100 / 99.3 is the R65 only | P16 11-0/6, P32 11-0/22 same | MANUAL READ. OLD MODEL WRONG for 26 kW, and my batch 1 "VERIFIED for 26 kW" is WITHDRAWN (w6rec gives the R65 figure)
+valve layout | valves hang in a V | P13, P29 | MANUAL READ. Old model's parallel valves are WRONG (angle not stated)
+valve heads 34 / 32 ; stems 6.96 -0.015 ; rim min 1.0 in, 1.2 ex | P16-17, P32-33 same | MANUAL READ
+valve guide | 42 long both, 14 OD, 7 ID | P18 11-0/8, P34 same | MANUAL READ. Old model and w6rec say 45: use 42
+valve seat ring 36.2 OD in 36 bore ; seat angle 90 ; seat width approx 1.2 in / 1.4 ex | P17 11-0/7, P33 same | MANUAL READ. Old model's 1.5 / 2.0 widths contradicted
+valve spring 4.25 wire, 31.9 OD, free 46 brown or 43.5 blue, 29 kp at 37.6, 70 kp at 28.5, 6 coils total, block 25 ; rocker 1:1.39 on needles | P19 11-0/9, P35 same | MANUAL READ
+valve timing 20 kW 6/34/46/6 before TDC, 26 kW 16/44/56/4 after TDC ; clearance 0.10/0.20 | P16, P32 same | MANUAL READ
+cam | flange bearing 40 OD, 25 bore ; journals 25 front, 24 rear ; base circle 28 ; lift 6.198 (20 kW), 6.756 (26 kW) ; tappet 22 ; chain 3/8 x 7/32 single, 50 links | P18, P20 11-0/10 | MANUAL READ
+oil pump outer rotor 57 dia, housing 57.2, rotor height 14 ; relief spring free 68 | P15-16, P31-32 | MANUAL READ
+crank | main journals 59.971-59.990 (nominal 60) ; main bearing bore in case and cap 65 ; bearing cap bore 130 ; bush wall 2.5 ; front ball-bearing seat 35 shaft, 62 housing ; sprocket seat 35 | P21-23 11-0/11 to 13 | MANUAL READ
+crankpin 48, 22 wide ; rod big end bore 52, 22 wide ; small end bore 24, bush bore 22 | P23-24 | MANUAL READ
+main bearing radial clearance | 0.017-0.066 red, 0.019-0.067 blue | P21 | MANUAL READ (old model 0.035-0.065)
+piston | skirt measured 14 above its lower edge (R65: 18) ; dia A 69.955-69.965, B 69.965-69.975, C 69.975-69.985 ; pin offset 1.0 ; pin 22 ; rings 1.5 / 2.0 / 3.5 high | P25-27 | MANUAL READ
+piston compression height | NOT printed. Scaled off the P25 drawing using the 70 width: pin centre to crown edge about 35, to dome top about 42, pin centre to skirt bottom about 33 ; the pin itself scales to 18 not 22, so the drawing is only schematic: +/-4 | DRAWING, not a published figure
+top speed | seated 140 (20 kW) / 148 (26 kW) ; lying down 145 / 160 | P28 11-0/18 | MANUAL READ. Settles the 148 v 160 conflict: both are right
+piston speed at 7250 | 14.8 in both table sets | P14, P30 | MANUAL READ. Old page's "manual prints 13.3, misprint" does NOT hold for this edition
+stroke/bore 0.87, 473.4 cm3, 8.2 / 9.2:1, 20 kW 6500, 26 kW 7250, 31.3 Nm 5000, 37.5 Nm 5500 | P13, P29 same | MANUAL READ
+# BATCH 6 part 2. MANUAL READ, same scan. STOPPED EARLY: a Cloudflare human check showed at P249 and P251 (frame data); it was not touched.
+engine 81-on tables P36-40 (11-0/26 to 30) | cam, crank, bearing, rod and cylinder bore sizes match 78-80 ; rod 118 +/-0.1 again (P40) ; cylinder surface roughness 1.5 um | MANUAL READ (old model 3-7 um)
+steering lock | 42 each side ; the line the old model calls "fork angle 42" is the fork's TURNING angle, not the head angle | P190 31-0/3, P192 31-0/5 same | MANUAL READ. OLD MODEL MISQUOTED. Head angle is not in the fork tables: keep 27 deg rake (MRR)
+trail | approx 96, not adjustable | P190, P192 same | MANUAL READ
+fork stanchion 36 OD (-0.050/-0.075), 28 bore ; slider bore 36 ; damper piston 27.7 | P190-191 31-0/4 | MANUAL READ
+fork setting | top of stanchion to machined face on LOWER yoke = 190 | P190, P192 same | MANUAL READ. Use it to place the yokes (old model about 202 to the yoke top)
+fork spring free length 490 (+12) ; lower yoke forged light alloy, sliders cast light alloy ; oil 0.190 l per leg | P190-191 | MANUAL READ
+fork travel 17? and spring wire 4.?5 | last/middle digit under the watermark ; fits 175 (other sources) and 4.25 (old model) | P190-191 | PARTLY READ
+handlebar tube 22 ; width 65? | P200 32-0/3 | tube MANUAL READ ; width partly under the watermark, fits 650
+bevel drive 34:8 = 4.25, 35:9 = 3.89 | P209 33-0/3, P211 33-0/5 same | MANUAL READ
+rear travel 110 | P209, P211 same | MANUAL READ
+strut spring | installed 190.5, free 244 +/-4, OD 57.5, ID 42.5, so wire 7.5 | P210 33-0/4 | MANUAL READ. Strut eye-to-eye is NOT given: 320 stays an aftermarket figure
+differences 78-80 v 81-on | rear drive oil 0.25 v 0.35 l ; tooth backlash 0.15-0.20 v 0.08-0.15 ; crown wheel side play none v 0.1 | P209, P211 | MANUAL READ
+NOT READ in the manual: P41-42 piston 81-on ; P46-50 crank/cam/head exploded views, oil filter section ; P118-124 carburettor and airbox ; P141-142 exhaust (header and silencer sizes) ; P146-151 clutch ; P159-164 gearbox ; P185-187 drive shaft ; P194 fork section ; P202, P232 controls ; P228-231 brakes ; P240-246 wheels ; P249-251 frame and dimensions ; P277-283 instruments, lights
+STILL OPEN because of that: header 32 v 35, silencer 87, ground clearance 105, overall length 2180. Earlier marks for these stand
+
+BATCH 7 (read directly from the scanned BMW manual, manualslib.de/manual/97637, all MANUAL READ; 1978-80 tables unless said)
+Frame p46-0/3 (PDF 249) and 1981 table p46-0/5 (PDF 251), same in both: width over engine 688; height without mirrors, unladen 1080; seat height unladen 770; overall length 2180; wheelbase 1390; max wheel track offset 4; ground clearance with 75 kg rider 105; weight with fuel and tools 205 kg; gross 398 kg. Frame: double-loop, OVAL-section steel tube, bolted-on rear section; plate and frame number on right steering-head gusset.
+Exhaust p18-0/3 (PDF 141): silencer dia 87; exhaust pipe 32 x 1.5 as printed. Aftermarket headers sell as 35 OD, so 35 OD x 32 ID stays an INFERENCE.
+Clutch p21-0/3 (PDF 146): diaphragm spring 2.6 thick, free height 15.2 +/-0.5, flattened dia 163; plate total thickness 6 +/-0.25, OD 160; free play at lever 2.
+Gearbox p23-0/3 (PDF 159): 4.4, 2.86, 2.07 clear; 4th (1.67) and 5th (1.50) part hidden by watermark but consistent. Oil 0.8 l. Shaft end float 0-0.1; loose gears on shaft 0.15-0.30. No tooth counts printed.
+Gearbox drawing (PDF 164): three shafts (input, layshaft cluster, output); input gear drives the layshaft; helical teeth on the input gear, layshaft and 5th gear; output shaft order from one end: 5th, 3rd, 2nd, 4th, 1st (1st largest); input shaft has a coil-spring cam damper; three shift forks.
+Brakes p34-0/3 (PDF 228): front disc 260, min thickness 4.6; pad area per disc 42 cm2; caliper piston 36; master cylinder piston 13; rear simplex full-hub drum 200 (max 201.5); lining WIDTH 30; lining area 107 cm2.
+Wheels p36-0/3 (PDF 240): cast alloy 1.85B x 18 front, 2.50B x 18 rear; tyres 3.25-18 / 4.00-18.
+Rear wheel drawing (PDF 246): lattice of straight crossing spokes in two planes from a wide hub, taper roller bearings, riveted splined drive ring.
+Human check seen earlier by the previous reader did not appear on these pages.

@@ -1,0 +1,12 @@
+partdown 3
+part "Big-end bearing shells" {
+  material "Steel-backed white metal" (density: 7900 kg/m3)
+  color "#c2a878"
+  bought
+  designation "Big-end shell pair, 48 mm"
+  param inner_d = 48.03 mm in 48..48.1 mm "Published: crankpin 47.975-47.991 plus 0.023-0.069 clearance"
+  param outer_d = 52 mm in 51.9..52.02 mm "Published: big end bore 52.000 to 52.015"
+  sketch plan on xz { ring = circle(d: outer_d) - circle(d: inner_d) }
+  shells = extrude(plan, 17 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

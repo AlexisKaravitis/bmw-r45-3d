@@ -1,0 +1,14 @@
+partdown 3
+part "Rear axle" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then thread
+  param axle_d = 20 mm in 17..22 mm "Estimated: axle diameter"
+  sketch plan on yz(-140 mm) { rod = circle(d: axle_d) }
+  axle_rod = extrude(plan, 262 mm)
+  sketch nut_plan on yz(-139.5 mm) { nut = ngon(6, across: 30 mm) }
+  nut = extrude(nut_plan, 14 mm)
+  sketch head_plan on yz(102.5 mm) { head = circle(d: 30 mm) }
+  head = extrude(head_plan, 12 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Inlet rubber" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Inlet connecting hose"
+  param bore = 46.2 mm in 44..48 mm "Estimated: fits over the head spigot"
+  sketch half on xy { wall = polygon([[212 mm + bore / 2, 89 mm], [212 mm + bore / 2 + 3 mm, 89 mm], [212 mm + bore / 2 + 3 mm, 131 mm], [212 mm + 20.1 mm, 131 mm], [212 mm + 20.1 mm, 122 mm], [212 mm + 16 mm, 121.8 mm], [212 mm + 16 mm, 102.2 mm], [212 mm + bore / 2, 102.2 mm]]) }
+  hose = revolve(half, axis: y, at: 212 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Air cleaner housing" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param half_w = 96 mm in 84..108 mm "Estimated: from photos, +/- 12 mm: half the housing width"
+  param wall = 4 mm in 3..6 mm "Estimated: wall thickness"
+  // Side outline from photos, +/- 6 mm: level with the starter housing, rounded down behind
+  sketch side_plan on yz(-half_w) { outline = polygon([[108.5 mm, 545.2 mm], [108.5 mm, 626 mm], [246 mm, 626 mm], [298 mm, 604 mm], [312 mm, 560 mm], [308 mm, 508 mm], [296 mm, 491 mm], [178 mm, 491 mm], [150 mm, 545.2 mm]], corner: [0, 0, 70 mm, 36 mm, 40 mm, 14 mm, 10 mm, 20 mm, 20 mm]) }
+  body = extrude(side_plan, 2 * half_w)
+  edge_l = fillet(edges(body.end), 12 mm)
+  edge_r = fillet(edges(body.start), 12 mm)
+  sketch room_plan on yz { room = polygon([[112.5 mm, 550 mm], [112.5 mm, 622 mm], [246 mm, 622 mm], [295 mm, 601 mm], [308 mm, 560 mm], [304 mm, 509 mm], [294 mm, 495 mm], [181 mm, 495 mm], [153 mm, 550 mm]], corner: [0, 0, 66 mm, 32 mm, 36 mm, 10 mm, 6 mm, 16 mm, 16 mm]) }
+  room = cut(room_plan, both: true, depth: 2 * (half_w - 14 mm))
+  // Cast ducts out to the two carburettor hoses, staggered like the cylinders
+  sketch hump_plan_l on yz(half_w - 1 mm) { hump = slot(from: [224 mm, 586 mm], to: [224 mm, 524 mm], width: 50 mm, end_width: 60 mm) }
+  hump_l = extrude(hump_plan_l, 17 mm, draft: 22 deg)
+  hump_soft_l = fillet(edges(hump_l.end), 8 mm)
+  frame flank_r = place(origin: [-half_w + 1 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch hump_plan_r on flank_r { hump = slot(from: [262 mm, -586 mm], to: [262 mm, -524 mm], width: 50 mm, end_width: 60 mm) }
+  hump_r = extrude(hump_plan_r, 17 mm, draft: 22 deg)
+  hump_soft_r = fillet(edges(hump_r.end), 8 mm)
+  duct_l = tube(along: [[half_w - 13 mm, 224 mm, 522 mm], [118 mm, 224 mm, 522 mm], [152 mm, 224 mm, 500 mm]], d: 54 mm, bend: 29 mm)
+  duct_r = tube(along: [[-half_w + 13 mm, 262 mm, 522 mm], [-118 mm, 262 mm, 522 mm], [-152 mm, 262 mm, 500 mm]], d: 54 mm, bend: 29 mm)
+  bore_l = cut(along: [[half_w - 20 mm, 224 mm, 522 mm], [118 mm, 224 mm, 522 mm], [153 mm, 224 mm, 499.353 mm]], d: 40 mm, bend: 29 mm)
+  bore_r = cut(along: [[-half_w + 20 mm, 262 mm, 522 mm], [-118 mm, 262 mm, 522 mm], [-153 mm, 262 mm, 499.353 mm]], d: 40 mm, bend: 29 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

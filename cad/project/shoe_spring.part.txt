@@ -1,0 +1,15 @@
+partdown 3
+part "Brake shoe return spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#c4c7ca"
+  made by form as "Spring winding"
+  param at_z = 66 mm in -70..70 mm "Estimated: above or below the axle"
+  param wire = 1.6 mm in 1.2..2 mm "Estimated: wire"
+  coil = tube(along: helix(d: 6.4 mm, pitch: 3 mm, turns: 15, about: place(origin: [-36 mm, -22.5 mm, at_z], z: [0, 1, 0], x: [1, 0, 0])), d: wire)
+  // Ends that hook through the shoe webs
+  sketch cap_plan on xz(23.5 mm) { cap = circle(d: 8 mm, center: [-36 mm, at_z]) }
+  cap = extrude(cap_plan, 2 mm, down: true)
+  hook = tube(along: [[-36 mm, -22 mm, at_z], [-36 mm, -30 mm, at_z], [-21 mm, -30 mm, at_z]], d: 2.8 mm, bend: 3 mm)
+  far = mirror(cap + hook, across: xz)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

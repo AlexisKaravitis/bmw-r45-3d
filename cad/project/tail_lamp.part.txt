@@ -1,0 +1,14 @@
+partdown 3
+part "Tail and brake lamp" {
+  material "Acrylic and ABS" (density: 1150 kg/m3)
+  color "#b3121c"
+  bought
+  designation "Tail lamp, 21 W brake light"
+  param rear_y = 1203 mm in 1185..1220 mm "Estimated: from photos, +/- 8 mm: rear end of the lamp"
+  param half_w = 78 mm in 65..95 mm "Estimated: half width"
+  // Lens, bulging to the rear
+  sketch plan on xy(675 mm) { outline = polygon([[-half_w, 1151 mm], [half_w, 1151 mm], [half_w, rear_y - 16 mm], [half_w * 0.75, rear_y - 9 mm], [half_w * 0.45, rear_y - 3 mm], [half_w * 0.15, rear_y], [-half_w * 0.15, rear_y], [-half_w * 0.45, rear_y - 3 mm], [-half_w * 0.75, rear_y - 9 mm], [-half_w, rear_y - 16 mm]], corner: [0, 0, 8 mm, 40 mm, 40 mm, 40 mm, 40 mm, 40 mm, 40 mm, 8 mm]) }
+  lamp = extrude(plan, 51 mm)
+  rim = fillet(edges(lamp.top + lamp.bottom, lamp.sides), 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

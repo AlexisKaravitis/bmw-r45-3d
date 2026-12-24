@@ -1,0 +1,38 @@
+partdown 3
+part "Rocker cover" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#bdc0c1"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param base_x = 262 mm in 255..270 mm "Estimated: crank centre to cover joint"
+  param half_width = 344 mm in 340..350 mm "Published: half of the 688 mm engine width, to the end of the cap nut"
+  param wall = 3.5 mm in 2.5..5 mm "Estimated: wall thickness"
+  let top_x = half_width - 9 mm
+  // Tapered outer shell, 229 long and 174 high, scaled from photos, +/- 6 mm
+  sketch low on yz(base_x) { outline = polygon([[-114 mm, 22 mm], [-84 mm, 64 mm], [-36 mm, 86 mm], [16 mm, 87 mm], [62 mm, 68 mm], [112 mm, 22 mm], [110 mm, -22 mm], [70 mm, -62 mm], [10 mm, -85 mm], [-56 mm, -79 mm], [-104 mm, -34 mm]], corner: [56.4 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 43.5 mm, 52.2 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm]) }
+  sketch mid on yz(base_x + 26 mm) { outline = polygon([[-112.3 mm, 21.3 mm], [-82.7 mm, 62.1 mm], [-35.5 mm, 83.4 mm], [15.8 mm, 84.4 mm], [61.1 mm, 66 mm], [110.3 mm, 21.3 mm], [108.3 mm, -21.3 mm], [69 mm, -60.1 mm], [9.8 mm, -82.5 mm], [-55.2 mm, -76.6 mm], [-102.4 mm, -33 mm]], corner: [54.2 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 41.7 mm, 50.2 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm]) }
+  sketch high on yz(top_x) { outline = polygon([[-91.2 mm, 13.6 mm], [-67.2 mm, 39.7 mm], [-28.8 mm, 53.3 mm], [12.8 mm, 53.9 mm], [49.6 mm, 42.2 mm], [89.6 mm, 13.6 mm], [88 mm, -13.6 mm], [56 mm, -38.4 mm], [8 mm, -52.7 mm], [-44.8 mm, -49 mm], [-83.2 mm, -21.1 mm]], corner: [30.9 mm, 65.7 mm, 70.0 mm, 70.0 mm, 70.0 mm, 22.7 mm, 27.6 mm, 70.0 mm, 70.0 mm, 70.0 mm, 43.8 mm]) }
+  shell_low = loft([low, mid])
+  shell_high = loft([mid, high])
+  soft_edge = fillet(edges(shell_high.end), 8 mm)
+  // Four ribs across the middle that wrap round the cover
+  sketch rib_plan on xy(-19 mm) { rib = polygon([[base_x + 1 mm, -117 mm], [base_x + 27 mm, -117 mm], [top_x + 4 mm, -93 mm], [top_x + 4 mm, 91 mm], [base_x + 27 mm, 115 mm], [base_x + 1 mm, 115 mm]], corner: [1 mm, 10 mm, 12 mm, 12 mm, 10 mm, 1 mm]) }
+  rib_1 = extrude(rib_plan, 5 mm)
+  ribs = repeat(rib_1, count: 4, by: [0, 0, 11 mm])
+  // Hollow inside for the rockers
+  sketch in_low on yz(base_x) { outline = polygon([[-110 mm, 21 mm], [-81.1 mm, 61.1 mm], [-34.7 mm, 82.1 mm], [15.4 mm, 83.1 mm], [59.8 mm, 64.9 mm], [108.1 mm, 21 mm], [106.1 mm, -21 mm], [67.5 mm, -59.2 mm], [9.7 mm, -81.2 mm], [-54 mm, -75.4 mm], [-100.4 mm, -32.5 mm]], corner: [53.6 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 41.0 mm, 49.6 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm]) }
+  sketch in_mid on yz(base_x + 25 mm) { outline = polygon([[-108.3 mm, 20.2 mm], [-79.8 mm, 58.9 mm], [-34.2 mm, 79.1 mm], [15.2 mm, 80 mm], [58.9 mm, 62.6 mm], [106.4 mm, 20.2 mm], [104.5 mm, -20.2 mm], [66.5 mm, -57 mm], [9.5 mm, -78.2 mm], [-53.2 mm, -72.7 mm], [-98.8 mm, -31.3 mm]], corner: [51.1 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 39.1 mm, 47.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm]) }
+  sketch in_high on yz(top_x - wall) { outline = polygon([[-87.2 mm, 12.6 mm], [-64.3 mm, 36.8 mm], [-27.5 mm, 49.4 mm], [12.2 mm, 50 mm], [47.4 mm, 39.1 mm], [85.7 mm, 12.6 mm], [84.2 mm, -12.6 mm], [53.6 mm, -35.6 mm], [7.7 mm, -48.9 mm], [-42.8 mm, -45.4 mm], [-79.6 mm, -19.5 mm]], corner: [28.1 mm, 62.2 mm, 70.0 mm, 70.0 mm, 70.0 mm, 20.6 mm, 25.1 mm, 70.0 mm, 70.0 mm, 70.0 mm, 40.0 mm]) }
+  hollow_low = cut(loft: [in_low, in_mid])
+  hollow_high = cut(loft: [in_mid, in_high])
+  // Black square with the central cap nut
+  sketch pad_plan on yz(top_x - wall - 1 mm) { pad = rect(27 mm, 32 mm, corner: 2 mm) }
+  pad = extrude(pad_plan, wall + 5.4 mm)
+  color pad "#1b1c1e"
+  sketch cap_plan on yz(top_x) { nut = circle(d: 17 mm) }
+  cap = extrude(cap_plan, half_width - top_x)
+  cap_soft = fillet(edges(cap.end), 3 mm)
+  color cap "#dde1e4"
+  color cap_soft "#dde1e4"
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

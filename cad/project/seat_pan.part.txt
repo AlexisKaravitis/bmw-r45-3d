@@ -1,0 +1,22 @@
+partdown 3
+part "Seat base" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by stamp then weld then coat
+  param sheet = 2 mm in 1.5..3 mm "Estimated: sheet thickness"
+  // Two side strips that follow the foam, joined by a plate at the front
+  let run = [[425 mm, 681.3 mm], [450 mm, 685.1 mm], [475 mm, 684.6 mm], [500 mm, 682.6 mm], [525 mm, 682.1 mm], [550 mm, 683.2 mm], [600 mm, 686.9 mm], [650 mm, 689.3 mm], [700 mm, 690.5 mm], [750 mm, 693.4 mm], [800 mm, 697.6 mm], [850 mm, 699.8 mm], [900 mm, 702.9 mm], [922 mm, 706.6 mm]]
+  sketch side_plan on yz(67 mm) { strip = stroke(run, width: sheet) }
+  strip_l = extrude(side_plan, 46 mm)
+  strip_r = mirror(strip_l, across: yz)
+  sketch front_plan on yz(-68 mm) { plate = stroke([[425 mm, 681.3 mm], [450 mm, 685.1 mm], [475 mm, 684.6 mm], [500 mm, 682.6 mm], [518 mm, 682.2 mm]], width: sheet) }
+  front = extrude(front_plan, 136 mm)
+  // Tongue that hooks under the frame cross tube
+  sketch tongue_plan on yz(-30 mm) { tongue = stroke([[509 mm, 682 mm], [509 mm, 626 mm], [480 mm, 626 mm]], width: 3 mm) }
+  tongue = extrude(tongue_plan, 60 mm)
+  // Striker for the latch on the right, notched for the latch bolt
+  sketch striker_plan on xy(700.2 mm) { striker = circle(d: 8 mm, center: [-82 mm, 850 mm]) }
+  striker = extrude(striker_plan, 39.2 mm, down: true)
+  notch = cut(along: [[-78 mm, 820 mm, 674 mm], [-78 mm, 880 mm, 674 mm]], d: 6.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

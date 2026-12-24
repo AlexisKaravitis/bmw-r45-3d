@@ -1,0 +1,12 @@
+partdown 3
+part "Swinging arm pivot pin" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  made by turn then thread
+  param pin_d = 24 mm in 20..28 mm "Estimated: pin diameter"
+  sketch plan on yz(98 mm) { rod = circle(d: pin_d) }
+  rod = extrude(plan, 63 mm)
+  sketch nut_plan on yz(152 mm) { nut = ngon(6, across: 36 mm) }
+  nut = extrude(nut_plan, 9 mm)
+  frame centre = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

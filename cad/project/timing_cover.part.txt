@@ -1,0 +1,41 @@
+partdown 3
+part "Timing chain cover" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param depth = 40 mm in 24..46 mm "Estimated: depth over the chain"
+  param width = 150 mm in 140..156 mm "Estimated: cover width"
+  // Outer chest over the chain
+  sketch plan on xz(100 mm) { outline = rect(width, 311 mm, center: [0, 389.5 mm], corner: 34 mm) }
+  chest = extrude(plan, depth)
+  front_edge = fillet(edges(chest.front, chest.sides), 5 mm)
+  // Flanks level with the starter housing
+  sketch flank_plan on yz(width / 2 - 8 mm) { flank = rect(34 mm, 283 mm, center: [-122.4 mm, 403.4 mm]) }
+  flank_l = extrude(flank_plan, 29 mm)
+  sketch joint_plan on yz(width / 2 + 0.6 mm) { joint = rect(8 mm, 38 mm, center: [-103.4 mm, 525.9 mm]) }
+  joint_l = extrude(joint_plan, 20.4 mm)
+  flank_r = mirror(flank_l + joint_l, across: yz)
+  // Room for the chain and both sprockets
+  sketch room_plan on xz(121 mm) { room = slot(from: [0, 410 mm], to: [0, 305 mm], width: 76 mm, end_width: 128 mm) }
+  room = cut(room_plan, depth: 30 mm)
+  // Shaft seal bore round the crank nose, 35 mm bearing seat
+  sketch seal_plan on xz { bore = circle(d: 62.02 mm, center: [0, 410 mm]) }
+  seal = cut(seal_plan)
+  // Black field with upright ribs, below the black band
+  sketch rib_plan_l on yz(96 mm) { field = rect(31.5 mm, 230 mm, center: [-122.25 mm, 415 mm]) }
+  rib_field_l = cut(rib_plan_l, depth: 3 mm)
+  sketch rib_plan_r on yz(-93 mm) { field = rect(31.5 mm, 230 mm, center: [-122.25 mm, 415 mm]) }
+  rib_field_r = cut(rib_plan_r, depth: 4 mm)
+  color rib_field_l "#1b1c1e"
+  color rib_field_r "#1b1c1e"
+  sketch rib_rib_plan on yz(92.6 mm) { ribs = repeat(rect(3 mm, 230 mm), at: row(from: [-134.062 mm, 415 mm], to: [-110.438 mm, 415 mm], count: 4)) }
+  rib_ribs_l = extrude(rib_rib_plan, 3.9 mm)
+  rib_ribs_r = mirror(rib_ribs_l, across: yz)
+  sketch band_plan on yz(95.4 mm) { band = rect(33 mm, 12.6 mm, center: [-122.4 mm, 538.3 mm]) }
+  band_l = extrude(band_plan, 1.6 mm)
+  band_r = mirror(band_l, across: yz)
+  color band_l "#1b1c1e"
+  color band_r "#1b1c1e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

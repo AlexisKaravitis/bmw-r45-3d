@@ -1,0 +1,17 @@
+partdown 3
+part "Kickstarter" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a7abae"
+  made by forge then machine then coat
+  // rough: the ratchet and return spring inside the gearbox are not drawn
+  param reach = 168 mm in 140..190 mm "Estimated: shaft to pedal"
+  param shaft_d = 18 mm in 15..22 mm "Estimated: shaft diameter"
+  let tip = [reach * cos(60 deg), reach * sin(60 deg)]
+  // Origin on the shaft at the gearbox cover; Y points to the rear. Drawn at rest, pointing up and out.
+  sketch shaft_plan on xz(16 mm) { shaft = circle(d: shaft_d) }
+  shaft = extrude(shaft_plan, 28 mm, down: true)
+  sketch lever_plan on xz(-1 mm) { lever = slot(from: [0, 0], to: tip, width: 30 mm, end_width: 20 mm) }
+  lever = extrude(lever_plan, 11 mm, down: true)
+  pedal = tube(along: [[reach * cos(60 deg), 8 mm, reach * sin(60 deg)], [reach * cos(60 deg), 66 mm, reach * sin(60 deg)]], d: 15 mm)
+  frame shaft_line = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

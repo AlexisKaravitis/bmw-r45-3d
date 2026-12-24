@@ -1,0 +1,20 @@
+partdown 3
+part "Front tyre 3.25-18" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1f1f21"
+  bought
+  designation "3.25 S 18 ribbed tread"
+  param radius = 317 mm in 300..340 mm "Estimated: from photos, +/- 4 mm: outside radius"
+  param width = 83 mm in 75..115 mm "Estimated: section width from the published size 3.25-18, 3.25 inch"
+  param rim_d = 457.2 mm in 450..460 mm "Published: 18 inch rim"
+  let r = rim_d / 2
+  let h = 23.5 mm
+  let w = width / 2
+  // Section: bead, sidewall and crown outside, and the hollow inside
+  sketch section_plan on xy { outline = path([h - 0.3 mm, r + 0.3 mm], line([h - 0.3 mm, r + 14.5 mm]), line([h + 5 mm, r + 19 mm]), arc([w * 0.93, r + (radius - r) * 0.80], through: [w, r + (radius - r) * 0.52]), arc([-w * 0.93, r + (radius - r) * 0.80], through: [0, radius]), arc([-h - 5 mm, r + 19 mm], through: [-w, r + (radius - r) * 0.52]), line([-h + 0.3 mm, r + 14.5 mm]), line([-h + 0.3 mm, r + 0.3 mm]), line([-h + 9 mm, r + 0.3 mm]), line([-h + 7 mm, r + 14 mm]), arc([-w * 0.72, r + (radius - r) * 0.74], through: [-w + 7 mm, r + (radius - r) * 0.5]), arc([w * 0.72, r + (radius - r) * 0.74], through: [0, radius - 14 mm]), arc([h - 7 mm, r + 14 mm], through: [w - 7 mm, r + (radius - r) * 0.5]), line([h - 9 mm, r + 0.3 mm])) }
+  carcass = revolve(section_plan, axis: x)
+  // Ribbed tread
+  sketch groove_plan on xy { grooves = rect(4 mm, 12 mm, center: [0, radius]) + rect(4 mm, 12 mm, center: [13 mm, radius - 2.2 mm]) + rect(4 mm, 12 mm, center: [-13 mm, radius - 2.2 mm]) + rect(3.5 mm, 12 mm, center: [25 mm, radius - 8 mm]) + rect(3.5 mm, 12 mm, center: [-25 mm, radius - 8 mm]) }
+  grooves = cut(groove_plan, axis: x)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

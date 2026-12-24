@@ -1,0 +1,27 @@
+partdown 3
+part "Rocker arm" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9196"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+
+  param push_arm = 16 mm in 14..20 mm "Estimated: pushrod arm"
+  param ratio: ratio = 1.39 in 1.3..1.5 "Published: rocker ratio 1 : 1.39 (BMW manual)"
+  param shaft_x = 296 mm in 290..300 mm "Estimated: crank centre to rocker shaft"
+  let pivot = [shaft_x, side * (30 mm + push_arm)]
+  // Pivot tube round the upright shaft
+  sketch hub_plan on xy(-28 mm) { hub = circle(d: 19 mm, center: pivot) }
+  hub = extrude(hub_plan, 56 mm)
+  // Arm that presses the valve
+  sketch valve_arm_plan on xy(-6 mm) { arm = slot(from: pivot, to: [shaft_x - 2.6 mm, side * (30 mm + push_arm + push_arm * ratio)], width: 15 mm, end_width: 11 mm) }
+  valve_arm = extrude(valve_arm_plan, 12 mm)
+  // Arm driven by the pushrod
+  sketch push_arm_plan on xy(-28 mm) { arm = slot(from: pivot, to: [shaft_x + 2.2 mm, side * 30 mm], width: 15 mm, end_width: 13 mm) }
+  push_arm_body = extrude(push_arm_plan, 12 mm)
+  // Bore for the rocker shaft
+  sketch bore_plan on xy { bore = circle(d: 12.1 mm, center: pivot) }
+  bore = cut(bore_plan)
+  frame pivot_line = place(origin: [shaft_x, side * (30 mm + push_arm), 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

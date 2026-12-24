@@ -1,0 +1,11 @@
+partdown 3
+part "Piston pin" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a9adb1"
+  made by turn then grind
+  param pin_d = 21.998 mm in 21.9..22 mm "Published: pin diameter, 21.995 to 22.000"
+  param length = 56 mm in 50..60 mm "Estimated: pin length"
+  sketch plan on xz { ring = circle(d: pin_d) - circle(d: 14 mm) }
+  pin = extrude(plan, length, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

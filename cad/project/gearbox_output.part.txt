@@ -1,0 +1,13 @@
+partdown 3
+part "Gearbox output shaft and flange" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by turn then grind
+  param shaft_d = 30 mm in 26..34 mm "Estimated: shaft diameter"
+  param flange_d = 66 mm in 60..80 mm "Estimated: drive flange diameter"
+  sketch shaft_plan on xz(-174 mm) { rod = circle(d: shaft_d) }
+  shaft = extrude(shaft_plan, 134 mm, down: true)
+  sketch flange_plan on xz(-307 mm) { disc = circle(d: flange_d) }
+  flange = extrude(flange_plan, 9 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

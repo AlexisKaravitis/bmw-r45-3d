@@ -1,0 +1,11 @@
+partdown 3
+part "Front camshaft bearing" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then grind
+  param inner_d = 25.006 mm in 25..25.03 mm "Published: journal 24.967-24.980 plus 0.020-0.046 clearance"
+  param outer_d = 40 mm in 39.9..40.04 mm "Published: front bearing bore in the case, 40.000 to 40.039"
+  sketch plan on xz { ring = circle(d: outer_d) - circle(d: inner_d) }
+  bush = extrude(plan, 34 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+{
+  "name": "bmw-r45-3d",
+  "version": "1.0.0",
+  "description": "A full-size 3D BMW R45 to ride, hear, repaint and take apart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8123 --directory site",
+    "test": "node --test tests/engine.test.mjs",
+    "test:page": "python3 tests/page.py",
+    "sound": "node tools/sound/compare.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "three": "0.170.0",
+    "three-mesh-bvh": "0.8.3"
+  }
+}

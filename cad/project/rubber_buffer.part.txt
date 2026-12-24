@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber buffer" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Seat buffer"
+  param d = 14 mm in 10..24 mm "Estimated: diameter"
+  param height = 10 mm in 4..20 mm "Estimated: height"
+  sketch plan on xy { disc = circle(d: d) }
+  buffer = extrude(plan, height)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

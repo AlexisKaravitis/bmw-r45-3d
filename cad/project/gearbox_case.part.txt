@@ -1,0 +1,43 @@
+partdown 3
+// Bolts to the back of the crankcase. The rear face carries a separate cover.
+part "Gearbox case" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param bell_d = 262 mm in 240..280 mm "Estimated: clutch bell diameter"
+  param length = 183 mm in 170..200 mm "Estimated: engine joint to rear cover"
+  let y0 = 112 mm
+  // Clutch bell, blending into the gear case
+  sketch bell_a on xz(-y0) { outline = circle(d: bell_d, center: [0, 402 mm]) }
+  bell = extrude(bell_a, 42 mm, down: true)
+  sketch bell_b on xz(-y0 - 42 mm) { outline = rect(240 mm, 236 mm, center: [0, 396 mm], corner: 100 mm) }
+  sketch bell_c on xz(-y0 - 62 mm) { outline = rect(212 mm, 206 mm, center: [-33 mm, 383 mm], corner: 38 mm) }
+  neck = loft([bell_b, bell_c])
+  sketch case_plan on xz(-y0 - 62 mm) { outline = rect(212 mm, 206 mm, center: [-33 mm, 383 mm], corner: 38 mm) }
+  gear_case = extrude(case_plan, length - 62 mm - 12 mm, down: true)
+  // Ribs round the case
+  sketch rib_plan on xz(-y0 - 84 mm) { outline = rect(219 mm, 213 mm, center: [-33 mm, 383 mm], corner: 41 mm) }
+  rib = extrude(rib_plan, 4 mm, down: true)
+  ribs = repeat(rib, count: 4, by: [0, 24 mm, 0])
+  // Lug for the rear engine bolt
+  sketch lug_plan on yz { lug = polygon([[y0 + 92 mm, 300 mm], [y0 + 98 mm, 250 mm], [y0 + 138 mm, 250 mm], [y0 + 144 mm, 300 mm]], corner: 10 mm) }
+  lug = extrude(lug_plan, 160 mm, both: true)
+  // Bell cavity for the flywheel and clutch
+  sketch bell_room on xz(-y0) { room = circle(d: bell_d - 20 mm, center: [0, 410 mm]) & circle(d: bell_d - 10 mm, center: [0, 402 mm]) }
+  room = cut(bell_room, depth: 28 mm)
+  sketch clutch_room on xz(-y0) { room = circle(d: 200 mm, center: [0, 410 mm]) }
+  room_2 = cut(clutch_room, depth: 40 mm)
+  // Gear cavity, open to the rear cover
+  sketch gear_room on xz(-y0 - length + 12 mm) { room = rect(198 mm, 184 mm, center: [-33 mm, 384 mm], corner: 30 mm) }
+  gears_room = cut(gear_room, both: true, depth: 222 mm)
+  // Shaft bores in the front wall
+  sketch bore_plan on xz(-y0) { bores = circle(d: 47 mm, center: [0, 410 mm]) }
+  bores = cut(bore_plan, depth: 90 mm)
+  sketch pocket_plan on xz(-y0 - 60.2 mm + 0.2 mm) { pockets = circle(d: 40 mm, center: [-6.7 mm, 340.3 mm]) + circle(d: 40 mm, center: [-70 mm, 385 mm]) }
+  sketch bolt_plan on yz { hole = circle(d: 14 mm, center: [y0 + 118 mm, 266 mm]) }
+  bolt = cut(bolt_plan)
+  // Bore for the gear selector shaft
+  selector_bore = cut(along: [[50 mm, 203 mm, 321 mm], [100 mm, 203 mm, 321 mm]], d: 14.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

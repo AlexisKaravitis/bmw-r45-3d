@@ -1,0 +1,18 @@
+partdown 3
+part "Shift fork" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#c8ab6e"
+  made by forge then machine then heat_treat
+  param at_y = 210 mm in 200..270 mm "Estimated: place along the shaft"
+  param thick = 3.4 mm in 2..5 mm "Estimated: fork thickness, in the gap beside the gears"
+  // rough: the real forks run in grooves in sliding gears; here they stand between fixed ones
+  sketch plan on xz(-at_y) {
+    jaw = (circle(d: 56 mm, center: [-70 mm, 385 mm]) - circle(d: 32.4 mm, center: [-70 mm, 385 mm])) & polygon([[-70 mm - 46 mm, 385 mm - 54.6 mm], [-70 mm + 46 mm, 385 mm + 54.6 mm], [-70 mm - 10 mm, 385 mm + 100 mm], [-70 mm - 102 mm, 385 mm - 9 mm]])
+    stem = slot(from: [-85.3 mm, 397.9 mm], to: [-121 mm, 428 mm], width: 14 mm)
+    outline = jaw + stem - circle(d: 32.4 mm, center: [-70 mm, 385 mm]) - circle(d: 10.1 mm, center: [-121 mm, 428 mm])
+  }
+  fork = extrude(plan, thick, down: true)
+  sketch boss_plan on xz(-at_y) { boss = circle(d: 17.6 mm, center: [-121 mm, 428 mm]) - circle(d: 10.1 mm, center: [-121 mm, 428 mm]) }
+  boss = extrude(boss_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

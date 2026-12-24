@@ -1,0 +1,22 @@
+partdown 3
+part "Fuel tap" {
+  material "360 brass"
+  color "#b9bdc0"
+  bought
+  designation "Fuel tap, on, reserve and off"
+  param stem_d = 12 mm in 10..16 mm "Estimated: stem in the tank"
+  // Origin on the tank's spigot face; the stem goes up into the tank
+  sketch stem_plan on xy(-1 mm) { stem = circle(d: stem_d) }
+  stem = extrude(stem_plan, 38 mm)
+  sketch hex_plan on xy(-0.1 mm) { nut = ngon(6, across: 21 mm) }
+  union_nut = extrude(hex_plan, 10 mm, down: true)
+  sketch body_plan on xy(-10 mm) { body = circle(d: 18 mm) }
+  body = extrude(body_plan, 22 mm, down: true)
+  sketch outlet_plan on xy(-32 mm) { spigot = circle(d: 8 mm) }
+  outlet = extrude(outlet_plan, 16 mm, down: true)
+  bore = cut(along: [[0, 0, -60 mm], [0, 0, 60 mm]], d: 5 mm)
+  // Lever, turned to off
+  sketch hub_plan on yz(7 mm) { hub = circle(d: 14 mm, center: [0, -21 mm]) + slot(from: [0, -21 mm], to: [18 mm, -21 mm], width: 7 mm) }
+  hub = extrude(hub_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

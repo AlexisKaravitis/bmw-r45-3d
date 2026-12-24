@@ -1,0 +1,14 @@
+partdown 3
+part "Strut spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#202123"
+  made by form as "Spring winding"
+  param wire = 7.5 mm in 7..8 mm "Published: wire, from 57.5 outside and 42.5 inside (BMW manual)"
+  param outer_d = 57.5 mm in 56..59 mm "Published: outside diameter (BMW manual)"
+  param installed = 190.5 mm in 180..200 mm "Published: installed length with the strut extended (BMW manual)"
+  param squeeze = 33 mm in 0..100 mm "Estimated: from photos, +/- 15 mm: how far the riding stance compresses it"
+  param turns: ratio = 10 in 7..14 "Estimated: number of turns"
+  frame low = place(origin: [0, 0, 64.05 mm + wire / 2], z: [0, 0, 1], x: [1, 0, 0])
+  coil = tube(along: helix(d: outer_d - wire, pitch: (installed - squeeze - 0.2 mm - wire) / turns, turns: turns, about: low), d: wire)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,796 @@
+{
+ "title": "Try it",
+ "about": "Run it on a dyno, steer it, bounce the rear",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "wheel_push",
+ "place": "garage",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "130 mm"
+  ],
+  "flexible": [
+   "timing_chain",
+   "valve_spring_in_l",
+   "valve_spring_ex_l",
+   "valve_spring_in_r",
+   "valve_spring_ex_r",
+   "strut_spring_l",
+   "strut_spring_r",
+   "damper_spring",
+   "fork_spring_l",
+   "fork_spring_r"
+  ]
+ },
+ "joints": {
+  "swing": {
+   "spring": "47 N·m/deg",
+   "rest": "1.5 deg",
+   "damping": "3 N·m·s/deg"
+  },
+  "steering": {
+   "friction": "1 N·m",
+   "damping": "0.05 N·m·s/deg"
+  },
+  "stand": {
+   "friction": "20 N·m"
+  },
+  "side_stand_turn": {
+   "friction": "8 N·m"
+  },
+  "brake_pedal_turn": {
+   "friction": "6 N·m"
+  },
+  "kick": {
+   "friction": "6 N·m"
+  },
+  "clutch_lever": {
+   "friction": "1 N·m"
+  },
+  "brake_lever": {
+   "friction": "1 N·m"
+  }
+ },
+ "props": {
+  "bed": {
+   "fixed": true,
+   "material": "Steel 1018",
+   "shapes": [
+    {
+     "box": [
+      "640 mm",
+      "1470 mm",
+      "129 mm"
+     ],
+     "at": [
+      0,
+      "-335 mm",
+      "64.5 mm"
+     ],
+     "color": "#39434d",
+     "round": "6 mm",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "box": [
+      "110 mm",
+      "770 mm",
+      "128 mm"
+     ],
+     "at": [
+      "265 mm",
+      "785 mm",
+      "64 mm"
+     ],
+     "color": "#39434d",
+     "round": "6 mm",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "110 mm",
+      "770 mm",
+      "128 mm"
+     ],
+     "at": [
+      "-265 mm",
+      "785 mm",
+      "64 mm"
+     ],
+     "color": "#39434d",
+     "round": "6 mm",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "640 mm",
+      "110 mm",
+      "128 mm"
+     ],
+     "at": [
+      0,
+      "1225 mm",
+      "64 mm"
+     ],
+     "color": "#dca22a",
+     "round": "6 mm",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      "170 mm",
+      "420 mm"
+     ],
+     "at": [
+      0,
+      "603 mm",
+      "87 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#aeb4ba",
+     "finish": "metal",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "170 mm",
+      "420 mm"
+     ],
+     "at": [
+      0,
+      "977 mm",
+      "87 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#aeb4ba",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  },
+  "chock": {
+   "fixed": true,
+   "material": "Steel 1018",
+   "shapes": [
+    {
+     "box": [
+      "26 mm",
+      "420 mm",
+      "120 mm"
+     ],
+     "at": [
+      "68 mm",
+      "-820 mm",
+      "190 mm"
+     ],
+     "color": "#dca22a",
+     "round": "6 mm",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "26 mm",
+      "420 mm",
+      "120 mm"
+     ],
+     "at": [
+      "-68 mm",
+      "-820 mm",
+      "190 mm"
+     ],
+     "color": "#dca22a",
+     "round": "6 mm",
+     "finish": "metal"
+    },
+    {
+     "tube": [
+      [
+       "250 mm",
+       "-215 mm",
+       "1085 mm"
+      ],
+      [
+       "270 mm",
+       "-500 mm",
+       "620 mm"
+      ],
+      [
+       "285 mm",
+       "-800 mm",
+       "140 mm"
+      ]
+     ],
+     "d": "9 mm",
+     "color": "#d9662b",
+     "finish": "fabric",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-250 mm",
+       "-215 mm",
+       "1085 mm"
+      ],
+      [
+       "-270 mm",
+       "-500 mm",
+       "620 mm"
+      ],
+      [
+       "-285 mm",
+       "-800 mm",
+       "140 mm"
+      ]
+     ],
+     "d": "9 mm",
+     "color": "#d9662b",
+     "finish": "fabric",
+     "ghost": true
+    }
+   ]
+  },
+  "fume_l": {
+   "on": "design",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "240 mm",
+       "1100 mm",
+       "372 mm"
+      ],
+      [
+       "255 mm",
+       "1350 mm",
+       "420 mm"
+      ],
+      [
+       "290 mm",
+       "1850 mm",
+       "600 mm"
+      ]
+     ],
+     "d": [
+      "40 mm",
+      "120 mm",
+      "280 mm"
+     ],
+     "flow": "5 m/s",
+     "color": "#dfe3e6"
+    }
+   ]
+  },
+  "fume_r": {
+   "on": "design",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-240 mm",
+       "1100 mm",
+       "372 mm"
+      ],
+      [
+       "-255 mm",
+       "1350 mm",
+       "420 mm"
+      ],
+      [
+       "-290 mm",
+       "1850 mm",
+       "600 mm"
+      ]
+     ],
+     "d": [
+      "40 mm",
+      "120 mm",
+      "280 mm"
+     ],
+     "flow": "5 m/s",
+     "color": "#dfe3e6"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "handlebar": {
+   "kind": "wrap",
+   "at": [
+    "270 mm",
+    "-190 mm",
+    "945 mm"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  }
+ },
+ "let": {
+  "swept": "pi / 2 * cylinder_l.bore^2 * crankshaft.stroke",
+  "peak_torque": "9.95 bar * swept / (4 * pi)",
+  "first": "44 / 18 * 36 / 20",
+  "overall": "first * bevel_crown.teeth / bevel_pinion.teeth",
+  "wheel_push": "0.9 * peak_torque * overall / rear_tyre.radius"
+ },
+ "camera": {
+  "from": [
+   "52 deg",
+   "8 deg"
+  ],
+  "at": [
+   0,
+   "130 mm",
+   "640 mm"
+  ],
+  "span": "2900 mm"
+ },
+ "sliders": [
+  {
+   "name": "Throttle",
+   "id": "throttle",
+   "range": [
+    0,
+    100
+   ],
+   "value": 60,
+   "unit": "%"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Dyno run",
+   "duration": "13 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "600 mm <= rear_tyre.ysize <= 700 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.3 s",
+     "set": "lit",
+     "to": 1,
+     "button": "Start it in first"
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "crankcase",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "front_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "timing_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "top_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "starter",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "sump",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "cylinder_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "cylinder_r",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "head_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "head_r",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "rocker_cover_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "rocker_cover_r",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "gearbox_case",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "gearbox_cover",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "airbox",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "carburettor_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "air_hose_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "inlet_hose_l",
+     "opacity": 0.1
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.8 s",
+     "change": "alternator_stator",
+     "opacity": 0.1
+    },
+    {
+     "t": "2 s",
+     "for": "1.6 s",
+     "camera": {
+      "from": [
+       "66 deg",
+       "12 deg"
+      ],
+      "at": [
+       0,
+       "60 mm",
+       "540 mm"
+      ],
+      "span": "1150 mm"
+     }
+    },
+    {
+     "t": "7.5 s",
+     "for": "2 s",
+     "camera": {
+      "from": [
+       "112 deg",
+       "8 deg"
+      ],
+      "at": [
+       0,
+       "250 mm",
+       "600 mm"
+      ],
+      "span": "2700 mm"
+     }
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "crankcase",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "front_cover",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "timing_cover",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "top_cover",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "starter",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "sump",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "cylinder_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "cylinder_r",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "head_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "head_r",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "rocker_cover_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "rocker_cover_r",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "gearbox_case",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "gearbox_cover",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "airbox",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "carburettor_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "air_hose_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "inlet_hose_l",
+     "opacity": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.8 s",
+     "change": "alternator_stator",
+     "opacity": 1
+    },
+    {
+     "t": "12 s",
+     "for": "0.3 s",
+     "set": "lit",
+     "to": 0,
+     "button": "Shut it down"
+    }
+   ],
+   "electronics": {
+    "loop": {
+     "run": "smooth(lit, 0.4 s)",
+     "engine": "run * (1000 + 62.5 * smooth(throttle, 0.5 s))",
+     "twist": "run * peak_torque * (1 - 0.087 * ((engine - 5500) / 1750)^2)",
+     "power": "twist * engine * 1 rpm / 1 rad"
+    },
+    "outputs": [
+     {
+      "motor": "crank",
+      "speed": "engine * 1 rpm / 40",
+      "most": "500 N·m"
+     },
+     {
+      "noise": "engine",
+      "spinSpeed": "engine * 1 rpm",
+      "count": 2,
+      "level": "run * (0.35 + 0.5 * throttle / 100)"
+     },
+     {
+      "change": "fume_l",
+      "opacity": "0.35 * run"
+     },
+     {
+      "change": "fume_r",
+      "opacity": "0.35 * run"
+     },
+     {
+      "mark": "Engine",
+      "at": [
+       "crankshaft",
+       0,
+       0,
+       "230 mm"
+      ],
+      "text": "{engine} rpm, drawn 40 times slower",
+      "when": "run > 0.05"
+     },
+     {
+      "mark": "Power",
+      "at": [
+       "head_l",
+       0,
+       0,
+       0
+      ],
+      "text": "{power as power}",
+      "when": "run > 0.05"
+     },
+     {
+      "mark": "Tyre push",
+      "at": [
+       "design",
+       0,
+       "790 mm",
+       0
+      ],
+      "force": "0.9 * twist * overall / rear_tyre.radius",
+      "toward": [
+       0,
+       -1,
+       0
+      ],
+      "most": "wheel_push",
+      "when": "run > 0.05"
+     },
+     {
+      "mark": "Road speed",
+      "at": [
+       "design",
+       0,
+       "1000 mm",
+       "760 mm"
+      ],
+      "text": "{engine * 1 rpm / overall * rear_tyre.radius / 1 rad as speed}",
+      "when": "run > 0.05"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Steer and bounce",
+   "props": {
+    "chock": null
+   },
+   "duration": "9 s",
+   "expect": [
+    "joint of steering under 3 deg"
+   ],
+   "inputs": [
+    "600 mm <= rear_tyre.ysize <= 700 mm"
+   ],
+   "sliders": [],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "1.2 s",
+     "drive": "steering",
+     "to": "38 deg",
+     "grip": "handlebar",
+     "most": "60 N",
+     "button": "Turn the bars"
+    },
+    {
+     "t": "2 s",
+     "for": "1.8 s",
+     "drive": "steering",
+     "to": "-38 deg",
+     "grip": "handlebar",
+     "most": "60 N"
+    },
+    {
+     "t": "4 s",
+     "for": "1 s",
+     "drive": "steering",
+     "to": 0,
+     "grip": "handlebar",
+     "most": "60 N"
+    },
+    {
+     "t": "5.4 s",
+     "for": "0.5 s",
+     "drive": "swing",
+     "to": "10 deg",
+     "most": "900 N·m",
+     "button": "Hit a bump"
+    },
+    {
+     "t": "6 s",
+     "for": "0.4 s",
+     "drive": "swing",
+     "to": 0,
+     "most": "900 N·m"
+    }
+   ]
+  }
+ ]
+}

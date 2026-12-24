@@ -1,0 +1,18 @@
+partdown 3
+part "Hex bolt with washer" {
+  material "Steel, class 8.8, zinc plated" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "ISO 4017 M{d:mm} x {length:mm}, 8.8"
+  param d = 8 mm in 4..14 mm "Estimated: thread size"
+  param length = 25 mm in 8..80 mm "Estimated: length under the washer"
+  // Washer, then the head above it
+  sketch washer_plan on xy { washer = circle(d: 2 * d) }
+  washer = extrude(washer_plan, 0.16 * d)
+  sketch head_plan on xy(0.16 * d - 0.01 mm) { head = ngon(6, across: 1.6 * d) }
+  head = extrude(head_plan, 0.65 * d)
+  // Shank, drawn without its thread
+  sketch shank_plan on xy(0.01 mm) { shank = circle(d: d) }
+  shank = extrude(shank_plan, length + 0.01 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

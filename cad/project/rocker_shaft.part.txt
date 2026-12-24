@@ -1,0 +1,24 @@
+partdown 3
+part "Rocker shaft and pedestals" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then grind
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+
+  param shaft_d = 12 mm in 10..18 mm "Estimated: rocker shaft"
+  // Shaft
+  sketch shaft_plan on xy(-43 mm) { rod = circle(d: shaft_d, center: [296 mm, side * 46 mm]) }
+  shaft = extrude(shaft_plan, 86 mm)
+  // Lower and upper pedestals, clamped by the head studs
+  sketch pedestal_plan on xy(-43 mm) { block = rect(75.8 mm, 17 mm, center: [268.1 mm, side * 46.5 mm], corner: 2 mm) }
+  low_pedestal = extrude(pedestal_plan, 14 mm)
+  high_pedestal = repeat(low_pedestal, count: 2, by: [0, 0, 72 mm])
+  // The head studs pass beside the shaft
+  sketch stud_plan on yz { holes = repeat(circle(d: 10.4 mm), at: [[side * 46.5 mm, -36 mm], [side * 46.5 mm, 36 mm]]) }
+  stud_holes = cut(stud_plan)
+  // Recess for the stud nut and washer
+  sketch nut_plan on yz(289.5 mm) { holes = repeat(circle(d: 19 mm), at: [[side * 46.5 mm, -36 mm], [side * 46.5 mm, 36 mm]]) }
+  nut_recess = cut(nut_plan, depth: 21.5 mm)
+  frame pivot_line = place(origin: [296 mm, side * 46 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

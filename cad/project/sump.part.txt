@@ -1,0 +1,25 @@
+partdown 3
+part "Oil sump" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param floor_z = 160 mm in 150..175 mm "Estimated: from photos, +/- 8 mm: underside, in the engine axes"
+  param half_w = 73 mm in 65..76 mm "Estimated: half the sump width"
+  param wall = 5 mm in 3..8 mm "Estimated: wall thickness"
+  // Side outline: sloped front, flat underside
+  sketch side_plan on yz(-half_w) { outline = polygon([[-100 mm, 249.9 mm], [-100 mm, 216 mm], [-52 mm, floor_z], [104 mm, floor_z], [110 mm, 180 mm], [110 mm, 249.9 mm]], corner: [0, 12 mm, 18 mm, 8 mm, 8 mm, 0]) }
+  tray = extrude(side_plan, 2 * half_w)
+  edge_l = fillet(edges(tray.end), 6 mm)
+  edge_r = fillet(edges(tray.start), 6 mm)
+  sketch flange_plan on xy(249.9 mm) { rim = rect(152 mm, 209 mm, center: [0, 5.5 mm], corner: 8 mm) }
+  rim = extrude(flange_plan, 9 mm, down: true)
+  // Oil space
+  sketch room_plan on yz { room = polygon([[-88 mm, 260 mm], [-88 mm, 220 mm], [-48 mm, floor_z + wall], [100 mm, floor_z + wall], [100 mm, 260 mm]], corner: [0, 8 mm, 12 mm, 5 mm, 0]) }
+  room = cut(room_plan, both: true, depth: 2 * (half_w - 10 mm))
+  // Oil drain plug
+  frame plug_at = place(origin: [0, 60 mm, floor_z + 1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  sketch plug_plan on plug_at { plug = ngon(6, across: 19 mm) }
+  plug = extrude(plug_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

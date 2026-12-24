@@ -1,0 +1,16 @@
+partdown 3
+part "Clutch plate" {
+  material "Friction lining on steel" (density: 3500 kg/m3)
+  color "#6b5a48"
+  bought
+  designation "Clutch plate 160 mm"
+  param plate_d = 160 mm in 155..166 mm "Published: clutch plate diameter"
+  param thick = 6 mm in 5..6.5 mm "Published: plate thickness, 6.0 (1981 on 165 x 5.5; manual only)"
+  sketch plan on xz(-127.6 mm - thick / 2) { ring = circle(d: plate_d) - circle(d: 104 mm) - spin(rect(30 mm, 2 mm, center: [66 mm, 0]), count: 18) }
+  lining = extrude(plan, thick, both: true)
+  sketch core_plan on xz(-127.6 mm - thick / 2) { disc = circle(d: 110 mm) - circle(d: 20 mm) }
+  core = extrude(core_plan, 1.6 mm, both: true)
+  sketch hub_plan on xz(-127.6 mm - thick / 2 - 0.6 mm) { hub = circle(d: 32 mm) - circle(d: 20 mm) }
+  hub = extrude(hub_plan, 14 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

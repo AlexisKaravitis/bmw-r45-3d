@@ -1,0 +1,24 @@
+partdown 3
+part "Front brake master cylinder" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "Master cylinder, 13 mm piston"
+  param piston_d = 13 mm in 12..16 mm "Published: piston diameter, 1978-80 (BMW manual)"
+  // Ring round the bar, screwed to the end of the lever perch
+  ring = tube(along: [[-168.139 mm, -227.853 mm, 987.471 mm], [-175.716 mm, -225.296 mm, 987.210 mm]], d: 40 mm)
+  // Cylinder in front of the bar, in line with the lever's nose
+  barrel = tube(along: [[-186 mm, -257 mm, 984 mm], [-153 mm, -257 mm, 984 mm]], d: 20 mm)
+  sketch web_plan on xy(977 mm) { web = rect(7 mm, 24 mm, center: [-171.8 mm, -247 mm]) }
+  web = extrude(web_plan, 14 mm)
+  // Reservoir on top
+  sketch post_plan on xy(990 mm) { post = rect(7 mm, 12 mm, center: [-171.8 mm, -246 mm]) }
+  post = extrude(post_plan, 25 mm)
+  sketch plan on xy(1014 mm) { body = rect(62 mm, 34 mm, center: [-176 mm, -230 mm], corner: 7 mm) }
+  reservoir = extrude(plan, 14 mm)
+  bore = cut(along: [[-190 mm, -257 mm, 984 mm], [-158 mm, -257 mm, 984 mm]], d: piston_d + 0.1 mm)
+  bar_bore = cut(along: [[-150 mm, -234 mm, 988 mm], [-212 mm, -213 mm, 986 mm]], d: 22.6 mm)
+  frame screws_at = place(origin: [-168.139 mm, -227.853 mm, 987.471 mm], z: [0.947083, -0.319641, 0.032556], x: [-0.030834, 0.010406, 0.999470])
+  screw_holes = hole(screws_at, at: [[16.3 mm, 0], [-16.3 mm, 0]], d: 5.3 mm, depth: 9 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

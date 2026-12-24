@@ -1,0 +1,25 @@
+partdown 3
+part "Headlight bracket" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by laser then bend then coat
+  // Plate ahead of the fork tube, scaled from photos, +/- 8 mm
+  sketch plan on yz(92.2 mm) { arm = polygon([[-446 mm, 868 mm], [-438 mm, 906 mm], [-322 mm, 908 mm], [-378 mm, 783 mm], [-404 mm, 782 mm], [-419 mm, 750 mm], [-432 mm, 750 mm]], corner: [14 mm, 10 mm, 4 mm, 0, 6 mm, 4 mm, 5 mm]) }
+  arm = extrude(plan, 3.8 mm)
+  // Clamps round the fork tube
+  frame clamp_at = place(origin: [91 mm, -312.175 mm, 881.9 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+  sketch clamp_plan on clamp_at { ring_o = circle(d: 44 mm) }
+  clamp = extrude(clamp_plan, 30 mm)
+  frame low_at = place(origin: [91 mm, -370.28 mm, 767.85 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+  sketch low_plan on low_at { ring_o = circle(d: 44 mm) }
+  clamp_low = extrude(low_plan, 20 mm)
+  tube_bore = cut(along: [[91 mm, -390.7 mm, 727.76 mm], [91 mm, -295.4 mm, 914.9 mm]], d: 36 mm)
+  // Bolt that holds the headlight
+  sketch bolt_plan on yz(96 mm) { head = ngon(6, across: 13 mm, center: [-422 mm, 885 mm]) + circle(d: 1 mm, center: [-422 mm, 885 mm]) }
+  sketch washer_plan on yz(96 mm) { ring = circle(d: 20 mm, center: [-422 mm, 885 mm]) }
+  washer = extrude(washer_plan, 1.6 mm)
+  bolt_head = extrude(bolt_plan, 7 mm)
+  color washer "#dde1e4"
+  color bolt_head "#dde1e4"
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

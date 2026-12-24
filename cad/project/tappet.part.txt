@@ -1,0 +1,17 @@
+partdown 3
+part "Tappet" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9196"
+  made by turn then grind
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+
+  param tappet_d = 21.965 mm in 21.9..22 mm "Published: tappet diameter, 21.955 to 21.975"
+  // Flat face just off the cam base circle; the cam axis is 105 below the crank
+  body = tube(along: [[13.6519 mm, side * 30 mm, -101.0927 mm], [68 mm, side * 30 mm, -85.538 mm]], d: tappet_d)
+  // Cup for the pushrod
+  cup = cut(along: [[60.9 mm, side * 30 mm, -87.57 mm], [90 mm, side * 30 mm, -79.241 mm]], d: 12 mm)
+  frame line = place(origin: [0, 0, -105 mm], z: [0.961399, 0, 0.275159], x: [0, 1, 0])
+  // A flat face follows the cam like a very large roller, so this is the centre of one of 200 mm
+  frame follower = place(origin: [205.7874 mm, 0, -46.1022 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Front brake disc" {
+  material "Martensitic stainless steel 1.4028" (density: 7700 kg/m3)
+  color "#c9cccf"
+  made by laser then heat_treat then grind
+  or made by waterjet, material "Martensitic stainless steel 1.4028" (density: 7700 kg/m3)
+  param disc_d = 260 mm in 255..265 mm "Published: disc diameter"
+  param thick = 5 mm in 4.6..5.5 mm "Estimated: thickness; 4.6 is the published minimum"
+  // Local X is the axle; the disc sits on the left of the wheel
+  sketch plan on yz(46.2 mm) {
+    ring = circle(d: disc_d) - circle(d: 164 mm)
+    holes = spin(circle(d: 6 mm, center: [96 mm, 0]) + circle(d: 6 mm, center: [108 mm * cos(7 deg), 108 mm * sin(7 deg)]) + circle(d: 6 mm, center: [120 mm * cos(14 deg), 120 mm * sin(14 deg)]), count: 18)
+    outline = ring - holes
+  }
+  ring = extrude(plan, thick)
+  // Carrier, bolted to the hub flange
+  sketch carrier_plan on yz(46.8 mm) { hat = circle(d: 168 mm) - circle(d: 52 mm) - spin(circle(d: 20 mm, center: [70 mm, 0]), count: 9) }
+  carrier = extrude(carrier_plan, 3.4 mm)
+  sketch bolt_plan on yz(50 mm) { heads = repeat(ngon(6, across: 13 mm), at: ring(center: [0, 0], d: 100 mm, count: 6)) }
+  bolts = extrude(bolt_plan, 6 mm)
+  color carrier "#2b2d30"
+  color bolts "#8f9396"
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

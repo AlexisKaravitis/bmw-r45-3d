@@ -1,0 +1,16 @@
+partdown 3
+part "Alternator stator" {
+  material "Steel and copper" (density: 7000 kg/m3)
+  color "#a7abae"
+  bought
+  designation "Bosch G1 14 V 20 A 280 W"
+  param outer_d = 107 mm in 98..115 mm "Estimated: stator outside"
+  param inner_d = 73.5 mm in 69..80 mm "Estimated: stator bore"
+  param length = 44 mm in 24..50 mm "Estimated: stator length"
+  sketch plan on xz(140.1 mm) { ring = circle(d: outer_d, center: [0, 410 mm]) - circle(d: inner_d, center: [0, 410 mm]) }
+  ring = extrude(plan, length)
+  // Brush holder at the top
+  sketch brush_plan on xz(182.1 mm) { block = rect(26 mm, 34 mm, center: [0, 447 mm], corner: 3 mm) }
+  brushes = extrude(brush_plan, 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,4 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-24T16:20:00Z"},"title":"BMW R45 motorcycle (reference model)","units":"engineering","couldInjure":true,"risks":["weight","injury"],"suggest":[
+ {"title":"Try it","about":"Turn the crank and ride over a bump"},
+ {"title":"Compare sizes","about":"Published figures against the model"},
+ {"title":"Simulate braking","about":"Does the fork bend at full braking?"}],"safetyCheck":{"risks":["weight","injury"],"outcome":"done","at":"2026-12-24T18:19:24.212Z"}}

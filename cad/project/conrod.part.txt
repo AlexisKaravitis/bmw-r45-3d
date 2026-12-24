@@ -1,0 +1,33 @@
+partdown 3
+part "Connecting rod" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#7e848a"
+  made by forge then machine
+  or made by machine, material "7075-T6"
+  param length = 118 mm in 110..126 mm "Published: centre to centre (BMW manual)"
+  param width = 21.91 mm in 21.8..22 mm "Published: big end width, 21.883 to 21.935"
+  param big_bore = 52.008 mm in 52..52.02 mm "Published: big end bore, 52.000 to 52.015"
+  param small_bore = 22.0175 mm in 22..22.04 mm "Published: small end bush bore, 22.015 to 22.020"
+  param big_od = 65 mm in 62..68 mm "Estimated: big end outside"
+  param small_od = 31 mm in 28..34 mm "Estimated: small end outside"
+  // Shank with its two eyes
+  sketch plan on xz {
+    big = circle(d: big_od)
+    small = circle(d: small_od, center: [length, 0])
+    shank = slot(from: [15 mm, 0], to: [length, 0], width: 34 mm, end_width: 19 mm)
+    outline = big + small + shank
+  }
+  rod = extrude(plan, width, both: true)
+  // I-section, machined from both sides
+  sketch web_front on xz(width / 2) { web = slot(from: [43 mm, 0], to: [95 mm, 0], width: 17 mm, end_width: 10 mm) }
+  web_f = cut(web_front, depth: 7.5 mm)
+  web_b = mirror(web_f, across: xz)
+  // Bosses for the two cap bolts
+  sketch boss_plan on yz(-13 mm) { bosses = repeat(circle(d: 14 mm), at: [[0, 31 mm], [0, -31 mm]]) }
+  bosses = extrude(boss_plan, 28 mm)
+  // Bearing bores
+  sketch bore_plan on xz { bores = circle(d: big_bore) + circle(d: small_bore, center: [length, 0]) }
+  bores = cut(bore_plan)
+  frame big_end = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame small_end = place(origin: [length, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

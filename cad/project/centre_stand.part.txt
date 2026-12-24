@@ -1,0 +1,26 @@
+partdown 3
+part "Centre stand" {
+  material "Steel tube, painted" (density: 7850 kg/m3)
+  color "#1b1c1e"
+  made by bend then weld then coat
+  param leg = 190 mm in 170..215 mm "Estimated: hinge to foot"
+  // Two hinge bosses, each on its own bolt: 43 to 48 Nm in the BMW manual
+  sketch hinge_plan on yz(78 mm) { boss = circle(d: 26 mm) }
+  hinge_l = extrude(hinge_plan, 26.2 mm)
+  // Tab that meets its stop on the frame when the stand is down, just past upright
+  sketch tab_plan on yz(99 mm) { tab = turn(rect(27.4 mm, 9 mm, center: [13.7 mm, 0]), 263 deg) }
+  tab_l = extrude(tab_plan, 5.2 mm)
+  // Legs, drawn folded up to the rear
+  leg_l = tube(along: [[92 mm, 0, 0], [98 mm, 70 mm, 0], [104 mm, leg, 4 mm]], d: 22 mm, bend: 40 mm)
+  // Curved feet
+  sketch foot_plan on yz(90 mm) { foot = slot(from: [leg - 6 mm, -14 mm], to: [leg + 4 mm, 22 mm], width: 16 mm) }
+  foot_l = extrude(foot_plan, 34 mm)
+  // Peg for the return spring
+  sketch peg_plan on yz(44 mm) { peg = circle(d: 6 mm, center: [70 mm, 0]) }
+  peg_l = extrude(peg_plan, 48 mm)
+  side_r = mirror(hinge_l + tab_l + leg_l + foot_l + peg_l, across: yz)
+  brace = tube(along: [[-97 mm, 52 mm, 0], [-82 mm, 52 mm, -30 mm], [82 mm, 52 mm, -30 mm], [97 mm, 52 mm, 0]], d: 18 mm, bend: 14 mm)
+  bore = cut(along: [[-120 mm, 0, 0], [120 mm, 0, 0]], d: 12.3 mm)
+  frame hinge_line = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame hook = place(origin: [0, 70 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

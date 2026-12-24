@@ -1,0 +1,13 @@
+partdown 3
+part "Battery" {
+  material "Lead-acid battery" (density: 2300 kg/m3)
+  color "#2b2d2f"
+  bought
+  designation "12 V, 16 Ah"
+  param width = 100 mm in 90..150 mm "Estimated: width"
+  sketch plan on xy(486 mm) { box = rect(width, 82 mm, center: [0, 393 mm], corner: 4 mm) }
+  box = extrude(plan, 138 mm)
+  sketch post_plan on xy(623 mm) { posts = circle(d: 14 mm, center: [36 mm, 370 mm]) + circle(d: 14 mm, center: [-36 mm, 370 mm]) }
+  posts = extrude(post_plan, 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

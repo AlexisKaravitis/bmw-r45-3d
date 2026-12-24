@@ -1,0 +1,33 @@
+partdown 3
+part "Silencer" {
+  material "Chromed steel" (density: 7850 kg/m3)
+  color "#dde1e4"
+  made by spin then weld then coat
+  or made by bend then weld, material "304 stainless"
+  // rough: drawn solid without its baffles, so the weight is stated
+  mass 4.2 kg
+  param body_d = 87 mm in 85..90 mm "Published: silencer diameter (BMW manual)"
+  // Taper from the header, then the straight body, scaled from photos, +/- 15 mm
+  frame inlet_at = place(origin: [148.000 mm, 366.000 mm, 212.000 mm], z: [0.232289, 0.929156, 0.287596], x: [0.972647, -0.221902, -0.068684])
+  frame full_at = place(origin: [232.000 mm, 702.000 mm, 316.000 mm], z: [-0.005670, 0.989475, 0.144594], x: [0.999984, 0.005611, 0.000820])
+  frame end_at = place(origin: [230.000 mm, 1051.000 mm, 367.000 mm], z: [-0.005670, 0.989475, 0.144594], x: [0.999984, 0.005611, 0.000820])
+  frame tip_at = place(origin: [229.807 mm, 1084.642 mm, 371.916 mm], z: [-0.005670, 0.989475, 0.144594], x: [0.999984, 0.005611, 0.000820])
+  sketch s_in on inlet_at { ring = circle(d: 40 mm) }
+  sketch s_full on full_at { ring = circle(d: body_d) }
+  cone = loft([s_in, s_full])
+  body = extrude(s_full, 352.712 mm)
+  sketch s_end on end_at { ring = circle(d: body_d) }
+  sketch s_tip on tip_at { ring = circle(d: 70 mm) }
+  end_cone = loft([s_end, s_tip])
+  tip = extrude(s_tip, 6 mm)
+  tip_soft = fillet(edges(tip.end), 4.5 mm)
+  // Tapped lug for the hanger bolt
+  sketch lug_plan on yz(162.4 mm) { lug = circle(d: 24 mm, center: [600 mm, 284.4 mm]) }
+  lug = extrude(lug_plan, 24 mm)
+  frame lug_at = place(origin: [162.4 mm, 600 mm, 284.4 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  lug_tap = hole(lug_at, at: [0, 0], thread: "M8", depth: 18 mm)
+  // Socket for the header and the outlet hole
+  socket = cut(along: [[143.354 mm, 347.417 mm, 206.248 mm], [153.110 mm, 386.441 mm, 218.327 mm]], d: 37 mm)
+  outlet = cut(along: [[230.034 mm, 1045.063 mm, 366.132 mm], [229.637 mm, 1114.326 mm, 376.254 mm]], d: 34 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

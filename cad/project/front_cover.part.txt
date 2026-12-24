@@ -1,0 +1,24 @@
+partdown 3
+part "Front engine cover" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param half_w = 94 mm in 86..98 mm "Estimated: from photos, +/- 8 mm: half the cover width"
+  param wall = 4 mm in 3..6 mm "Estimated: wall thickness"
+  // Side outline scaled from factory photos, +/- 6 mm: foremost low down, leaning back to the top
+  sketch side_plan on yz(-half_w) { outline = polygon([[-140.2 mm, 268 mm], [-196 mm, 268 mm], [-216 mm, 284 mm], [-225 mm, 318 mm], [-227 mm, 368 mm], [-224 mm, 438 mm], [-215 mm, 510 mm], [-202 mm, 570 mm], [-186 mm, 606 mm], [-168 mm, 622 mm], [-140.2 mm, 628 mm]], corner: [0, 20 mm, 24 mm, 60 mm, 200 mm, 300 mm, 200 mm, 90 mm, 24 mm, 16 mm, 0]) }
+  body = extrude(side_plan, 2 * half_w)
+  // Rounded nose, seen from above
+  sketch top_plan on xy(700 mm) { plan = polygon([[-half_w, -140.2 mm], [-half_w, -160 mm], [-half_w + 7 mm, -180 mm], [-half_w + 26 mm, -207 mm], [-half_w + 54 mm, -224 mm], [half_w - 54 mm, -224 mm], [half_w - 26 mm, -207 mm], [half_w - 7 mm, -180 mm], [half_w, -160 mm], [half_w, -140.2 mm]], corner: [0, 40 mm, 50 mm, 40 mm, 60 mm, 60 mm, 40 mm, 50 mm, 40 mm, 0]) }
+  nose = cut(top_plan, outside: true, depth: 500 mm)
+  // Rounded corners, seen from the front
+  sketch front_plan on xz(400 mm) { oval = rect(2 * half_w, 366 mm, center: [0, 446 mm], corner: 82 mm) }
+  oval = cut(front_plan, outside: true, depth: 500 mm)
+  // Hollow, open at the back
+  hollow = shell(open: body.near([0, -140.2 mm, 450 mm]), wall: wall)
+  // Cooling slots low on the front
+  sketch slot_plan on xz(236 mm) { slots = repeat(rect(64 mm, 5 mm, corner: 2 mm), at: row(from: [0, 326 mm], to: [0, 386 mm], count: 6)) }
+  slots = cut(slot_plan, depth: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

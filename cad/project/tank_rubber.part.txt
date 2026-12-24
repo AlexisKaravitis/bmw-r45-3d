@@ -1,0 +1,12 @@
+partdown 3
+part "Tank mounting rubber" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  made by mold
+  param tube_d = 28 mm in 18..32 mm "Estimated: frame tube that it sits on"
+  param outer_d = 50 mm in 36..60 mm "Estimated: outside; carries the tank clear of the frame"
+  param length = 40 mm in 8..60 mm "Estimated: length along the tube"
+  sketch plan on xy { ring = circle(d: outer_d) - circle(d: tube_d + 0.2 mm) }
+  sleeve = extrude(plan, length, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

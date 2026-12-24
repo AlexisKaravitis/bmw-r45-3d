@@ -1,0 +1,12 @@
+partdown 3
+part "Seat latch bolt" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#c9ccce"
+  bought
+  designation "Seat lock with key"
+  param bolt_d = 6 mm in 5..8 mm "Estimated: latch bolt"
+  bolt = tube(along: [[-78 mm, 834 mm, 674 mm], [-78 mm, 870 mm, 674 mm]], d: bolt_d)
+  sketch barrel_plan on xz(-864.2 mm) { barrel = circle(d: 15 mm, center: [-78 mm, 674 mm]) }
+  barrel = extrude(barrel_plan, 9 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

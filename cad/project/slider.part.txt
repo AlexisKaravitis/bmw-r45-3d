@@ -1,0 +1,42 @@
+partdown 3
+part "Fork slider" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#aeb0b1"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param side: count = 1 in -1..1 "Estimated: 1 is the left leg, -1 the right"
+  param bore = 36 mm in 35.9..36.1 mm "Published: slider bore (BMW manual)"
+  param outer_d = 47 mm in 44..52 mm "Estimated: slider outside"
+  param top_z = 318 mm in 290..330 mm "Estimated: slider top above the axle"
+  param leg_x = 91 mm in 80..100 mm "Estimated: from photos, +/- 8 mm: half the fork leg spacing"
+  let p = [side * leg_x, -58.4 mm]
+  sketch body_plan on xy(-26 mm) { body = circle(d: outer_d, center: p) }
+  body = extrude(body_plan, top_z + 26 mm)
+  // Seal holder at the top
+  sketch seal_plan on xy(top_z - 26 mm) { collar = circle(d: outer_d + 7 mm, center: p) }
+  seal_holder = extrude(seal_plan, 26 mm)
+  // Axle boss
+  sketch axle_plan on yz(side * leg_x) { boss = circle(d: 50 mm, center: [-58.4 mm, 0]) }
+  axle_boss = extrude(axle_plan, 52 mm, both: true)
+  // Mudguard brace lugs
+  sketch lug_plan on yz(side * (leg_x - 12 mm)) { lugs = rect(18 mm, 40 mm, center: [-58.4 mm, 215 mm], corner: 5 mm) }
+  lugs = extrude(lug_plan, 40 mm, both: true)
+  // Caliper bracket behind the left leg only
+  let reach = [0.08, 1][(side + 1) / 2]
+  let hole_d = [0.8 mm, 10.2 mm][(side + 1) / 2]
+  sketch bracket_plan on yz(side * leg_x) {
+    plate = polygon([[-58.4 mm, 44 mm], [-58.4 mm + reach * 94 mm, 38 mm], [-58.4 mm + reach * 118 mm, 62 mm], [-58.4 mm + reach * 114 mm, 88 mm], [-58.4 mm + reach * 64 mm, 134 mm], [-58.4 mm, 176 mm]], corner: [0, reach * 10 mm, reach * 10 mm, reach * 10 mm, reach * 10 mm, 0])
+    bolts = circle(d: hole_d, center: [-58.4 mm + reach * 55.058 mm, 109.178 mm]) + circle(d: hole_d, center: [-58.4 mm + reach * 100.364 mm, 69.842 mm])
+    outline = plate - bolts
+  }
+  bracket = extrude(bracket_plan, [0.5 mm, 14 mm][(side + 1) / 2], both: true)
+  // Tapped holes for the mudguard brace
+  frame brace_at = place(origin: [side * 59 mm, -58.4 mm, 0], z: [-side, 0, 0], x: [0, 0, 1])
+  brace_holes = hole(brace_at, at: [[203 mm, 0], [221 mm, 0]], thread: "M6", depth: 12 mm)
+  // Tube bore, drain and axle holes
+  sketch bore_plan on xy(top_z + 1 mm) { hole_o = circle(d: bore, center: p) }
+  tube_bore = cut(bore_plan, depth: top_z - 14 mm)
+  axle_hole = cut(along: [[side * (leg_x - 60 mm), -58.4 mm, 0], [side * (leg_x + 60 mm), -58.4 mm, 0]], d: 17.1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, -58.4 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

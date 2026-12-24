@@ -1,0 +1,12 @@
+partdown 3
+part "Steering bearing adjuster" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  made by turn then mill then thread
+  param thread_d = 28 mm in 27..29 mm "Published: M28 x 1.5 stem thread (parts fiche)"
+  param outer_d = 42 mm in 38..44 mm "Estimated: outside diameter"
+  // Slotted ring that takes the play out of the head bearings, under the top yoke
+  sketch plan on xy(664.6 mm) { ring = circle(d: outer_d) - circle(d: thread_d + 0.1 mm) - spin(rect(6 mm, 6 mm, center: [outer_d / 2, 0]), count: 4) }
+  ring = extrude(plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

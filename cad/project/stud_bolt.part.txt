@@ -1,0 +1,14 @@
+partdown 3
+part "Threaded stud" {
+  material "Steel, class 10.9" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  bought
+  designation "M{d:mm} stud, 10.9, {into:mm} + {out:mm}"
+  param d = 12 mm in 6..14 mm "Estimated: thread size"
+  param into = 20 mm in 8..40 mm "Estimated: length screwed in"
+  param out = 40 mm in 8..60 mm "Estimated: length that stands out"
+  sketch plan on xy { rod = circle(d: d) }
+  stud_in = extrude(plan, into, down: true)
+  stud_out = extrude(plan, out)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

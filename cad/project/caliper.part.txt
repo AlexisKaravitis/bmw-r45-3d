@@ -1,0 +1,32 @@
+partdown 3
+part "Front brake caliper" {
+  material "Cast aluminium AlSi7Mg" (density: 2680 kg/m3)
+  color "#26282a"
+  bought
+  designation "Two-piston fixed caliper, 36 mm pistons"
+  param piston_d = 36 mm in 34..40 mm "Published: piston diameter (BMW manual)"
+  param length = 88 mm in 75..100 mm "Estimated: caliper length along the disc"
+  // Fork axes; x of this frame points out from the axle
+  frame inner_at = place(origin: [25 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  sketch plan on inner_at { body = rect(62 mm, length, center: [2 mm, 0], corner: 12 mm) }
+  body = extrude(plan, 51.6 mm)
+  // Slot for the disc and pads, open toward the axle
+  frame slot_at = place(origin: [57 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  sketch slot_plan on slot_at { slot_o = rect(62 mm, length + 4 mm, center: [-14.4 mm, 0]) }
+  slot_cut = cut(slot_plan, depth: 16.5 mm)
+  // Pad pockets
+  frame pad_at = place(origin: [60.5 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  sketch pad_plan on pad_at { pads_o = rect(46 mm, 58 mm, center: [-7 mm, 0], corner: 3 mm) }
+  pads_room = cut(pad_plan, depth: 23.6 mm)
+  // Piston caps
+  frame cap_at = place(origin: [21 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  sketch cap_plan on cap_at { cap = circle(d: piston_d + 8 mm, center: [-4 mm, 0]) }
+  cap = extrude(cap_plan, 5 mm)
+  // Two mounting lugs that reach the bracket on the fork leg
+  frame lug_at = place(origin: [76.5 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  sketch lug_plan on lug_at { lugs = circle(d: 24 mm, center: [2 mm, 30 mm]) + circle(d: 24 mm, center: [2 mm, -30 mm]) }
+  lugs = extrude(lug_plan, 7.4 mm)
+  frame bolt_at = place(origin: [83.9 mm, 18 mm, 88 mm], z: [1, 0, 0], x: [0, 0.6556, 0.7551])
+  bolt_holes = hole(bolt_at, at: [[2 mm, 30 mm], [2 mm, -30 mm]], thread: "M10", depth: 18 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

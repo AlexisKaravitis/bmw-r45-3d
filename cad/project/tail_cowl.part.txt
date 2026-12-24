@@ -1,0 +1,38 @@
+partdown 3
+part "Tail cowl" {
+  material "ABS"
+  color "#a31a25"
+  made by injection_mold
+  or made by print, material "ABS"
+  param wall = 3 mm in 2..4 mm "Estimated: wall thickness"
+  // Rounded top and sides, narrowing to the tail
+  sketch sec_0 on xz(-855 mm) { outline = rect(278 mm, 208 mm, center: [0, 764 mm], corner: 24 mm) }
+  sketch sec_1 on xz(-900 mm) { outline = rect(277 mm, 202 mm, center: [0, 761 mm], corner: 24 mm) }
+  sketch sec_2 on xz(-945 mm) { outline = rect(268 mm, 190 mm, center: [0, 755 mm], corner: 24 mm) }
+  sketch sec_3 on xz(-990 mm) { outline = rect(244 mm, 173 mm, center: [0, 746.5 mm], corner: 24 mm) }
+  sketch sec_4 on xz(-1030 mm) { outline = rect(216 mm, 156 mm, center: [0, 738 mm], corner: 24 mm) }
+  sketch sec_5 on xz(-1060 mm) { outline = rect(194 mm, 143 mm, center: [0, 731.5 mm], corner: 20 mm) }
+  sketch sec_6 on xz(-1074 mm) { outline = rect(178 mm, 137 mm, center: [0, 728.5 mm], corner: 14 mm) }
+  sketch sec_7 on xz(-1081 mm) { outline = rect(152 mm, 132 mm, center: [0, 726 mm], corner: 8 mm) }
+  body = loft([sec_0, sec_1, sec_2, sec_3, sec_4, sec_5, sec_6, sec_7])
+  // Side outline from photos, +/- 6 mm, behind and below the seat
+  sketch side_plan on yz(200 mm) { outline = polygon([[867 mm, 706 mm], [926 mm, 711.5 mm], [950 mm, 714 mm], [1068 mm, 787 mm], [1090 mm, 803 mm], [1090 mm, 900 mm], [1043.4 mm, 900 mm]], corner: [0, 10 mm, 14 mm, 0, 0, 0, 0]) }
+  profile = cut(side_plan, outside: true, depth: 400 mm)
+  hollow = shell(open: profile.near([0, 930 mm, 773 mm]), wall: wall)
+  // Gap for the mudguard
+  sketch gap_plan on xy(752 mm) { gap = rect(132 mm, 130 mm, center: [0, 905 mm]) }
+  gap = cut(gap_plan, depth: 70 mm)
+  // Black tray under the tail
+  sketch belly_plan on yz(-83 mm) { belly = polygon([[964 mm, 714.5 mm], [985 mm, 716.5 mm], [1040 mm, 730 mm], [1070 mm, 745 mm], [1072 mm, 791 mm], [1060 mm, 783 mm], [964 mm, 724 mm]], corner: [0, 0, 0, 8 mm, 0, 0, 0]) }
+  belly = extrude(belly_plan, 166 mm)
+  color belly "#1b1c1e"
+  // Pinstripe along the lower edge
+  sketch stripe_plan on yz { band = stroke([[884 mm, 717.1 mm], [921 mm, 720.5 mm], [946 mm, 723 mm], [1066 mm, 796.5 mm]], width: 3 mm) }
+  pinstripe_l = offset(body.near([120 mm, 990 mm, 770 mm]), by: 0.35 mm, within: stripe_plan)
+  pinstripe_r = offset(body.near([-120 mm, 990 mm, 770 mm]), by: 0.35 mm, within: stripe_plan, down: true)
+  color body.sides.near([138.7 mm, 923.0 mm, 720.7 mm]) "#ece9e2"
+  color body.sides.near([-138.7 mm, 923.0 mm, 720.7 mm]) "#ece9e2"
+  color body.sides.near([99.5 mm, 1060.0 mm, 792.8 mm]) "#ece9e2"
+  color body.sides.near([-99.5 mm, 1060.0 mm, 792.8 mm]) "#ece9e2"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

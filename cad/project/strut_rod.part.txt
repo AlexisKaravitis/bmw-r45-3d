@@ -1,0 +1,23 @@
+partdown 3
+part "Spring strut rod and top cover" {
+  material "1018 steel"
+  color "#dde1e4"
+  bought
+  designation "Comes with the strut"
+  param length = 320 mm in 310..330 mm "Published: free length eye to eye (aftermarket listing); drawn compressed to about 287 by the riding stance"
+  param rod_d = 12 mm in 10..14 mm "Estimated: damper rod"
+  sketch rod_plan on xy(130 mm) { rod = circle(d: rod_d) }
+  rod = extrude(rod_plan, length - 138 mm)
+  sketch seat_plan on xy(254.6 mm) { seat = circle(d: 62 mm) }
+  seat = extrude(seat_plan, 10 mm)
+  sketch neck_plan on xy(264 mm) { neck = circle(d: 44 mm) }
+  neck = extrude(neck_plan, 44 mm, draft: 9 deg)
+  sketch eye_plan on yz(-13 mm) { eye_o = circle(d: 30 mm, center: [0, length]) }
+  eye_body = extrude(eye_plan, 26 mm)
+  eye_bore = cut(along: [[-20 mm, 0, length], [20 mm, 0, length]], d: 12.2 mm)
+  color seat "#1b1c1e"
+  color neck "#1b1c1e"
+  color eye_body "#1b1c1e"
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 1, 0])
+}

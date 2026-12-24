@@ -1,0 +1,21 @@
+partdown 3
+part "Rear brake pedal" {
+  material "C45 steel, quenched and tempered" (density: 7850 kg/m3, modulus: 205 GPa, yield: 430 MPa)
+  color "#a7abae"
+  made by forge then heat_treat then machine then coat
+  or made by weld then machine, material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa), warning "It yields sooner than the tempered forging, so test it again"
+  param rod_arm = 40 mm in 36..42 mm "Estimated: pivot to the brake rod"
+  param toe_y = 160 mm in 150..175 mm "Estimated: toe pad, set ahead of the footrest for a boot; hidden in shadow on the photo"
+  // Lever that pivots behind the footrest and passes under it, scaled from the right-side photo, +/- 12 mm, as far as y 240
+  sketch arm_plan on yz(-158 mm) { arm = polygon([[404.4 mm, 278 mm + rod_arm], [423.6 mm, 278 mm + rod_arm], [427.5 mm, 256.4 mm], [396 mm, 251 mm], [326 mm, 235.5 mm], [240 mm, 238 mm], [toe_y - 7 mm, 261 mm], [toe_y - 7 mm, 274 mm], [240 mm, 257.5 mm], [326 mm, 261 mm], [398 mm, 277 mm]], corner: [9 mm, 9 mm, 11 mm, 30 mm, 60 mm, 60 mm, 5 mm, 5 mm, 60 mm, 60 mm, 10 mm]) }
+  arm = extrude(arm_plan, 10 mm)
+  // Toe pad, in front of the footrest
+  sketch toe_plan on yz(-216 mm) { toe = rect(34 mm, 13 mm, center: [toe_y, 269 mm], corner: 4 mm) }
+  toe = extrude(toe_plan, 66 mm)
+  sketch groove_plan on yz(-160 mm) { grooves = repeat(rect(3 mm, 3 mm, center: [0, 275.5 mm]), at: row(from: [toe_y - 10 mm, 0], to: [toe_y + 10 mm, 0], count: 4)) }
+  grooves = cut(groove_plan, depth: 53 mm)
+  pivot_hole = cut(along: [[-170 mm, 414 mm, 268 mm], [-100 mm, 414 mm, 268 mm]], d: 16.2 mm)
+  pin_hole = cut(along: [[-170 mm, 414 mm, 268 mm + rod_arm], [-120 mm, 414 mm, 268 mm + rod_arm]], d: 8.1 mm)
+  frame pivot = place(origin: [0, 414 mm, 268 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rod_pin = place(origin: [-143.615 mm, 414 mm, 268 mm + rod_arm], z: [1, 0, 0], x: [0, 1, 0])
+}

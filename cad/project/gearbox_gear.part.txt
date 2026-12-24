@@ -1,0 +1,17 @@
+partdown 3
+part "Gearbox output gear" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by machine then "hobbing" then heat_treat
+  param teeth: count = 44 in 20..50 "Estimated: teeth"
+  param gear_module = 2.5 mm in 2..3 mm "Estimated: gear module"
+  param at_y = 198 mm in 190..270 mm "Estimated: place along the shaft"
+  param turned = 0 deg in -720..720 deg "Estimated: angle that puts tooth into gap"
+  frame gear_at = place(origin: [0, at_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch gear_plan on gear_at { g = gear(teeth, module: gear_module, backlash: 0.1 mm, turn: turned) - circle(d: 30.1 mm) }
+  body = extrude(gear_plan, 11 mm)
+  // Dog slots that the selector engages
+  sketch dog_plan on gear_at { dogs = spin(circle(d: 7 mm, center: [22 mm, 0]), count: 6) }
+  dogs = cut(dog_plan, both: true, depth: 60 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Lever perch" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#1b1c1e"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param side: count = 1 in -1..1 "Estimated: 1 is the clutch on the left, -1 the front brake on the right"
+  param ear_t = 6.6 mm in 5..9 mm "Estimated: thickness of the two ears round the lever"
+  // Body round the bar
+  perch = tube(along: [[side * 176 mm, -225.2 mm, 987.2 mm], [side * 208 mm, -214.4 mm, 986.1 mm]], d: 40 mm)
+  // Ears that hold the lever's pivot bolt
+  sketch ear_plan on xy(989.4 mm) { ear = slot(from: [side * 200 mm, -228 mm], to: [side * 200 mm, -268 mm], width: 20 mm) }
+  ear_top = extrude(ear_plan, ear_t)
+  sketch ear_low_plan on xy(978.6 mm) { ear = slot(from: [side * 200 mm, -228 mm], to: [side * 200 mm, -268 mm], width: 20 mm) }
+  ear_low = extrude(ear_low_plan, ear_t, down: true)
+  // Boss for the mirror
+  sketch boss_plan on xy(988 mm) { boss = circle(d: 16 mm, center: [side * 198 mm, -204 mm]) }
+  boss = extrude(boss_plan, 20 mm)
+  bore = cut(along: [[side * 150 mm, -234 mm, 988 mm], [side * 212 mm, -213 mm, 986 mm]], d: 22 mm)
+  bore_2 = cut(along: [[side * 205 mm, -215.4 mm, 986.2 mm], [side * 325 mm, -183 mm, 952 mm]], d: 22 mm)
+  // Slit and screw that clamp the perch to the bar
+  sketch slit_plan on xy(987.6 mm) { slit = rect(50 mm, 40 mm, center: [side * 194 mm, -196 mm]) }
+  slit = cut(slit_plan, depth: 2 mm)
+  sketch spot_plan on xy(1020 mm) { spot = circle(d: 11 mm, center: [side * 184 mm, -206.8 mm]) }
+  spot_face = cut(spot_plan, depth: 28 mm)
+  frame screw_at = place(origin: [side * 184 mm, -206.8 mm, 992 mm], z: [0, 0, 1], x: [1, 0, 0])
+  clear_hole = hole(screw_at, at: [0, 0], d: 5.4 mm, depth: 5 mm)
+  tap = hole(screw_at, at: [0, 0], thread: "M5", depth: 18 mm)
+  mirror_tap = hole(boss.end, at: [side * 198 mm, -204 mm], thread: "M10", depth: 14 mm)
+  pivot_hole = cut(along: [[side * 200 mm, -268 mm, 960 mm], [side * 200 mm, -268 mm, 1000 mm]], d: 8.1 mm)
+  // Two tapped holes for the master cylinder or the switch housing
+  frame end_at = place(origin: [side * 176 mm, -225.2 mm, 987.2 mm], z: [-side * 0.947083, -0.319641, 0.032556], x: [side * 0.030834, 0.010406, 0.999470])
+  end_taps = hole(end_at, at: [[16.3 mm, 0], [-16.3 mm, 0]], thread: "M5", depth: 14 mm)
+  frame pivot = place(origin: [side * 200 mm, -268 mm, 984 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

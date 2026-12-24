@@ -1,0 +1,14 @@
+partdown 3
+part "Steering head bearing" {
+  material "Bearing steel" (density: 7800 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "Taper roller 28 x 52 x 16"
+  param bore = 28 mm in 27.9..28.2 mm "Published: bearing bore (parts fiche)"
+  param outside = 52 mm in 51.9..52.1 mm "Published: bearing outside (parts fiche)"
+  param width = 16 mm in 15..17 mm "Published: bearing width (parts fiche)"
+  // rough: one ring, without separate rollers
+  sketch half on xz { section = polygon([[bore / 2 + 0.05 mm, 0], [outside / 2 - 5 mm, 0], [outside / 2 - 4 mm, 3 mm], [outside / 2 - 0.05 mm, 3 mm], [outside / 2 - 0.05 mm, width], [bore / 2 + 4 mm, width], [bore / 2 + 3 mm, 13 mm], [bore / 2 + 0.05 mm, 13 mm]]) }
+  ring = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

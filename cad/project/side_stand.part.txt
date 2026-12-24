@@ -1,0 +1,18 @@
+partdown 3
+part "Side stand" {
+  material "Steel tube, painted" (density: 7850 kg/m3)
+  color "#8d9194"
+  made by bend then weld then coat
+  param length = 158 mm in 130..185 mm "Estimated: pivot to foot"
+  // Local Z is the pivot, local X runs along the folded leg
+  sketch boss_plan on xy(-9 mm) { boss = circle(d: 26 mm) }
+  boss = extrude(boss_plan, 18 mm)
+  leg = tube(along: [[4 mm, 0, 0], [length, 0, 0]], d: 18 mm)
+  sketch foot_plan on yz(length - 6 mm) { foot = rect(26 mm, 34 mm, corner: 6 mm) }
+  foot = extrude(foot_plan, 8 mm)
+  sketch peg_plan on xy { peg = circle(d: 6 mm, center: [62 mm, 0]) }
+  peg = extrude(peg_plan, 30 mm)
+  bore = hole(boss.end, at: [0, 0], d: 12.3 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook = place(origin: [62 mm, 0, 26 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Bevel pinion, 9 teeth" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by machine then "spiral bevel cutting" then heat_treat
+  param teeth: count = 9 in 8..9 "Published: pinion teeth, 9 on the 26 kW and 8 on the 20 kW"
+  param gear_module = 4 mm in 3..5 mm "Estimated: module at the big end"
+  let cone_a = 14.42077 deg
+  // Big end is 70 ahead of the axle; teeth taper to the common apex. Real teeth are spiral; these are straight.
+  sketch big on xz(-720 mm) { g = gear(teeth, module: gear_module, cone: cone_a, backlash: 0.15 mm, pressure_angle: 22.5 deg) }
+  sketch small on xz(-742 mm) { g = gear(teeth, module: gear_module * 48 / 70, cone: cone_a, backlash: 0.15 mm, pressure_angle: 22.5 deg) }
+  body = loft([big, small])
+  // Pinion shaft with its splined dome
+  sketch shaft_plan on xz(-721 mm) { rod = circle(d: 25 mm) }
+  shaft = extrude(shaft_plan, 28 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

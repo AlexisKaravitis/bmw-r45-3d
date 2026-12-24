@@ -1,0 +1,10 @@
+partdown 3
+part "Master cylinder piston" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "Comes with the master cylinder"
+  param piston_d = 13 mm in 12..16 mm "Published: piston diameter, 1978-80 (BMW manual)"
+  piston = tube(along: [[0, 0, 0], [0, 0, 24 mm]], d: piston_d)
+  frame line = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

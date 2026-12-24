@@ -1,0 +1,18 @@
+partdown 3
+part "Rear mudguard" {
+  material "ABS"
+  color "#1b1c1e"
+  made by injection_mold
+  or made by print, material "ABS"
+  param half_w = 58 mm in 52..62 mm "Estimated: half width"
+  param thick = 2.5 mm in 1.5..4 mm "Estimated: wall thickness"
+  // Channel section, swept over the wheel at full bump and down behind it
+  frame start_at = place(origin: [0, 490 mm, 556 mm], z: [0, 0.3, 0.954], x: [-1, 0, 0])
+  sketch section_plan on start_at { sheet = stroke([[-half_w, -14 mm], [-half_w, -4 mm], [-half_w + 8 mm, 3 mm], [half_w - 8 mm, 3 mm], [half_w, -4 mm], [half_w, -14 mm]], width: thick) }
+  guard = sweep(section_plan, along: spline([[0, 490 mm, 556 mm], [0, 524 mm, 628 mm], [0, 600 mm, 698 mm], [0, 700 mm, 737 mm], [0, 800 mm, 748 mm], [0, 900 mm, 734 mm], [0, 980 mm, 687 mm], [0, 1035 mm, 652 mm], [0, 1085 mm, 602 mm], [0, 1122 mm, 540 mm], [0, 1144 mm, 482 mm], [0, 1153 mm, 440 mm]]))
+  // Deep sides over the wheel, scaled from photos, +/- 8 mm
+  sketch side_plan on yz(half_w - thick / 2) { side = polygon([[537 mm, 600 mm], [579 mm, 567 mm], [626 mm, 589 mm], [700 mm, 622 mm], [754 mm, 627 mm], [807 mm, 625 mm], [852 mm, 615 mm], [883 mm, 604 mm], [932 mm, 579 mm], [977 mm, 548 mm], [1021 mm, 504 mm], [1052 mm, 464 mm], [1065 mm, 452 mm], [1149.5 mm, 440 mm], [1146.48 mm, 443.04 mm], [1137.37 mm, 483.33 mm], [1123.33 mm, 522.33 mm], [1105.22 mm, 559.73 mm], [1083.02 mm, 594.63 mm], [1056.04 mm, 625.94 mm], [1024.48 mm, 652.17 mm], [989.15 mm, 674.32 mm], [953.19 mm, 697.36 mm], [917.7 mm, 719.17 mm], [880.35 mm, 734.1 mm], [839.75 mm, 740.83 mm], [797.58 mm, 741.96 mm], [755.76 mm, 739.68 mm], [714.71 mm, 733.91 mm], [674.37 mm, 724.1 mm], [635.4 mm, 709.72 mm], [598.86 mm, 690.22 mm], [565.74 mm, 665.3 mm], [537.17 mm, 635.43 mm]]) }
+  side_l = extrude(side_plan, thick)
+  side_r = mirror(side_l, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

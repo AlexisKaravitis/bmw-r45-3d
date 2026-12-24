@@ -1,0 +1,11 @@
+partdown 3
+part "Pushrod tube" {
+  material "304 stainless"
+  color "#c9ccce"
+  made by turn
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+
+  param tube_d = 16.5 mm in 14..18 mm "Estimated: tube outside"
+  tube_body = tube(along: [[79 mm, side * 30 mm, -82.39 mm], [192 mm, side * 30 mm, -50.048 mm]], d: tube_d, wall: 1.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

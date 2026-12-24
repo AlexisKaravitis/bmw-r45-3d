@@ -1,0 +1,20 @@
+partdown 3
+part "Valve spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#7f858c"
+  made by form as "Spring winding"
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+  param lean = 29 deg in 25..35 deg "Estimated: lean from the cylinder axis"
+
+  param wire = 4.25 mm in 4..4.5 mm "Published: wire diameter"
+  param outer_d = 31.9 mm in 31..33 mm "Published: spring outside diameter (BMW manual)"
+  param turns: ratio = 6 in 4..8 "Published: number of turns (BMW manual)"
+  param installed = 37.6 mm in 36..40 mm "Published: length at the 29 kp test load"
+  param pressed = 0 mm in 0..12 mm "Estimated: how far the open valve presses it in the drawn position"
+  let free_len = installed - pressed - wire
+  frame low = place(origin: [159.73 mm + (95.1 mm + wire / 2) * cos(lean), side * (95.1 mm + wire / 2) * sin(lean), 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  // The coil
+  coil = tube(along: helix(d: outer_d - wire, pitch: free_len / turns, turns: turns, about: low), d: wire)
+  frame line = place(origin: [159.73 mm, 0, 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

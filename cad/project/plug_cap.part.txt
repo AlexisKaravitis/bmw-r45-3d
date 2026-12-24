@@ -1,0 +1,19 @@
+partdown 3
+part "Spark plug cap and lead" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Screened plug cap with ignition lead"
+  // The cap covers the plug's insulator; the lead runs up under the tank
+  frame seat = place(origin: [206.0 mm + 0.2574 * 13 mm, 0, 55.4 mm + 0.9663 * 13 mm], z: [0.2574, 0, 0.9663], x: [0, 1, 0])
+  sketch plan on seat { body = circle(d: 20 mm) }
+  body = extrude(plan, 24 mm)
+  sketch nose_plan on seat { nose = circle(d: 20 mm) }
+  nose = extrude(nose_plan, 12 mm, from: 24 mm, draft: 22 deg)
+  color body "#c9cccf"
+  color nose "#c9cccf"
+  bore = cut(along: [[206.0 mm, 0, 55.4 mm], [206.0 mm + 0.2574 * 34.2 mm, 0, 55.4 mm + 0.9663 * 34.2 mm]], d: 12.2 mm)
+  bore_2 = cut(along: [[206.0 mm, 0, 55.4 mm], [206.0 mm + 0.2574 * 42.2 mm, 0, 55.4 mm + 0.9663 * 42.2 mm]], d: 7.2 mm)
+  lead = tube(along: [[217.9 mm, 0, 100 mm], [226.7 mm, 0, 133 mm], [122 mm, -15 mm, 219.6 mm], [62 mm, -15 mm, 219.6 mm]], d: 6 mm, bend: 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

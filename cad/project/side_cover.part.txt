@@ -1,0 +1,22 @@
+partdown 3
+part "Side cover" {
+  material "ABS"
+  color "#a31a25"
+  made by injection_mold
+  or made by print, material "ABS"
+  param thick = 3 mm in 2..4 mm "Estimated: wall thickness"
+  param x = 121 mm in 112..135 mm "Estimated: from photos, +/- 15 mm: distance from the centre"
+  // Outline scaled from photos, +/- 6 mm
+  sketch plan on yz(x) { outline = polygon([[341 mm, 652 mm], [337 mm, 630 mm], [395 mm, 525 mm], [541 mm, 526 mm], [551 mm, 542 mm], [587 mm, 623 mm], [521 mm, 652 mm], [410 mm, 661 mm]], corner: [5 mm, 8 mm, 10 mm, 10 mm, 14 mm, 8 mm, 24 mm, 60 mm]) }
+  panel = extrude(plan, 12 mm)
+  rim = fillet(edges(panel.end), 5 mm)
+  hollow = shell(open: panel.start, wall: thick)
+  // Two rows of slanted air slots
+  sketch slot_plan on yz(x) { slots = slot(from: [355.60 mm, 614 mm], to: [373.40 mm, 580 mm], width: 6 mm) + slot(from: [379.10 mm, 569 mm], to: [396.40 mm, 536 mm], width: 6 mm) + slot(from: [367.35 mm, 614 mm], to: [385.15 mm, 580 mm], width: 6 mm) + slot(from: [390.85 mm, 569 mm], to: [408.15 mm, 536 mm], width: 6 mm) + slot(from: [379.10 mm, 614 mm], to: [396.90 mm, 580 mm], width: 6 mm) + slot(from: [402.60 mm, 569 mm], to: [419.90 mm, 536 mm], width: 6 mm) + slot(from: [390.85 mm, 614 mm], to: [408.65 mm, 580 mm], width: 6 mm) + slot(from: [414.35 mm, 569 mm], to: [431.65 mm, 536 mm], width: 6 mm) + slot(from: [402.60 mm, 614 mm], to: [420.40 mm, 580 mm], width: 6 mm) + slot(from: [426.10 mm, 569 mm], to: [443.40 mm, 536 mm], width: 6 mm) }
+  slots = cut(slot_plan, both: true, depth: 40 mm)
+  // Plate for the model name, left blank
+  sketch badge_plan on yz(x + 11 mm) { plate = rect(76 mm, 18 mm, center: [499 mm, 562 mm], corner: 3 mm) }
+  badge = extrude(badge_plan, 2 mm)
+  color badge "#c4c8ca"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

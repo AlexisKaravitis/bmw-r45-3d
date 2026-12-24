@@ -1,0 +1,19 @@
+partdown 3
+part "Spark plug" {
+  material "Ceramic and steel" (density: 4500 kg/m3)
+  color "#e9e7e0"
+  bought
+  designation "Bosch W5DC, M14 x 1.25"
+  param thread_d = 13.9 mm in 13..14 mm "Published: M14 x 1.25 thread (BMW manual)"
+  frame seat = place(origin: [206.0 mm, 0, 55.4 mm], z: [0.2574, 0, 0.9663], x: [0, 1, 0])
+  frame deep = place(origin: [201.1 mm, 0, 37 mm], z: [0.2574, 0, 0.9663], x: [0, 1, 0])
+  sketch thread_plan on deep { rod = circle(d: thread_d) }
+  threaded = extrude(thread_plan, 20 mm)
+  sketch hex_plan on seat { nut = ngon(6, across: 20.8 mm) }
+  hexagon = extrude(hex_plan, 12 mm)
+  sketch body_plan on seat { rod = circle(d: 12 mm) }
+  insulator = extrude(body_plan, 34 mm)
+  sketch tip_plan on seat { rod = circle(d: 7 mm) }
+  terminal = extrude(tip_plan, 42 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

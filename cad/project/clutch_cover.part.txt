@@ -1,0 +1,19 @@
+partdown 3
+part "Clutch pressure plate and spring" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#7b8187"
+  made by cast then turn
+  param spring_d = 163 mm in 155..166 mm "Published: diaphragm spring diameter (manual only)"
+  // Pressure plate
+  sketch plan on xz(-133.8 mm) { ring = circle(d: 168 mm) - circle(d: 100 mm) }
+  plate = extrude(plan, 8 mm, down: true)
+  // Diaphragm spring with its fingers
+  sketch spring_plan on xz(-140.7 mm) { ring = circle(d: spring_d) - circle(d: 40 mm) - spin(rect(26 mm, 3 mm, center: [32 mm, 0]), count: 16) }
+  spring = extrude(spring_plan, 2.6 mm, down: true)
+  // Cover ring bolted to the flywheel
+  sketch cover_plan on xz(-127.7 mm) { ring = circle(d: 192 mm) - circle(d: 174 mm) }
+  cover = extrude(cover_plan, 17 mm, down: true)
+  sketch lip_plan on xz(-142.2 mm) { ring = circle(d: 192 mm) - circle(d: 140 mm) }
+  lip = extrude(lip_plan, 4 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

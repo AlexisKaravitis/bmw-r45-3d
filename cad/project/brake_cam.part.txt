@@ -1,0 +1,18 @@
+partdown 3
+part "Rear brake cam and lever" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by forge then machine
+  param shaft_d = 14 mm in 12..18 mm "Estimated: cam shaft diameter"
+  param arm = 50 mm in 45..80 mm "Estimated: lever length"
+  // Flat cam between the ends of the shoes; turning it spreads them. The axes start on the shaft.
+  sketch cam_plan on yz(-44 mm) { cam = rect(10 mm, 20 mm, corner: 1.5 mm) }
+  cam = extrude(cam_plan, 31 mm)
+  sketch shaft_plan on yz(-120.5 mm) { shaft = circle(d: shaft_d) }
+  shaft = extrude(shaft_plan, 77 mm)
+  sketch lever_plan on yz(-120.5 mm) { lever = slot(from: [0, 0], to: [0, -arm], width: 26 mm, end_width: 20 mm) }
+  lever = extrude(lever_plan, 8 mm)
+  pin_hole = cut(along: [[-130 mm, 0, -arm], [-105 mm, 0, -arm]], d: 10.1 mm)
+  frame axis_line = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [-128.5 mm, 0, -arm], z: [1, 0, 0], x: [0, 1, 0])
+}

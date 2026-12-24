@@ -1,0 +1,40 @@
+partdown 3
+part "Carburettor" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#a4a7a8"
+  bought
+  designation "Bing 64/28/303 or 304"
+  param throat = 28 mm in 26..28 mm "Published: throat, 28 on the 26 kW and 26 on the 20 kW"
+  param x = 212 mm in 200..230 mm "Estimated: distance from the crank centre"
+  param y0 = 122 mm in 110..140 mm "Estimated: front flange behind the cylinder axis"
+  // Venturi body
+  body = tube(along: [[x, y0, 0], [x, y0 + 70 mm, 0]], d: 40 mm)
+  rear_flange = tube(along: [[x, y0 + 64 mm, 0], [x, y0 + 76 mm, 0]], d: 48 mm)
+  // Vacuum chamber on top, leaning forward and in, with its domed cap
+  frame dome_at = place(origin: [x, y0 + 42 mm, 0], z: [-0.12, -0.355, 0.927], x: [0, 0.934, 0.358])
+  sketch dome_plan on dome_at { disc = circle(d: 41 mm) }
+  dome = extrude(dome_plan, 66 mm)
+  sketch half on dome_at { half_o = circle(d: 70 mm) }
+  skirt_up = extrude(half, 10 mm, from: 58 mm)
+  sketch cap_plan on dome_at { disc = circle(d: 74 mm) }
+  cap = extrude(cap_plan, 5 mm, from: 67.5 mm)
+  sketch crown_plan on dome_at { disc = circle(d: 68 mm) }
+  crown = extrude(crown_plan, 13 mm, from: 72 mm, draft: 32 deg)
+  sketch knob_plan on dome_at { disc = circle(d: 20 mm) }
+  knob = extrude(knob_plan, 5 mm, from: 84 mm)
+  // Float bowl underneath
+  sketch neck_plan on xy(-23 mm) { disc = circle(d: 36 mm, center: [x, y0 + 38 mm]) }
+  neck = extrude(neck_plan, 20 mm)
+  sketch bowl_plan on xy(-54 mm) { disc = circle(d: 50 mm, center: [x, y0 + 38 mm]) }
+  bowl = extrude(bowl_plan, 32.4 mm)
+  // Throttle spindle and lever on the outside
+  sketch spindle_plan on yz(x + 18 mm) { rod = circle(d: 9 mm, center: [y0 + 17 mm, 0]) }
+  spindle = extrude(spindle_plan, 12 mm)
+  sketch lever_plan on yz(x + 27 mm) { arm = slot(from: [y0 + 17 mm, 0], to: [y0 + 23 mm, 24 mm], width: 10 mm) }
+  lever = extrude(lever_plan, 3 mm)
+  // Throat
+  bore = cut(along: [[x, y0 - 5 mm, 0], [x, y0 + 90 mm, 0]], d: throat)
+  color bowl "#5f6264"
+  color neck "#5f6264"
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

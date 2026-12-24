@@ -1,0 +1,12 @@
+partdown 3
+part "Cylinder stud and nut" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  made by turn then thread
+  param stud_d = 10 mm in 8..11 mm "Estimated: stud diameter"
+  sketch stud_plan on yz(67.5 mm) { rod = circle(d: stud_d) }
+  rod = extrude(stud_plan, 212.5 mm)
+  sketch nut_plan on yz(268.2 mm) { nut = ngon(6, across: 15 mm) }
+  nut = extrude(nut_plan, 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

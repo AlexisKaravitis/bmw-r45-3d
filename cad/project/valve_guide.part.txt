@@ -1,0 +1,16 @@
+partdown 3
+part "Valve guide" {
+  material "Bronze" (density: 8800 kg/m3)
+  color "#b08d57"
+  made by turn
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+  param lean = 29 deg in 25..35 deg "Estimated: lean from the cylinder axis"
+
+  param length = 42 mm in 40..50 mm "Published: guide length (BMW manual)"
+  param outer_d = 14 mm in 13.9..14.1 mm "Published: guide outside"
+  param inner_d = 7 mm in 6.9..7.1 mm "Published: guide bore"
+  frame low = place(origin: [159.73 mm + 66 mm * cos(lean), side * 66 mm * sin(lean), 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  sketch plan on low { ring = circle(d: outer_d) - circle(d: inner_d) }
+  guide = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

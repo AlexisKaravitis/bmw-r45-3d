@@ -1,0 +1,26 @@
+partdown 3
+part "Rear brake shoe" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#7a6a58"
+  made by cast then machine then glue
+  param side: count = 1 in -1..1 "Estimated: 1 is the rear shoe, -1 the front one"
+  param drum_d = 200 mm in 199..201 mm "Published: drum bore; the lining runs just inside it"
+  param shoe_w = 30 mm in 25..40 mm "Published: lining width (BMW manual)"
+  param wrap = 51 deg in 40..70 deg "Estimated: half the lining's arc, from the published 107 cm2 for both shoes"
+  // One half of the brake, open to the pivot pin above and to the cam below. Local X is the axle.
+  sketch shoe_plan on yz(-42 mm) {
+    ring = circle(d: drum_d - 9 mm) - circle(d: drum_d - 30 mm)
+    lining = (circle(d: drum_d - 0.8 mm) - circle(d: drum_d - 20 mm)) & polygon([[0, 0], [side * 200 mm * cos(wrap), -200 mm * sin(wrap)], [side * 200 mm * cos(wrap), 200 mm * sin(wrap)]])
+    half = polygon([[side * 6.9 mm, -120 mm], [side * 120 mm, -120 mm], [side * 120 mm, 120 mm], [side * 7.15 mm, 120 mm], [side * 7.15 mm, 0], [side * 6.9 mm, 0]])
+    outline = (ring + lining) & half
+  }
+  table = extrude(shoe_plan, shoe_w)
+  sketch web_plan on yz(-29.5 mm) {
+    ring = circle(d: drum_d - 28 mm) - circle(d: 128 mm)
+    half = polygon([[side * 6.9 mm, -120 mm], [side * 120 mm, -120 mm], [side * 120 mm, 120 mm], [side * 7.15 mm, 120 mm], [side * 7.15 mm, 0], [side * 6.9 mm, 0]])
+    holes = circle(d: 3.4 mm, center: [side * 30 mm, 66 mm]) + circle(d: 3.4 mm, center: [side * 30 mm, -66 mm])
+    outline = (ring & half) - holes
+  }
+  web = extrude(web_plan, 5 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

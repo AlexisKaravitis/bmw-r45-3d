@@ -1,0 +1,14 @@
+partdown 3
+part "Footrest rubber" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Footrest rubber"
+  sketch plan on yz(189 mm) { pad = rect(36 mm, 32 mm, center: [293 mm, 280 mm], corner: 10 mm) - circle(d: 24.1 mm, center: [293 mm, 280 mm]) }
+  pad = extrude(plan, 97 mm)
+  // Grooves round the rubber
+  sketch groove_plan on yz(199 mm) { ring = rect(44 mm, 40 mm, center: [293 mm, 280 mm]) - rect(32 mm, 28 mm, center: [293 mm, 280 mm], corner: 8 mm) }
+  groove = cut(groove_plan, depth: 4 mm)
+  grooves = repeat(groove, count: 9, by: [9.6 mm, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

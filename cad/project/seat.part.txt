@@ -1,0 +1,37 @@
+partdown 3
+part "Dual seat" {
+  material "Foam and vinyl" (density: 120 kg/m3)
+  color "#17181a"
+  made by mold then sew as "Foam moulding and cover"
+  // Outline scaled from photos, +/- 6 mm; its lowest point is the published 770 mm seat height
+  sketch sec_0 on xz(-316 mm) { outline = rect(236 mm, 121 mm, center: [0, 734.5 mm], corner: 16 mm) }
+  sketch sec_1 on xz(-362 mm) { outline = rect(254 mm, 108 mm, center: [0, 727 mm], corner: 20 mm) }
+  sketch sec_2 on xz(-425 mm) { outline = rect(266 mm, 100 mm, center: [0, 720 mm], corner: 22 mm) }
+  sketch sec_3 on xz(-505 mm) { outline = rect(274 mm, 98.5 mm, center: [0, 720.75 mm], corner: 22 mm) }
+  sketch sec_4 on xz(-577 mm) { outline = rect(278 mm, 109.5 mm, center: [0, 728.25 mm], corner: 22 mm) }
+  sketch sec_5 on xz(-649 mm) { outline = rect(280 mm, 125 mm, center: [0, 742.5 mm], corner: 22 mm) }
+  sketch sec_6 on xz(-668 mm) { outline = rect(280 mm, 129.5 mm, center: [0, 746.25 mm], corner: 22 mm) }
+  sketch sec_7 on xz(-704 mm) { outline = rect(280 mm, 129.5 mm, center: [0, 748.25 mm], corner: 22 mm) }
+  sketch sec_8 on xz(-740 mm) { outline = rect(280 mm, 122 mm, center: [0, 747 mm], corner: 22 mm) }
+  sketch sec_9 on xz(-811 mm) { outline = rect(280 mm, 124 mm, center: [0, 756 mm], corner: 24 mm) }
+  sketch sec_10 on xz(-883 mm) { outline = rect(276 mm, 134 mm, center: [0, 771 mm], corner: 24 mm) }
+  sketch sec_11 on xz(-928 mm) { outline = rect(266 mm, 140 mm, center: [0, 786 mm], corner: 24 mm) }
+  sketch sec_12 on xz(-960 mm) { outline = rect(254 mm, 130 mm, center: [0, 789 mm], corner: 24 mm) }
+  sketch sec_13 on xz(-1000 mm) { outline = rect(240 mm, 97 mm, center: [0, 780.5 mm], corner: 20 mm) }
+  body = loft([sec_0, sec_1, sec_2, sec_3, sec_4, sec_5, sec_6, sec_7, sec_8, sec_9, sec_10, sec_11, sec_12, sec_13])
+  // The front follows the tank's sloping back, and the back follows the tail cowl
+  sketch ends_plan on yz { front = polygon([[280 mm, 900 mm], [297.2 mm, 900 mm], [320.2 mm, 802 mm], [354.2 mm, 654 mm], [354 mm, 600 mm], [280 mm, 600 mm]]) + polygon([[862 mm, 690 mm], [862 mm, 705 mm], [984.8 mm, 838 mm], [1020 mm, 880 mm], [1040 mm, 690 mm]]) }
+  ends = cut(ends_plan, both: true, depth: 400 mm)
+  // Recess underneath for the seat base
+  sketch under_plan on yz { room = polygon([[300 mm, 600 mm], [300 mm, 692 mm], [400 mm, 684 mm], [425 mm, 682.9 mm], [450 mm, 686.7 mm], [475 mm, 686.2 mm], [500 mm, 684.2 mm], [525 mm, 683.7 mm], [550 mm, 684.8 mm], [600 mm, 688.5 mm], [650 mm, 690.9 mm], [700 mm, 692.1 mm], [750 mm, 695 mm], [800 mm, 699.2 mm], [850 mm, 701.4 mm], [900 mm, 704.5 mm], [922 mm, 708.2 mm], [1010 mm, 722 mm], [1010 mm, 600 mm]]) }
+  under = cut(under_plan, both: true, depth: 230 mm)
+  // Channel underneath for the mudguard and the wheel at full bump
+  sketch channel_plan on yz { room = rect(480 mm, 160 mm, center: [770 mm, 677 mm], corner: 14 mm) }
+  channel = cut(channel_plan, both: true, depth: 130 mm)
+  // Pleats across the top and a raised strap between them
+  sketch pleat_plan on xy(745 mm) { lines = repeat(rect(400 mm, 4 mm), at: row(from: [0, 420 mm], to: [0, 636 mm], count: 9)) + repeat(rect(400 mm, 4 mm), at: row(from: [0, 736 mm], to: [0, 898 mm], count: 7)) }
+  pleats = offset(body.sides, by: -2.2 mm, within: pleat_plan)
+  sketch strap_plan on xy(700 mm) { strap = rect(400 mm, 34 mm, center: [0, 686 mm]) }
+  strap = offset(body.sides, by: 2.5 mm, within: strap_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

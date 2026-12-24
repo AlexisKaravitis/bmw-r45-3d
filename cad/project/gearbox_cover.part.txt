@@ -1,0 +1,27 @@
+partdown 3
+part "Gearbox rear cover" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param thick = 12 mm in 8..16 mm "Estimated: cover thickness"
+  sketch plan on xz(-283.1 mm) { outline = rect(212 mm, 206 mm, center: [-33 mm, 383 mm], corner: 38 mm) }
+  plate = extrude(plan, thick, down: true)
+  // Bearing bosses, bored for the shaft ends
+  sketch boss_plan on xz(-283.1 mm - thick + 1 mm) { bosses = circle(d: 60 mm, center: [0, 410 mm]) + circle(d: 66 mm, center: [-6.7 mm, 340.3 mm]) + circle(d: 78 mm, center: [-70 mm, 385 mm]) }
+  bosses = extrude(boss_plan, 7 mm, down: true)
+  sketch bore_plan on xz { bores = circle(d: 24 mm, center: [0, 410 mm]) + circle(d: 40 mm, center: [-70 mm, 385 mm]) }
+  bores = cut(bore_plan)
+  // Seat for the end of the cluster shaft
+  sketch seat_plan on xz(-283.1 mm) { bore = circle(d: 24.1 mm, center: [-6.7 mm, 340.3 mm]) }
+  cluster_seat = cut(seat_plan, depth: 10 mm)
+  // Bore for the kickstarter shaft
+  kick_bore = cut(along: [[45 mm, 280 mm, 330 mm], [45 mm, 310 mm, 330 mm]], d: 18.2 mm)
+  // Cover screws
+  sketch screw_plan on xz(-283.1 mm - thick + 1 mm) { heads = repeat(ngon(6, across: 10 mm), at: [[-118 mm, 468 mm], [-33 mm, 477 mm], [52 mm, 468 mm], [-130 mm, 330 mm], [64 mm, 384 mm], [-118 mm, 298 mm], [-60 mm, 289 mm], [52 mm, 298 mm]]) }
+  screws = extrude(screw_plan, 6 mm, down: true)
+  frame output_line = place(origin: [-70 mm, 0, 385 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame input_line = place(origin: [0, 0, 410 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame cluster_line = place(origin: [-6.7 mm, 0, 340.3 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

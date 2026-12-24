@@ -1,0 +1,22 @@
+partdown 3
+part "Instrument dial" {
+  material "Aluminium sheet" (density: 2700 kg/m3)
+  color "#17181a"
+  bought
+  designation "Speedometer 180 km/h, or rev counter 8500 rpm"
+  param side: count = 1 in -1..1 "Estimated: 1 is the speedometer on the left, -1 the rev counter"
+  param divisions: count = 18 in 8..18 "Published: scale, 0-180 km/h or 0-8500 rpm (manual only)"
+  frame face = place(origin: [side * 54 mm, -314 mm - 4.22 mm, 1049 mm - 4.08 mm], z: [0, 0.718579, 0.695445], x: [1, 0, 0])
+  // why: as the rider sits, this face's x points left and its y points down, so 45 degrees is the lower left, where zero belongs
+  sketch disc_plan on face { disc = circle(d: 75.2 mm) - spin(turn(rect(7 mm, 1.2 mm, center: [31.5 mm, 0]), 45 deg), count: divisions, step: -270 deg / divisions) }
+  disc = extrude(disc_plan, 1.5 mm)
+  // Printed scale ring
+  sketch ring_plan on face { ring = (circle(d: 73 mm) - circle(d: 70.6 mm)) + (circle(d: 46 mm) - circle(d: 44.8 mm)) }
+  scale_ring = extrude(ring_plan, 1.7 mm)
+  color scale_ring "#eef0ec"
+  // Needle at rest
+  sketch needle_plan on face { needle = turn(slot(from: [-8 mm, 0], to: [27 mm, 0], width: 3.5 mm, end_width: 1.5 mm), 45 deg) + circle(d: 10 mm) }
+  needle = extrude(needle_plan, 3.4 mm)
+  color needle "#eef0ec"
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

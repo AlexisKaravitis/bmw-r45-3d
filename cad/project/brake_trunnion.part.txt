@@ -1,0 +1,15 @@
+partdown 3
+part "Brake rod trunnion" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  made by turn then drill
+  param rod_d = 6 mm in 6..8 mm "Estimated: brake rod"
+  // Turns in the cam lever; the rod slides through it
+  sketch body_plan on yz(-7 mm) { body = circle(d: 15 mm) }
+  body = extrude(body_plan, 14.6 mm)
+  sketch pin_plan on yz(7.5 mm) { pin = circle(d: 10 mm) }
+  pin = extrude(pin_plan, 10 mm)
+  bore = cut(along: [[0.4618 mm, 0, -11.9911 mm], [-0.4618 mm, 0, 11.9911 mm]], d: rod_d + 0.3 mm)
+  frame axis_line = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [-0.038413, 0, 0.999262], x: [0.999262, 0, 0.038413])
+}

@@ -1,0 +1,89 @@
+partdown 3
+part "Fuel tank" {
+  material "Steel sheet" (density: 7850 kg/m3)
+  color "#a31a25"
+  made by stamp then weld then coat
+  // Outline scaled from photos, +/- 8 mm: top 892 high, lowest edge 600, belt crease along the pinstripe
+  // why: no photo fixes the width, so it is set to give the published 22 litres. The front narrows to clear the bars at full lock
+  param wall = 1.2 mm in 0.8..2 mm "Estimated: sheet thickness"
+  param tunnel_w = 114 mm in 110..120 mm "Estimated: tunnel over the frame tubes"
+  sketch sec_0 on xz(234 mm) { outline = polygon([[-66.0 mm, 752.0 mm], [66.0 mm, 752.0 mm], [82.0 mm, 768.0 mm], [70.0 mm, 790.0 mm], [36.4 mm, 802.0 mm], [-36.4 mm, 802.0 mm], [-70.0 mm, 790.0 mm], [-82.0 mm, 768.0 mm]], corner: [4 mm, 4 mm, 6 mm, 8 mm, 16 mm, 16 mm, 8 mm, 6 mm]) }
+  sketch sec_1 on xz(214 mm) { outline = polygon([[-90.5 mm, 712.0 mm], [90.5 mm, 712.0 mm], [105.9 mm, 735.0 mm], [72.5 mm, 820.0 mm], [37.7 mm, 844.0 mm], [-37.7 mm, 844.0 mm], [-72.5 mm, 820.0 mm], [-105.9 mm, 735.0 mm]], corner: [6 mm, 6 mm, 10 mm, 14 mm, 26 mm, 26 mm, 14 mm, 10 mm]) }
+  sketch sec_2 on xz(190 mm) { outline = polygon([[-103.5 mm, 672.0 mm], [103.5 mm, 672.0 mm], [124.7 mm, 714.0 mm], [71.0 mm, 846.0 mm], [36.9 mm, 869.0 mm], [-36.9 mm, 869.0 mm], [-71.0 mm, 846.0 mm], [-124.7 mm, 714.0 mm]], corner: [8 mm, 8 mm, 14 mm, 20 mm, 36 mm, 36 mm, 20 mm, 14 mm]) }
+  sketch sec_3 on xz(150 mm) { outline = polygon([[-115.6 mm, 646.0 mm], [115.6 mm, 646.0 mm], [140.7 mm, 704.0 mm], [82.3 mm, 863.0 mm], [42.8 mm, 887.0 mm], [-42.8 mm, 887.0 mm], [-82.3 mm, 863.0 mm], [-140.7 mm, 704.0 mm]], corner: [8 mm, 8 mm, 16 mm, 22 mm, 42 mm, 42 mm, 22 mm, 16 mm]) }
+  sketch sec_4 on xz(90 mm) { outline = polygon([[-126.9 mm, 628.0 mm], [126.9 mm, 628.0 mm], [151.4 mm, 696.0 mm], [106.2 mm, 872.0 mm], [55.2 mm, 892.0 mm], [-55.2 mm, 892.0 mm], [-106.2 mm, 872.0 mm], [-151.4 mm, 696.0 mm]], corner: [8 mm, 8 mm, 16 mm, 22 mm, 44 mm, 44 mm, 22 mm, 16 mm]) }
+  sketch sec_5 on xz(0 mm) { outline = polygon([[-132.4 mm, 611.0 mm], [132.4 mm, 611.0 mm], [154.7 mm, 688.0 mm], [119.1 mm, 871.0 mm], [61.9 mm, 892.0 mm], [-61.9 mm, 892.0 mm], [-119.1 mm, 871.0 mm], [-154.7 mm, 688.0 mm]], corner: [8 mm, 8 mm, 16 mm, 22 mm, 44 mm, 44 mm, 22 mm, 16 mm]) }
+  sketch sec_6 on xz(-80 mm) { outline = polygon([[-133.6 mm, 600.0 mm], [133.6 mm, 600.0 mm], [153.6 mm, 683.0 mm], [116.9 mm, 862.0 mm], [60.8 mm, 881.0 mm], [-60.8 mm, 881.0 mm], [-116.9 mm, 862.0 mm], [-153.6 mm, 683.0 mm]], corner: [8 mm, 8 mm, 16 mm, 22 mm, 44 mm, 44 mm, 22 mm, 16 mm]) }
+  sketch sec_7 on xz(-200 mm) { outline = polygon([[-126.9 mm, 611.0 mm], [126.9 mm, 611.0 mm], [144.7 mm, 680.0 mm], [109.1 mm, 833.0 mm], [56.8 mm, 852.0 mm], [-56.8 mm, 852.0 mm], [-109.1 mm, 833.0 mm], [-144.7 mm, 680.0 mm]], corner: [8 mm, 8 mm, 16 mm, 22 mm, 42 mm, 42 mm, 22 mm, 16 mm]) }
+  sketch sec_8 on xz(-290 mm) { outline = polygon([[-114.6 mm, 625.0 mm], [114.6 mm, 625.0 mm], [132.4 mm, 678.0 mm], [100.2 mm, 798.0 mm], [52.1 mm, 817.0 mm], [-52.1 mm, 817.0 mm], [-100.2 mm, 798.0 mm], [-132.4 mm, 678.0 mm]], corner: [8 mm, 8 mm, 15 mm, 20 mm, 36 mm, 36 mm, 20 mm, 15 mm]) }
+  sketch sec_9 on xz(-356 mm) { outline = polygon([[-102.5 mm, 634.0 mm], [102.5 mm, 634.0 mm], [118.5 mm, 676.0 mm], [89.7 mm, 765.0 mm], [46.7 mm, 782.0 mm], [-46.7 mm, 782.0 mm], [-89.7 mm, 765.0 mm], [-118.5 mm, 676.0 mm]], corner: [8 mm, 8 mm, 14 mm, 18 mm, 32 mm, 32 mm, 18 mm, 14 mm]) }
+  body = loft([sec_0, sec_1, sec_2, sec_3, sec_4, sec_5, sec_6, sec_7, sec_8, sec_9])
+  // Sloping back edge, where the seat begins
+  sketch back_plan on yz { room = polygon([[316 mm, 802 mm], [350 mm, 654 mm], [342 mm, 560 mm], [420 mm, 560 mm], [420 mm, 900 mm], [294 mm, 900 mm]]) }
+  back_cut = cut(back_plan, both: true, depth: 400 mm)
+  // Tunnel underneath for the frame top tubes
+  sketch tunnel_plan on yz { room = polygon([[-300 mm, 560 mm], [-300 mm, 855 mm], [-150 mm, 818 mm], [300 mm, 702 mm], [400 mm, 696 mm], [400 mm, 560 mm]], corner: [0, 0, 10 mm, 10 mm, 0, 0]) }
+  tunnel = cut(tunnel_plan, both: true, depth: tunnel_w)
+  // Flat underside, 10 mm above the starter and air cleaner housings
+  floor_cut = cut(below: xy(606.5 mm))
+  // Wider tunnel at both ends, where the frame tubes spread
+  sketch spread_plan on yz { room = polygon([[150 mm, 560 mm], [150 mm, 744.6 mm], [300 mm, 706 mm], [410 mm, 700 mm], [410 mm, 560 mm]]) + polygon([[-310 mm, 560 mm], [-310 mm, 861.5 mm], [-165 mm, 825.7 mm], [-165 mm, 560 mm]]) }
+  spread_room = cut(spread_plan, both: true, depth: 157 mm)
+  // Wider still where the frame tubes splay out, so that no steel comes within 10 mm of them
+  sketch splay_plan on yz { room = polygon([[-15 mm, 560 mm], [-15 mm, 783.2 mm], [155 mm, 739.4 mm], [155 mm, 560 mm]]) }
+  splay_room = cut(splay_plan, both: true, depth: 133 mm)
+  sketch front_plan on yz { room = polygon([[-260 mm, 560 mm], [-260 mm, 692 mm], [-168 mm, 692 mm], [-168 mm, 560 mm]]) }
+  front_room = cut(front_plan, both: true, depth: 176 mm)
+  sketch rear_plan on yz { room = polygon([[318 mm, 560 mm], [318 mm, 690 mm], [410 mm, 690 mm], [410 mm, 560 mm]]) }
+  rear_room = cut(rear_plan, both: true, depth: 174 mm)
+  // Fuel space inside
+  hollow = shell(wall: wall)
+  // Filler neck
+  param neck_d = 44 mm in 38..54 mm "Estimated: filler opening"
+  sketch neck_plan on xy(878 mm) { ring = circle(d: neck_d + 30 mm, center: [0, -24 mm]) }
+  neck = extrude(neck_plan, 12 mm)
+  // Recess for the cap
+  sketch recess_plan on xy(920 mm) { recess = circle(d: 66 mm, center: [0, -24 mm]) }
+  recess = cut(recess_plan, depth: 32 mm)
+  filler = cut(along: [[0, -24 mm, 860 mm], [0, -24 mm, 910 mm]], d: neck_d)
+  // Spigots for the two fuel taps
+  sketch tap_plan on xy(604 mm) { bosses = circle(d: 22 mm, center: [112 mm, 70 mm]) + circle(d: 22 mm, center: [-112 mm, 70 mm]) }
+  tap_bosses = extrude(tap_plan, 52 mm)
+  tap_bore_l = cut(along: [[112 mm, 70 mm, 590 mm], [112 mm, 70 mm, 668 mm]], d: 12.1 mm)
+  tap_bore_r = cut(along: [[-112 mm, 70 mm, 590 mm], [-112 mm, 70 mm, 668 mm]], d: 12.1 mm)
+  // Stud that holds the back of the tank down on its rubber
+  sketch stud_plan on xy(686 mm) { stud = circle(d: 8 mm, center: [0, 170 mm]) }
+  hold_stud = extrude(stud_plan, 50 mm)
+  sketch stud_foot_plan on xy(732 mm) { foot = circle(d: 24 mm, center: [0, 170 mm]) }
+  hold_foot = extrude(stud_foot_plan, 6 mm)
+  // Pinstripe on both sides, along the creases of the side panel
+  param stripe_w = 3 mm in 2..5 mm "Estimated: from photos, +/- 1 mm: pinstripe width"
+  let stripe = [[-178 mm, 782 mm], [-150 mm, 856 mm], [-95 mm, 868 mm], [20 mm, 864 mm], [117 mm, 850 mm], [205 mm, 829 mm], [286 mm, 795 mm], [330 mm, 684 mm], [115 mm, 688 mm], [-26 mm, 698 mm], [-138 mm, 714 mm]]
+  sketch stripe_plan on yz { band = polygon(stripe, corner: 16 mm) - offset(polygon(stripe, corner: 16 mm), -stripe_w) }
+  pinstripe_l = offset(body.sides, by: 0.35 mm, within: stripe_plan)
+  pinstripe_r = offset(body.sides, by: 0.35 mm, within: stripe_plan, down: true)
+  color body.sides.near([90.8 mm, -137.0 mm, 857.8 mm]) "#ece9e2"
+  color body.sides.near([-90.8 mm, -137.0 mm, 857.8 mm]) "#ece9e2"
+  color body.sides.near([149.4 mm, -81.5 mm, 707.9 mm]) "#ece9e2"
+  color body.sides.near([-149.4 mm, -81.5 mm, 707.9 mm]) "#ece9e2"
+  color body.sides.near([97.6 mm, -120.0 mm, 861.0 mm]) "#ece9e2"
+  color body.sides.near([-97.6 mm, -120.0 mm, 861.0 mm]) "#ece9e2"
+  color body.sides.near([115.4 mm, -60.0 mm, 865.3 mm]) "#ece9e2"
+  color body.sides.near([-115.4 mm, -60.0 mm, 865.3 mm]) "#ece9e2"
+  color body.sides.near([119.0 mm, 70.0 mm, 855.3 mm]) "#ece9e2"
+  color body.sides.near([-119.0 mm, 70.0 mm, 855.3 mm]) "#ece9e2"
+  color body.sides.near([113.1 mm, 160.0 mm, 838.2 mm]) "#ece9e2"
+  color body.sides.near([-113.1 mm, 160.0 mm, 838.2 mm]) "#ece9e2"
+  color body.sides.near([106.6 mm, 245.0 mm, 810.6 mm]) "#ece9e2"
+  color body.sides.near([-106.6 mm, 245.0 mm, 810.6 mm]) "#ece9e2"
+  // Round bosses where the maker's emblem sits, left plain
+  frame boss_l = place(origin: [131.3 mm, -46 mm, 800 mm], z: [0.97513, -0.08317, 0.20544], x: [0.08498, 0.99638, 0])
+  frame boss_r = place(origin: [-131.3 mm, -46 mm, 800 mm], z: [-0.97513, -0.08317, 0.20544], x: [-0.08498, 0.99638, 0])
+  sketch boss_plan_l on boss_l { disc = circle(d: 68 mm) }
+  sketch boss_plan_r on boss_r { disc = circle(d: 68 mm) }
+  boss_disc_l = extrude(boss_plan_l, 4 mm, from: -2.5 mm)
+  boss_disc_r = extrude(boss_plan_r, 4 mm, from: -2.5 mm)
+  color boss_disc_l "#c4c8ca"
+  color boss_disc_r "#c4c8ca"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

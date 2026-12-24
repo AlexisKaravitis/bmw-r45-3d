@@ -1,0 +1,61 @@
+partdown 3
+// Y runs to the rear. At zero both pistons are at the top of their stroke.
+part "Crankshaft" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#868c92"
+  made by forge then turn then grind
+  or made by machine, material "1018 steel"
+  param stroke = 61.5 mm in 61..62 mm "Published: stroke"
+  param pin_d = 47.983 mm in 47..48 mm "Published: crankpin, 47.975 to 47.991"
+  param pin_w = 22.1 mm in 22..22.2 mm "Published: crankpin width, 22.065 to 22.149"
+  param main_d = 59.98 mm in 59.9..60 mm "Published: main journal, 59.971 to 59.990 (BMW manual)"
+  param offset = 38 mm in 30..44 mm "Estimated: from photos, +/- 12 mm: left cylinder ahead of right"
+  param web_t = 17 mm in 12..20 mm "Estimated: outer web thickness"
+  param web_r = 60 mm in 55..62 mm "Estimated: counterweight radius"
+  let throw = stroke / 2
+  let y1 = offset / 2 + pin_w / 2
+  let y0 = offset / 2 - pin_w / 2
+  // Journal line from the front main bearing to the flywheel flange
+  sketch main_front on xz(y1 + web_t) { shaft = circle(d: main_d) }
+  front_main = extrude(main_front, 30 mm)
+  sketch main_rear on xz(-(y1 + web_t + 30 mm)) { shaft = circle(d: main_d) }
+  rear_main = extrude(main_rear, 30 mm)
+  // Front web: carries the left pin, with its counterweight opposite
+  sketch web_f on xz(y1) {
+    eye = circle(d: 62 mm, center: [throw, 0])
+    weight = circle(r: web_r) & rect(web_r, 104 mm, center: [-web_r / 2 - 4 mm, 0])
+    neck = rect(64 mm, 62 mm)
+    outline = eye + weight + neck
+  }
+  front_web = extrude(web_f, web_t)
+  // Middle web joins the two pins
+  sketch web_m on xz(-y0) { outline = slot(from: [-throw, 0], to: [throw, 0], width: 61 mm) }
+  middle_web = extrude(web_m, 2 * y0)
+  // Rear web: carries the right pin
+  sketch web_r_plan on xz(-(y1 + web_t)) {
+    eye = circle(d: 62 mm, center: [-throw, 0])
+    weight = circle(r: web_r) & rect(web_r, 104 mm, center: [web_r / 2 + 4 mm, 0])
+    neck = rect(64 mm, 62 mm)
+    outline = eye + weight + neck
+  }
+  rear_web = extrude(web_r_plan, web_t)
+  // Crankpins, 180 degrees apart
+  sketch pin_l_plan on xz(y0) { pin = circle(d: pin_d, center: [throw, 0]) }
+  pin_l_body = extrude(pin_l_plan, pin_w)
+  sketch pin_r_plan on xz(-y1) { pin = circle(d: pin_d, center: [-throw, 0]) }
+  pin_r_body = extrude(pin_r_plan, pin_w)
+  // Nose for the timing sprocket and the alternator rotor
+  sketch nose_plan on xz(y1 + web_t + 30 mm) { shaft = circle(d: 35 mm) }
+  nose = extrude(nose_plan, 53 mm)
+  sketch taper_plan on xz(y1 + web_t + 83 mm) { shaft = circle(d: 24 mm) }
+  rotor_seat = extrude(taper_plan, 66 mm)
+  // Flywheel flange
+  sketch flange_plan on xz(-112.5 mm) { shaft = circle(d: 78 mm) }
+  flange_body = extrude(flange_plan, 37.5 mm)
+  // Oil drilling through the middle of the shaft
+  sketch oil_plan on xz { oil = circle(d: 8 mm) }
+  oil_way = cut(oil_plan)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_l = place(origin: [throw, -offset / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_r = place(origin: [-throw, offset / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Horn" {
+  material "Steel and copper" (density: 3500 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "12 V horn, 90 mm"
+  param horn_d = 90 mm in 70..100 mm "Estimated: horn diameter"
+  // Round body facing forward, on a strap from the left frame tube
+  sketch body_plan on xz(250 mm) { disc = circle(d: horn_d, center: [30 mm, 618 mm]) }
+  body = extrude(body_plan, 22 mm, down: true)
+  rim = fillet(edges(body.start), 5 mm)
+  sketch grille_plan on xz(251.5 mm) { rings = (circle(d: 62 mm, center: [30 mm, 618 mm]) - circle(d: 54 mm, center: [30 mm, 618 mm])) + circle(d: 26 mm, center: [30 mm, 618 mm]) }
+  grille = extrude(grille_plan, 4 mm, down: true)
+  sketch back_plan on xz(229 mm) { can = circle(d: 40 mm, center: [30 mm, 618 mm]) }
+  can = extrude(back_plan, 12 mm, down: true)
+  sketch strap_plan on xy(608 mm) { strap = stroke([[34 mm, -219 mm], [66 mm, -219 mm], [84 mm, -217 mm]], width: 3 mm) }
+  strap = extrude(strap_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

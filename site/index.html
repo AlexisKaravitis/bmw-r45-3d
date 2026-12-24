@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BMW R45 in 3D</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A full-size 3D BMW R45 (1978 to 1981) to ride, hear, repaint, take apart and look inside. Every part is solid CAD, and the engine sound is worked out live."
+    />
+    <!-- used only when the page is published as a Claude artifact -->
+    <meta
+      name="claude:search"
+      content="A full-size 3D CAD model of a red 1978 to 1981 BMW R45 flat-twin motorcycle. Ride it on a road by day or night with working lights and dials, repaint it, add a badge and a custom EU number plate, start the engine and hear a boxer sound modelled live, watch the pistons, valves and gears, take the bike apart layer by layer, cut it open, measure it, click any part for its sizes and manual data, follow a guided tour, keep a service log, or open it with a dedication as a gift to an owner. Looks like a museum cutaway."
+    />
+    <!-- the picture and words shown when someone shares the link. These need the full address: change it if the page moves -->
+    <meta property="og:title" content="BMW R45 in 3D" />
+    <meta
+      property="og:description"
+      content="A full-size 3D BMW R45 (1978 to 1981) to ride, hear, repaint, take apart and look inside. Every part is solid CAD, and the engine sound is worked out live."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alexiskaravitis.github.io/bmw-r45-3d/" />
+    <meta property="og:image" content="https://alexiskaravitis.github.io/bmw-r45-3d/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/barlow.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>BMW R45<small>1978 to 1981, 473 cc flat twin</small></h1>
+        <nav id="tabs" role="tablist" aria-label="What to do with the bike">
+          <button role="tab" id="t-look" data-mode="look">Explore</button><button role="tab" id="t-garage" data-mode="garage">Garage</button
+          ><button role="tab" id="t-ride" data-mode="ride">Ride</button><button role="tab" id="t-run" data-mode="run">Engine</button
+          ><button role="tab" id="t-apart" data-mode="apart">Take apart</button><button role="tab" id="t-cut" data-mode="cut">Cut open</button
+          ><button role="tab" id="t-sizes" data-mode="sizes">Sizes</button><button role="tab" id="t-shop" data-mode="shop">Workshop</button>
+        </nav>
+        <div class="icons">
+          <button id="partsBtn" title="Parts list" aria-label="Parts list">
+            <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+          </button>
+          <button id="sound" title="Engine sound" aria-label="Engine sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11" />
+            </svg>
+          </button>
+          <button id="theme" title="Light or dark" aria-label="Light or dark">
+            <svg viewBox="0 0 24 24"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500z" /></svg>
+          </button>
+          <button id="help" title="Controls" aria-label="Controls">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.600 9.300a2.500 2.500 0 1 1 3.500 2.300c-.8.400-1.100.900-1.100 1.800M12 16.800h.01" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main id="stage">
+        <div id="scene">
+          <canvas
+            id="view"
+            tabindex="0"
+            aria-label="3D model of the motorcycle. Drag to turn it, scroll or pinch to zoom, click a part to see its details."
+          ></canvas>
+          <div id="notes"><svg aria-hidden="true"></svg></div>
+          <div id="views" class="pane" role="group" aria-label="Point of view"></div>
+          <div id="tip" hidden></div>
+        </div>
+        <aside id="left" class="pane" aria-label="Parts">
+          <div class="search">
+            <input id="find" type="search" placeholder="Find a part" autocomplete="off" aria-label="Find a part" /><button
+              id="leftX"
+              hidden
+              aria-label="Close the parts list"
+            >
+              Done
+            </button>
+          </div>
+          <div id="tree"></div>
+        </aside>
+        <aside id="right" class="pane" aria-label="Details"></aside>
+        <div id="deck" class="pane">
+          <button id="start" class="solid go">Start engine</button>
+          <div id="gears" role="group" aria-label="Gear"></div>
+          <label class="thr" for="throttle"><span>Throttle</span><input id="throttle" type="range" min="0" max="100" value="0" /></label
+          ><button id="brake" class="solid" aria-pressed="false" title="Hold to brake">Brake</button
+          ><button id="lampBtn" class="solid" aria-expanded="false" aria-controls="lamps">Lights</button>
+        </div>
+        <div id="lamps" class="pane" role="group" aria-label="Lights" hidden></div>
+        <div id="tour" class="pane" hidden></div>
+        <div id="card" role="group" aria-label="Dedication" hidden></div>
+        <div id="wait">
+          <div class="big">R45</div>
+          <p id="waitText">Loading 300 parts of a full-size motorcycle</p>
+          <div id="bar"><i></i></div>
+        </div>
+      </main>
+    </div>
+    <dialog id="keys">
+      <h2>Controls</h2>
+      <dl>
+        <div>
+          <dt>Drag</dt>
+          <dd>Turn the bike</dd>
+        </div>
+        <div>
+          <dt>Scroll or pinch</dt>
+          <dd>Zoom to the pointer</dd>
+        </div>
+        <div>
+          <dt>Right-drag, or two fingers</dt>
+          <dd>Move sideways</dd>
+        </div>
+        <div>
+          <dt>Click a part</dt>
+          <dd>See what it is</dd>
+        </div>
+        <div>
+          <dt>Double-click a part</dt>
+          <dd>Zoom to it</dd>
+        </div>
+        <div>
+          <dt>Space</dt>
+          <dd>Start or stop the engine</dd>
+        </div>
+        <div>
+          <dt>N, 1 to 5</dt>
+          <dd>Choose a gear</dd>
+        </div>
+        <div>
+          <dt>Up and down arrows</dt>
+          <dd>Throttle</dd>
+        </div>
+        <div>
+          <dt>B</dt>
+          <dd>Brake, while you hold it</dd>
+        </div>
+        <div>
+          <dt>L</dt>
+          <dd>Headlight: off, side, low, high</dd>
+        </div>
+        <div>
+          <dt>Q, E</dt>
+          <dd>Left and right indicators</dd>
+        </div>
+        <div>
+          <dt>H, I</dt>
+          <dd>Hide or isolate the chosen part</dd>
+        </div>
+        <div>
+          <dt>Escape</dt>
+          <dd>Clear the choice, or show everything</dd>
+        </div>
+        <div>
+          <dt>F</dt>
+          <dd>Whole bike</dd>
+        </div>
+      </dl>
+      <p class="soft">This is an unofficial reference model. Don't use it to make or repair parts. <span id="speed"></span></p>
+      <form method="dialog"><button class="solid go">Close</button></form>
+    </dialog>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

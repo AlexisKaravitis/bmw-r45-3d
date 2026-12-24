@@ -1,0 +1,20 @@
+partdown 3
+part "Gear-change pedal" {
+  material "C45 steel, forged" (density: 7850 kg/m3, modulus: 205 GPa, yield: 340 MPa)
+  color "#a7abae"
+  made by forge then machine then coat
+  or made by weld then machine, material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  param pivot_y = 293 mm in 288..300 mm "Estimated: from photos, +/- 8 mm: it turns on the footrest"
+  param pivot_z = 280 mm in 276..284 mm "Estimated: from photos, +/- 8 mm: it turns on the footrest"
+  // Hub on the footrest, a toe lever forward and down, and a short arm up to the gear linkage
+  sketch hub_plan on yz(172 mm) { hub = circle(d: 38 mm, center: [pivot_y, pivot_z]) }
+  hub = extrude(hub_plan, 16 mm)
+  sketch arm_plan on yz(176 mm) { arm = stroke([[pivot_y, pivot_z], [250 mm, 267 mm], [205 mm, 247 mm], [190 mm, 229 mm]], width: 13 mm) + slot(from: [pivot_y, pivot_z], to: [300 mm, 337 mm], width: 20 mm, end_width: 15 mm) }
+  arm = extrude(arm_plan, 8 mm)
+  toe = tube(along: [[178 mm, 190 mm, 229 mm], [236 mm, 190 mm, 229 mm]], d: 15 mm)
+  soft = fillet(edges(toe.end), 3 mm)
+  bore = cut(along: [[165 mm, pivot_y, pivot_z], [195 mm, pivot_y, pivot_z]], d: 24.2 mm)
+  // Ball stud for the linkage
+  stud = tube(along: [[177 mm, 300 mm, 337 mm], [166 mm, 300 mm, 337 mm]], d: 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

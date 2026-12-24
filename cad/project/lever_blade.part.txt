@@ -1,0 +1,17 @@
+partdown 3
+part "Hand lever" {
+  material "Forged aluminium 6082" (density: 2700 kg/m3)
+  color "#1b1c1e"
+  made by forge then machine
+  or made by machine, material "6061-T6"
+  param side: count = 1 in -1..1 "Estimated: 1 is the clutch on the left, -1 the front brake on the right"
+  param blade_d = 11 mm in 9..14 mm "Estimated: blade thickness"
+  // Hub on the pivot bolt, with the nose that works the cable or the piston
+  sketch hub_plan on xy(979 mm) { hub = circle(d: 17 mm, center: [side * 200 mm, -268 mm]) + rect(14 mm, 19 mm, center: [side * 196.5 mm, -259 mm], corner: 2 mm) }
+  hub = extrude(hub_plan, 10 mm)
+  blade = tube(along: [[side * 200 mm, -268 mm, 984 mm], [side * 218 mm, -284 mm, 983 mm], [side * 262 mm, -268 mm, 970 mm], [side * 336 mm, -248 mm, 949 mm]], d: blade_d - 1.5 mm, bend: 14 mm)
+  sketch tip_plan on xy(942 mm) { ball_o = circle(d: 15 mm, center: [side * 336 mm, -248 mm]) }
+  tip = extrude(tip_plan, 14 mm)
+  bore = cut(along: [[side * 200 mm, -268 mm, 960 mm], [side * 200 mm, -268 mm, 1000 mm]], d: 8.1 mm)
+  frame pivot = place(origin: [side * 200 mm, -268 mm, 984 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,59 @@
+Working notes: sizes measured from photographs of standard 1978 to 1981 R45s, for everything BMW never published.
+Good to about 8 mm in length and height and 15 mm in width. The photographs themselves belong to others and are not in this repository.
+----------------------------------------------------------------------------------------------------
+# R45 sizes measured from photos. All lines are PHOTO (estimates), never published figures.
+# AXES: X = bike's left +, front toward -Y, rear axle at Y=0, floor Z=0. FOR THE CAD MODEL ADD 790 TO EVERY Y. mm.
+# PHOTOS (all standard 1978-81 R45): E = bmwgroup-classic.com BMW R 45 page, factory studio side view, left (main source)
+#  A, D = motorcyclespecs.co.za/model/bmw/bmw-r45-78.html, press photos, left ; C = commons.wikimedia.org File:Bmw_r45.jpg, right
+#  R65 close-ups for fins only = iconicmotorbikeauctions.com 1979 BMW R65 (Gilmore)
+# METHOD: the four camera positions were solved together from 260 disc, 688 width and rim circles, with lens perspective and depth.
+#  Shared points refit to about 1-6 px (1-8 mm). X comes from combining left and right photos, so it is weaker (+/-15).
+# STANCE: photos show an unladen bike: wheelbase 1434 +/-15, seat 823, rake 27.8. Pressing fork 65 and rear axle 38 up, with
+#  scale x0.986, gives exactly 1390 wheelbase, 27 deg rake, 770 seat, and then on its own instrument top 1074 (published 1080),
+#  length 2123 (published 2110), trail 100 (published 96), sump 129. So 1390/770/1080 all fit ONE rider-loaded stance. All below is in it.
+
+## BATCH 1: errors that change the layout
+front brake disc AND caliper | on the bike's LEFT, caliper behind the left leg | all 4 photos agree | certain for 1978-81 single-disc bikes. Old model has it on the right: WRONG
+front wheel | 9 repeats, 40 deg apart ; rear wheel 10 repeats, 36 deg apart | counted in 3 photos each | certain. Old model 12: WRONG
+ spoke pattern | each repeat = 1 thick radial spoke + 2 thin slanted ones starting at that radial's hub foot and reaching the rim 0.72 of a repeat away to each side (28 deg front, 26 deg rear); neighbours cross midway between radials, at about radius 165 | +/-5
+rear drum hub visible radius 110-125 | rim flange OD 480 +/-6 both wheels
+overall length | 2123 +/-20 from front tyre to tail lens. SUPPORTS 2110, NOT 2180. 2180 would need about 60 more tail than any photo shows
+tyre radius | front 317 +/-4 (322 before scaling), rear 331 +/-4. Front 311 is too small
+crank centre | Y -754 +/-10, Z 380 +/-10 (cylinder caps: left Y -773 Z 377, right Y -735 Z 387). Model has -790 and 410: move BACK 36, DOWN 30
+cylinder stagger | left cylinder FORWARD of right by 38 +/-12
+steering lock | 41.5 deg in photo D, agrees with the manual's 42
+
+## BATCH 2: engine and exhaust (+/-8 in Y and Z)
+front engine cover, side outline (Y,Z) | (-898,241) (-928,237) (-969,251) (-984,278) (-991,338) (-988,390) (-980,442) (-960,502) (-936,558) (-922,566) then up to (-909,604) | foremost at Z about 340, leans back toward the top ; colour alloy on these bikes
+starter / air housing | band with BMW letters Z 503-541, Y -900 to -601 ; ribs start Y -892 ; half width X 96 +/-12 ; rear edge top (-457,597) (-445,575) (-445,502) (-463,458)
+gearbox rear face | Y -460 +/-12
+sump underside | flat Z 130, from Y -801 back to -588 ; front corner slopes up to (-857,188)
+rocker cover (left) | Y -886 to -671 (about 212 long), Z about 320 to 450 (130 high) ; outer face X 344 published ; 4 ribs across the middle
+cylinder and head fins (left) | tops Z 477, bottoms Z 290 (187 high) at Y -765 ; rounded, corners cut
+fin count | about 16 on barrel + head: 10 barrel, 6 head (+/-1), then 3-4 more round the rocker cover's inner end | R65, same family
+front engine bolt | Y -758, Z 236, X +/-141
+left header centreline (X,Y,Z) | (190,-884,395) (190,-932,372) (187,-969,315) (183,-955,263) (175,-862,202) (165,-765,196) (155,-632,191) (145,-507,186) (141,-422,218) ; foremost edge Y -985 ; X +/-15
+silencer | joins header at (141,-422,215) ; tapers to full size at (241,-88) with top Z 355 bottom Z 278 ; straight to (218,261) top 414 bottom 320 ; end cap to Y 301, Z 342-386 | total length about 740 +/-15 ; diameter 85-90, agrees with 87 ; X +/-17
+
+## BATCH 3: bodywork (centreline X=0 unless stated ; +/-8, X +/-15)
+tank top (Y,Z) | (-1016,807) (-1009,838) (-978,869) (-934,888) (-872,892) (-801,891) (-659,868) (-570,846) (-485,815) (-472,793) ; filler cap centre Y -814, top Z 897
+tank lower side edge, X about 90-100 | (-1025,774) (-1003,713) (-982,669) (-947,647) (-885,629) (-797,614) (-709,599 lowest) (-585,613) (-452,632) (-441,654) (-486,786)
+tank pinstripe | (-965,782) (-938,860) (-885,871) (-673,855) (-585,835) (-506,804) (-454,677) (-675,682) (-816,693) (-926,711) ; half width at stripe 132 front, 103 rear ; roundel centre Y -836 Z 800 X 116
+ so the tank is about 265 wide at the front stripe and 206 at the seat: narrower than the model's 300-316, but the widest bulge was not measured
+seat top | (-468,795) (-428,781) (-365,770) (-285,770 lowest) (-213,783) (-141,805) strap (-105,816) (-69,807) (21,818) (93,838) (138,856) (165,858) (196,840) ; underside Z 674-700 from Y -440 to 55
+painted tail cowl | (196,840) (290,800) (290,746) (213,711) (73,707)
+tail light | Y 262-413, Z 688-733 ; rear indicators X +/-216, Y 369, Z 649
+side cover, X about 125 | (-446,653) (-451,626) (-395,521) (-248,526) (-203,630) (-358,661)
+rear mudguard and plate edge | (351,626) (381,475) (389,437) ; lower edge (277,459) (308,451)
+front mudguard outer | (-1546,611) (-1507,633) (-1436,648) (-1375,650) (-1304,638) (-1252,619) (-1190,583) (-1129,530) (-1081,460) (-1055,380) (-1052,301) (-1066,227) ; lower edge (-1497,613) (-1431,619) (-1361,608) (-1322,586) (-1314,555) then (-1213,520) (-1161,484) (-1117,423) (-1096,353) (-1094,248)
+
+## BATCH 4: chassis and front end (+/-8)
+fork legs | centres X +/-91 +/-8 (182 apart) ; upper clamp (-1093,920) ; lower clamp (-1172,749) ; dust boot centre (-1239,623) ; tube top Z 933
+steering axis | through (-1370,235) and (-1057,850)
+headlight | rim diameter 183 +/-10, centre Y -1255 Z 885 ; bracket bolts (-1212,886) X about +/-95
+instrument cowl | (-1203,997) (-1189,1024) (-1144,1074) (-1122,1063) (-1079,1010) (-1030,1000)
+grip outer ends | Y -961, Z about 940 +/-15 at the published half width ; lever perch top Z 1010
+caliper bolts | (-1272,446) (-1287,412) (-1332,356) (-1253,339)
+down tubes | centre (-980,626) (-930,490), X about +/-80 to 109 ; seen from the side 37 +/-3 wide (oval tube), so the model's 28 round is too thin
+swinging-arm pivot | (-366,365) +/-15 ; rear frame bolt (-328,394) X +/-159
+strut top bolt | (-126,659), X +/-133 (same both sides) ; strut leans forward at the top 8.5 deg unladen. At this stance a 320 strut is squeezed to about 287, lower eye (-72,377) +/-15

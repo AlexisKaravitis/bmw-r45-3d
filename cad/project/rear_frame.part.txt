@@ -1,0 +1,42 @@
+partdown 3
+part "Rear frame section" {
+  material "Steel tube, painted" (density: 7850 kg/m3)
+  color "#161719"
+  made by bend then weld then coat
+  // rough: tubes are drawn solid, so the weight is stated
+  mass 3.6 kg
+  param tube_d = 22 mm in 19..25 mm "Estimated: tube outside"
+  param strut_x = 133 mm in 120..150 mm "Estimated: from photos, +/- 15 mm: strut distance from the centre"
+  param strut_y = 664 mm in 640..720 mm "Estimated: from photos, +/- 8 mm: strut top bolt"
+  param strut_z = 659 mm in 640..690 mm "Estimated: from photos, +/- 8 mm: strut top bolt height"
+  // Seat rails joined by a loop at the tail
+  rail_l = tube(along: [[106 mm, 474 mm, 614 mm], [106 mm, 500 mm, 652 mm], [104 mm, 600 mm, 664 mm], [104 mm, 860 mm, 681 mm], [94 mm, 990 mm, 700 mm], [58 mm, 1042 mm, 708 mm], [0, 1044 mm, 708 mm]], d: tube_d, bend: 24 mm)
+  // Stay from the bolt behind the pivot up to the strut top
+  stay_l = tube(along: [[138 mm, 482 mm, 390 mm], [138 mm, 492 mm, 402 mm], [106 mm, 610 mm, 590 mm], [106 mm, 668 mm, 668 mm]], d: 20 mm, bend: 30 mm)
+  sketch plate_plan on yz(102 mm) { plate = polygon([[622 mm, 612 mm], [628 mm, 672 mm], [704 mm, 678 mm], [690 mm, 640 mm], [664 mm, 632 mm]], corner: 10 mm) }
+  plate_l = extrude(plate_plan, 6 mm)
+  // Boss for the strut stud
+  sketch pin_plan on yz(104 mm) { pin = circle(d: 24 mm, center: [strut_y, strut_z]) }
+  pin_boss = extrude(pin_plan, 15.5 mm)
+  // Bolt-on saddles, welded to the ends of the rail and stay, that seat against the oval uprights of the frame
+  param seat_gap = 0.05 mm in 0.02..0.1 mm "Estimated: clearance between saddle and frame tube"
+  sketch top_saddle_plan on xy(576 mm) { saddle = rect(20 mm, 27 mm, center: [106 mm, 476.5 mm], corner: 2 mm) - circle(d: 26 mm + 2 * seat_gap, center: [107.062 mm, 457.397 mm]) }
+  top_saddle_l = extrude(top_saddle_plan, 44 mm)
+  sketch low_saddle_plan on xy(372 mm) { saddle = rect(20 mm, 27 mm, center: [138 mm, 478.5 mm], corner: 2 mm) - circle(d: 26 mm + 2 * seat_gap, center: [139.062 mm, 457.397 mm]) }
+  low_saddle_l = extrude(low_saddle_plan, 30 mm)
+  side_r = mirror(rail_l + stay_l + plate_l + pin_boss + top_saddle_l + low_saddle_l, across: yz)
+  frame stud_l = place(origin: [119.5 mm, strut_y, strut_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame stud_r = place(origin: [-119.5 mm, strut_y, strut_z], z: [-1, 0, 0], x: [0, 1, 0])
+  tap_l = hole(stud_l, at: [0, 0], thread: "M12", depth: 19.5 mm)
+  tap_r = hole(stud_r, at: [0, 0], thread: "M12", depth: 19.5 mm)
+  // Catch for the seat latch, on the right rail
+  sketch catch_plan on xy(664 mm) { block = rect(28 mm, 28 mm, center: [-84 mm, 850 mm], corner: 3 mm) }
+  catch = extrude(catch_plan, 20 mm)
+  striker_hole = cut(along: [[-82 mm, 850 mm, 640 mm], [-82 mm, 850 mm, 700 mm]], d: 8.6 mm)
+  latch_hole = cut(along: [[-78 mm, 820 mm, 674 mm], [-78 mm, 890 mm, 674 mm]], d: 6.3 mm)
+  // Cross tube under the seat
+  cross = tube(along: [[-105 mm, 492 mm, 641 mm], [105 mm, 492 mm, 641 mm]], d: 18 mm)
+  frame strut_l = place(origin: [strut_x, strut_y, strut_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame strut_r = place(origin: [-strut_x, strut_y, strut_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

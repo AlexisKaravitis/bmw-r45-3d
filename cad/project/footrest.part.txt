@@ -1,0 +1,37 @@
+partdown 3
+part "Rider footrest" {
+  material "C45 steel, forged" (density: 7850 kg/m3, modulus: 205 GPa, yield: 340 MPa)
+  color "#1b1c1e"
+  made by forge then machine then coat
+  or made by weld then machine, material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa), warning "It yields sooner than the forging, so test it again"
+  param peg_y = 293 mm in 288..300 mm "Estimated: from photos, +/- 8 mm: footrest behind the engine datum"
+  param peg_z = 280 mm in 276..284 mm "Estimated: from photos, +/- 8 mm: footrest height"
+  param peg_d = 24 mm in 18..25 mm "Estimated: steel core of the peg"
+  param arm_h = 28 mm in 22..32 mm "Estimated: height of the arm"
+  param pedal: count = 0 in 0..1 "Estimated: 1 on the right, where the brake pedal turns on a stub"
+  // Plate against the lug on the frame, with two bolts
+  sketch plate_plan on yz(135.1 mm) { plate = polygon([[366 mm, 252 mm], [366 mm, 298 mm], [402 mm, 298 mm], [410 mm, 291 mm], [432 mm, 290 mm], [452 mm, 278 mm], [452 mm, 262 mm], [414 mm, 252 mm]], corner: 4 mm) }
+  plate = extrude(plate_plan, 12 mm)
+  // Arm forward to the peg
+  sketch arm_plan on yz(135.1 mm) { arm = polygon([[393 mm, 298 mm], [360 mm, 298 mm], [peg_y + 14 mm, peg_z + arm_h / 2], [peg_y - 15 mm, peg_z + arm_h / 2], [peg_y - 15 mm, peg_z - arm_h / 2], [peg_y + 46 mm, peg_z - arm_h / 2], [393 mm, 280 mm]], corner: [4 mm, 30 mm, 30 mm, 12 mm, 12 mm, 30 mm, 4 mm]) }
+  arm = extrude(arm_plan, 36.4 mm)
+  // The arm steps outward to pass the gearbox, and inward again at the front bolt
+  sketch step_plan on xy(240 mm) { inner = polygon([[110 mm, 250 mm], [146.5 mm, 250 mm], [146.5 mm, 344 mm], [135.1 mm, 364 mm], [110 mm, 364 mm]], corner: [0, 0, 12 mm, 0, 0]) + polygon([[171.5 mm, 336 mm], [161 mm, 362 mm], [161 mm, 400 mm], [190 mm, 400 mm], [190 mm, 336 mm]], corner: [0, 14 mm, 0, 0, 0]) }
+  step = cut(step_plan)
+  peg = tube(along: [[160 mm, peg_y, peg_z], [287 mm, peg_y, peg_z]], d: peg_d)
+  // Locating tab: hooks round the front edge of the frame lug, so that the bolts alone don't stop the arm turning
+  sketch tab_plan on yz(122 mm) { tab = rect(11.9 mm, 34 mm, center: [359.95 mm, 276 mm], corner: 1.5 mm) }
+  tab = extrude(tab_plan, 20 mm)
+  // Right side: stub for the brake pedal with a collar behind it. Left side: a plain boss under the second bolt
+  sketch collar_plan on yz(145 mm) { collar = circle(d: 24 mm, center: [439 mm - 25 mm * pedal, 273 mm - 5 mm * pedal]) }
+  collar = extrude(collar_plan, 2.5 mm + 0.25 mm * pedal)
+  sketch stub_plan on yz(145 mm) { stub = circle(d: 16 mm, center: [439 mm - 25 mm * pedal, 273 mm - 5 mm * pedal]) }
+  stub = extrude(stub_plan, 3 mm + 10.4 mm * pedal)
+  // Stop that holds the pedal at rest, under the arm on the right
+  sketch stop_plan on yz(147.5 mm) { stop = rect(12 mm, 9 mm, center: [326 mm, 267.4 mm + 2 mm * (1 - pedal)], corner: 1 mm) }
+  stop = extrude(stop_plan, 11 mm)
+  stub_tap = cut(along: [[125 mm, 439 mm - 25 mm * pedal, 273 mm - 5 mm * pedal], [165 mm, 439 mm - 25 mm * pedal, 273 mm - 5 mm * pedal]], d: 8.5 mm)
+  bolt = cut(along: [[125 mm, 380 mm, 285 mm], [170 mm, 380 mm, 285 mm]], d: 12.4 mm)
+  bolt_2 = cut(along: [[125 mm, 439 mm, 273 mm], [170 mm, 439 mm, 273 mm]], d: 10.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

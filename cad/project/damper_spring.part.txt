@@ -1,0 +1,11 @@
+partdown 3
+part "Drive shaft damper spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#8e949a"
+  made by form as "Spring winding"
+  param wire = 5 mm in 4..6 mm "Estimated: wire diameter"
+  param turns: ratio = 7.9 in 5..14 "Estimated: number of turns"
+  frame low = place(origin: [0, 0, 149 mm], z: [0, 0, 1], x: [1, 0, 0])
+  coil = tube(along: helix(d: 31 mm, pitch: 9.5 mm, turns: turns, about: low), d: wire)
+  frame joint_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

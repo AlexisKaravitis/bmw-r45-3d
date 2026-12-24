@@ -1,0 +1,15 @@
+partdown 3
+part "Air hose" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Moulded air hose"
+  param end_y = 243 mm in 240..246 mm "Estimated: air box spigot behind the cylinder axis"
+  hose = tube(along: [[212 mm, 198.2 mm, 0], [212 mm, 235 mm, 0], [184 mm, end_y, 69.294 mm], [152.15 mm, end_y, 89.903 mm]], d: 46 mm, bend: 26 mm, wall: 3 mm)
+  // Clamp at the carburettor
+  band_clip = tube(along: [[212 mm, 199.5 mm, 0], [212 mm, 206.5 mm, 0]], d: 49 mm, wall: 1.7 mm)
+  band_clip_2 = tube(along: [[154.7 mm, end_y, 88.253 mm], [160.6 mm, end_y, 84.436 mm]], d: 49 mm, wall: 1.7 mm)
+  color band_clip "#dde1e4"
+  color band_clip_2 "#dde1e4"
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

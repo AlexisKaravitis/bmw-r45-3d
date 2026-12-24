@@ -1,0 +1,9 @@
+partdown 3
+part "Front indicator stalk" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by turn then coat
+  sketch plan on yz(96.2 mm) { rod = circle(d: 12 mm, center: [-418 mm, 764 mm]) }
+  rod = extrude(plan, 82 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

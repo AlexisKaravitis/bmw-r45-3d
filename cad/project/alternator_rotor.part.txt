@@ -1,0 +1,17 @@
+partdown 3
+part "Alternator rotor" {
+  material "Steel and copper" (density: 7000 kg/m3)
+  color "#8a6a4a"
+  bought
+  designation "Bosch G1 14 V 20 A rotor"
+  param rotor_d = 72 mm in 68..78 mm "Estimated: rotor diameter"
+  param length = 36 mm in 18..44 mm "Estimated: rotor length"
+  // Claw poles
+  sketch plan on xz(length / 2) { ring = circle(d: rotor_d) - spin(slot(from: [rotor_d / 2 - 11 mm, 0], to: [rotor_d / 2 + 4 mm, 0], width: 7 mm), count: 12) }
+  poles = extrude(plan, length, down: true)
+  // Slip rings
+  sketch slip_plan on xz(length / 2 - 1 mm) { ring = circle(d: 34 mm) }
+  slip = extrude(slip_plan, 12 mm)
+  shaft_bore = hole(slip.front, at: [0, 0], d: 24 mm)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

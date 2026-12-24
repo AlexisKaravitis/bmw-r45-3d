@@ -1,0 +1,36 @@
+partdown 3
+part "Lower fork yoke and stem" {
+  material "7075-T6"
+  color "#4a4d50"
+  made by forge then machine as "Forged light alloy"
+  or made by machine, material "7075-T6"
+  param face_z = 501 mm in 480..530 mm "Published: machined face 190 below the fork tube tops (BMW manual)"
+  param thick = 28 mm in 22..34 mm "Estimated: yoke thickness"
+  param stem_d = 28 mm in 27.9..28.1 mm "Published: steering stem, for 28 x 52 x 16 bearings (parts fiche)"
+  param leg_x = 91 mm in 80..100 mm "Estimated: from photos, +/- 8 mm: half the fork leg spacing"
+  sketch plan on xy(face_z) {
+    legs = circle(d: 62 mm, center: [leg_x, -58.4 mm]) + circle(d: 62 mm, center: [-leg_x, -58.4 mm])
+    centre_o = circle(d: 60 mm)
+    web = polygon([[-leg_x, -82.4 mm], [leg_x, -82.4 mm], [leg_x, -34.4 mm], [24 mm, 26 mm], [-24 mm, 26 mm], [-leg_x, -34.4 mm]])
+    ears = rect(28 mm, 28 mm, center: [130 mm, -58.4 mm]) + rect(28 mm, 28 mm, center: [-130 mm, -58.4 mm])
+    slits = rect(46 mm, 3 mm, center: [130 mm, -58.4 mm]) + rect(46 mm, 3 mm, center: [-130 mm, -58.4 mm])
+    outline = round(legs + centre_o + web + ears, 4 mm) - slits
+  }
+  yoke = extrude(plan, thick, down: true)
+  tube_holes = hole(yoke.top, at: [[leg_x, -58.4 mm], [-leg_x, -58.4 mm]], d: 36 mm)
+  // Pinch bolts that clamp the fork tubes: 40 Nm in the BMW manual
+  frame pinch_l = place(origin: [133 mm, -72.4 mm, face_z - thick / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame pinch_r = place(origin: [-133 mm, -72.4 mm, face_z - thick / 2], z: [0, -1, 0], x: [1, 0, 0])
+  clear_l = hole(pinch_l, at: [0, 0], d: 8.4 mm, depth: 14 mm)
+  clear_r = hole(pinch_r, at: [0, 0], d: 8.4 mm, depth: 14 mm)
+  tap_l = hole(pinch_l, at: [0, 0], thread: "M8", depth: 28 mm)
+  tap_r = hole(pinch_r, at: [0, 0], thread: "M8", depth: 28 mm)
+  // Peg that meets the stops on the steering head at full lock
+  param stop_d = 10 mm in 8..14 mm "Estimated: steering stop peg"
+  sketch stop_plan on yoke.top { peg = circle(d: stop_d, center: [0, -44 mm]) }
+  stop_peg = extrude(stop_plan, 13 mm)
+  sketch stem_plan on yoke.top { stem_o = circle(d: stem_d) }
+  stem = extrude(stem_plan, 200 mm)
+  stem_bore = cut(along: [[0, 0, 400 mm], [0, 0, 760 mm]], d: 18 mm)
+  frame steer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

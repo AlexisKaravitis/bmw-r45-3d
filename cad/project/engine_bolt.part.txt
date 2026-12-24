@@ -1,0 +1,13 @@
+partdown 3
+part "Engine bolt and nuts" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  made by turn then thread
+  param bolt_d = 13.9 mm in 10..14 mm "Estimated: bolt diameter"
+  sketch plan on yz(-134.5 mm) { rod = circle(d: bolt_d) }
+  rod = extrude(plan, 269 mm)
+  sketch nut_plan on yz(125.4 mm) { nut = ngon(6, across: 21 mm) }
+  nut_l = extrude(nut_plan, 7 mm)
+  nut_r = mirror(nut_l, across: yz)
+  frame centre = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

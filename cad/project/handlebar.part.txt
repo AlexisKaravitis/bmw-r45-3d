@@ -1,0 +1,13 @@
+partdown 3
+part "Handlebar" {
+  material "1018 steel"
+  color "#dde1e4"
+  made by bend then coat
+  // rough: the tube is drawn solid, so the weight is stated
+  mass 1.1 kg
+  param half_w = 325 mm in 310..370 mm "Published: half of the 650 mm width (manual, partly legible)"
+  param tube_d = 22 mm in 21.5..22.5 mm "Published: tube diameter (BMW manual)"
+  bar_l = tube(along: [[-10 mm, -239 mm, 941.6 mm], [84 mm, -239 mm, 941.6 mm], [143 mm, -236.37 mm, 988.23 mm], [212 mm, -213 mm, 986 mm], [half_w - 4 mm, -183.9 mm, 953.2 mm]], d: tube_d, bend: 34 mm)
+  bar_r = mirror(bar_l, across: yz)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

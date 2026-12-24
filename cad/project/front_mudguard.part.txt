@@ -1,0 +1,25 @@
+partdown 3
+part "Front mudguard" {
+  material "Steel sheet" (density: 7850 kg/m3)
+  color "#a31a25"
+  made by stamp then weld then coat
+  param radius = 336 mm in 325..345 mm "Estimated: from photos, +/- 5 mm: outer radius about the axle"
+  param half_w = 52 mm in 46..58 mm "Estimated: half width"
+  // Section swept from low behind the wheel, over the top, to the front
+  frame low_end = place(origin: [0, -600 mm, 317 mm], z: [0, 0.267238, 0.963630], x: [1, 0, 0])
+  sketch section_plan on low_end { sheet = stroke([[-half_w, radius - 42 mm], [-half_w, radius - 22 mm], [-half_w + 2.5 mm, radius - 14 mm], [-half_w + 8 mm, radius - 8 mm], [-half_w + 17 mm, radius - 4 mm], [-half_w + 30 mm, radius - 1.8 mm], [0, radius - 0.8 mm], [half_w - 30 mm, radius - 1.8 mm], [half_w - 17 mm, radius - 4 mm], [half_w - 8 mm, radius - 8 mm], [half_w - 2.5 mm, radius - 14 mm], [half_w, radius - 22 mm], [half_w, radius - 42 mm]], width: 1.6 mm) }
+  guard = revolve(section_plan, axis: x, angle: 133.5 deg)
+  // Painted sides that reach down to the fork sliders
+  sketch ear_plan on yz(half_w - 0.8 mm) { ear = polygon([[-600 mm, 624 mm], [-572 mm, 609 mm], [-540 mm, 588 mm], [-526 mm, 556 mm], [-521 mm, 498 mm], [-512 mm, 484 mm], [-494 mm, 490 mm], [-482 mm, 516 mm], [-452 mm, 526 mm], [-406 mm, 517 mm], [-376 mm, 508 mm], [-384 mm, 546 mm], [-450 mm, 600 mm], [-520 mm, 632 mm]], corner: [0, 40 mm, 30 mm, 30 mm, 8 mm, 8 mm, 8 mm, 16 mm, 30 mm, 30 mm, 0, 0, 0, 0]) }
+  ear_l = extrude(ear_plan, 2.4 mm)
+  // Feet, each bolted to its slider with two M6 bolts
+  frame foot_at = place(origin: [half_w + 1 mm, -602.2 mm + 219.8 mm * sin(27 deg) + 2.196 mm, 317.004 mm + 219.8 mm * cos(27 deg)], z: [1, 0, 0], x: [0, sin(27 deg), cos(27 deg)])
+  sketch foot_plan on foot_at { foot = rect(40 mm, 14 mm, center: [-7 mm, 0], corner: 4 mm) }
+  foot_l = extrude(foot_plan, 5.9 mm)
+  ear_r = mirror(ear_l + foot_l, across: yz)
+  bolt_hole_1 = cut(along: [[-70 mm, -507.845 mm, 497.877 mm], [70 mm, -507.845 mm, 497.877 mm]], d: 6.4 mm)
+  head_room_1 = cut(along: [[-56 mm, -507.845 mm, 497.877 mm], [56 mm, -507.845 mm, 497.877 mm]], d: 13.4 mm)
+  bolt_hole_2 = cut(along: [[-70 mm, -499.673 mm, 513.915 mm], [70 mm, -499.673 mm, 513.915 mm]], d: 6.4 mm)
+  head_room_2 = cut(along: [[-56 mm, -499.673 mm, 513.915 mm], [56 mm, -499.673 mm, 513.915 mm]], d: 13.4 mm)
+  frame base = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

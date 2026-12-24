@@ -1,0 +1,19 @@
+partdown 3
+part "Locking tank cap" {
+  material "Chromed steel" (density: 7850 kg/m3)
+  color "#dde1e4"
+  made by stamp then weld then coat
+  param cap_d = 64 mm in 55..75 mm "Estimated: cap diameter"
+  // rough: the seal and the bayonet lugs under the cap are not drawn
+  sketch plan on xy { disc = circle(d: cap_d) }
+  cap = extrude(plan, 7 mm)
+  rim = fillet(edges(cap.top, cap.sides), 2.5 mm)
+  // Skirt that sits in the filler neck, and the lock barrel
+  sketch skirt_plan on xy(0.01 mm) { skirt = circle(d: 43.6 mm) - circle(d: 38 mm) }
+  skirt = extrude(skirt_plan, 10 mm, down: true)
+  sketch lock_plan on cap.top { barrel = circle(d: 16 mm) - rect(2 mm, 9 mm) }
+  lock = extrude(lock_plan, 1.5 mm)
+  // Vent, so that the tank can breathe
+  vent = hole(cap.top, at: [15 mm, 0], d: 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

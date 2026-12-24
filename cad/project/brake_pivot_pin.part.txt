@@ -1,0 +1,13 @@
+partdown 3
+part "Brake shoe pivot pin" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then heat_treat
+  param pin_d = 14 mm in 12..16 mm "Estimated: pin diameter"
+  // Fixed in the rear drive housing, which takes the braking torque. Local X is the axle.
+  sketch pin_plan on yz(-86 mm) { pin = circle(d: pin_d, center: [0, 88 mm]) }
+  pin = extrude(pin_plan, 74.3 mm)
+  sketch collar_plan on yz(-11.8 mm) { collar = circle(d: 20 mm, center: [0, 88 mm]) }
+  collar = extrude(collar_plan, 3 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Main bearing bush" {
+  material "Steel-backed white metal" (density: 7900 kg/m3)
+  color "#c2a878"
+  bought
+  designation "Main bearing bush, 60 mm"
+  param inner_d = 60.02 mm in 60..60.1 mm "Published: main journal plus 0.017 to 0.067 clearance (BMW manual)"
+  param outer_d = 64.99 mm in 64..66 mm "Published: bush outside, 60 journal with 2.5 walls (BMW manual)"
+  sketch plan on xz { ring = circle(d: outer_d) - circle(d: inner_d) }
+  bush = extrude(plan, 26 mm, both: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Steering stem nut" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#b5b9bd"
+  made by turn then thread
+  param thread_d = 28 mm in 27..29 mm "Published: M28 x 1.5 stem thread (parts fiche)"
+  sketch plan on xy(687.2 mm) { nut = ngon(6, across: 41 mm) - circle(d: thread_d + 0.1 mm) }
+  nut = extrude(plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

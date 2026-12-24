@@ -1,0 +1,14 @@
+partdown 3
+part "Piston ring" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#6f7478"
+  made by cast then grind
+  param bore = 69.99 mm in 69.9..70.5 mm "Estimated: closed size, just under the published 70 mm bore"
+  param height = 1.484 mm in 1.4..3.6 mm "Published: ring heights 1.478-1.490, 2.010-2.022 and 3.478-3.490"
+  param gap = 0.35 mm in 0.2..0.5 mm "Published: end gap, 0.25 to 0.45"
+  param from_pin = 29.7 mm in 15..32 mm "Estimated: distance from the piston pin"
+  param turn_by = 0 deg in 0..360 deg "Estimated: where the gap points"
+  sketch plan on yz(from_pin) { ring = circle(d: bore) - circle(d: bore - 5.6 mm) - turn(rect(gap, 8 mm, center: [0, bore / 2]), turn_by) }
+  ring = extrude(plan, height, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

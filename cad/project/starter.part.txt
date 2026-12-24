@@ -1,0 +1,15 @@
+partdown 3
+part "Starter motor" {
+  material "Steel and copper" (density: 6500 kg/m3)
+  color "#3b3e41"
+  bought
+  designation "Bosch DF 12 V 0.7 kW"
+  param body_d = 62 mm in 55..75 mm "Estimated: starter diameter"
+  sketch plan on xz(96 mm) { body = circle(d: body_d, center: [0, 586 mm]) }
+  body = extrude(plan, 150 mm, down: true)
+  sketch solenoid_plan on xz(30 mm) { body = circle(d: 40 mm, center: [50 mm, 574 mm]) }
+  solenoid = extrude(solenoid_plan, 90 mm, down: true)
+  sketch bracket_plan on xz(-50 mm) { plate = slot(from: [0, 586 mm], to: [50 mm, 574 mm], width: 50 mm) }
+  bracket = extrude(bracket_plan, 10 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

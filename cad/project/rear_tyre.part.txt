@@ -1,0 +1,24 @@
+partdown 3
+part "Rear tyre 4.00-18" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1f1f21"
+  bought
+  designation "4.00 S 18 block tread"
+  param radius = 331 mm in 300..340 mm "Estimated: from photos, +/- 4 mm: outside radius"
+  param width = 103 mm in 75..115 mm "Estimated: section width from the published size 4.00-18, 4 inch"
+  param rim_d = 457.2 mm in 450..460 mm "Published: 18 inch rim"
+  let r = rim_d / 2
+  let h = 31.75 mm
+  let w = width / 2
+  // Section: bead, sidewall and crown outside, and the hollow inside
+  sketch section_plan on xy { outline = path([h - 0.3 mm, r + 0.3 mm], line([h - 0.3 mm, r + 14.5 mm]), line([h + 5 mm, r + 19 mm]), arc([w * 0.93, r + (radius - r) * 0.80], through: [w, r + (radius - r) * 0.52]), arc([-w * 0.93, r + (radius - r) * 0.80], through: [0, radius]), arc([-h - 5 mm, r + 19 mm], through: [-w, r + (radius - r) * 0.52]), line([-h + 0.3 mm, r + 14.5 mm]), line([-h + 0.3 mm, r + 0.3 mm]), line([-h + 9 mm, r + 0.3 mm]), line([-h + 7 mm, r + 14 mm]), arc([-w * 0.72, r + (radius - r) * 0.74], through: [-w + 7 mm, r + (radius - r) * 0.5]), arc([w * 0.72, r + (radius - r) * 0.74], through: [0, radius - 14 mm]), arc([h - 7 mm, r + 14 mm], through: [w - 7 mm, r + (radius - r) * 0.5]), line([h - 9 mm, r + 0.3 mm])) }
+  carcass = revolve(section_plan, axis: x)
+  // Block tread: three grooves round the tyre and cross slots on both shoulders
+  sketch groove_plan on xy { grooves = rect(5 mm, 14 mm, center: [0, radius]) + rect(4.5 mm, 14 mm, center: [18 mm, radius - 3.3 mm]) + rect(4.5 mm, 14 mm, center: [-18 mm, radius - 3.3 mm]) }
+  grooves = cut(groove_plan, axis: x)
+  sketch slot_l on yz(60 mm) { slots = spin(rect(34 mm, 4.5 mm, center: [radius - 5 mm, 0]), count: 60) }
+  shoulder_l = cut(slot_l, depth: 24 mm)
+  sketch slot_r on yz(-36 mm) { slots = spin(rect(34 mm, 4.5 mm, center: [radius - 5 mm, 0]), count: 60, step: 6 deg) }
+  shoulder_r = cut(slot_r, depth: 24 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

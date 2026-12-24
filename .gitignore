@@ -1,0 +1,10 @@
+node_modules/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+shots/
+r45-*.wav
+tools/sound/levels.json
+tools/sound/gains.json
+silencer-fit-*.json

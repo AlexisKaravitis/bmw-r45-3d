@@ -1,0 +1,15 @@
+partdown 3
+part "Stand spring hook" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#c4c7ca"
+  bought
+  designation "Comes with the stand spring"
+  param span = 99 mm in 70..110 mm "Estimated: distance between the two pegs with the stand folded"
+  param reach = 70 mm in 40..80 mm "Estimated: rod length inside the coil"
+  sketch rod_plan on xy(span - reach) { rod = circle(d: 4 mm) }
+  rod = extrude(rod_plan, reach - 4 mm)
+  sketch eye_plan on yz(-2 mm) { eye = circle(d: 12 mm, center: [0, span]) - circle(d: 6.4 mm, center: [0, span]) }
+  eye = extrude(eye_plan, 4 mm)
+  frame eye_at = place(origin: [0, 0, span], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

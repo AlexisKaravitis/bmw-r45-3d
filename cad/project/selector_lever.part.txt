@@ -1,0 +1,14 @@
+partdown 3
+part "Gear selector shaft and lever" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a7abae"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param shaft_d = 14 mm in 12..16 mm "Estimated: selector shaft"
+  // Shaft out of the gearbox, scaled from the factory photo, +/- 10 mm
+  shaft = tube(along: [[66.5 mm, 239 mm, 291 mm], [160 mm, 239 mm, 291 mm]], d: shaft_d)
+  sketch lever_plan on yz(150 mm) { lever = slot(from: [239 mm, 291 mm], to: [222 mm, 328 mm], width: 23 mm, end_width: 13 mm) }
+  lever = extrude(lever_plan, 8 mm)
+  stud = tube(along: [[157 mm, 222 mm, 328 mm], [168 mm, 222 mm, 328 mm]], d: 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

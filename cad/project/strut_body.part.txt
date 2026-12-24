@@ -1,0 +1,25 @@
+partdown 3
+part "Spring strut damper" {
+  material "1018 steel"
+  color "#26282a"
+  bought
+  designation "Spring strut, 320 mm eye to eye"
+  param body_d = 40 mm in 36..42 mm "Estimated: damper tube, inside the 42.5 spring"
+  param seat_z = 64 mm in 55..75 mm "Estimated: lower spring seat above the eye"
+  // Lower eye with its rubber bush
+  sketch eye_plan on yz(-13 mm) { eye_o = circle(d: 30 mm) }
+  eye_body = extrude(eye_plan, 26 mm)
+  sketch neck_plan on xy(6 mm) { neck = rect(24 mm, 24 mm, corner: 4 mm) }
+  neck = extrude(neck_plan, 14 mm)
+  sketch tube_plan on xy(17 mm) { tube_o = circle(d: body_d) }
+  damper = extrude(tube_plan, 133 mm)
+  // Three-position spring adjuster
+  sketch cam_plan on xy(seat_z - 14 mm) { collar = circle(d: 60 mm) - spin(rect(6 mm, 9 mm, center: [29 mm, 0]), count: 6) }
+  adjuster = extrude(cam_plan, 14 mm)
+  rod_bore = cut(along: [[0, 0, 30 mm], [0, 0, 170 mm]], d: 14 mm)
+  eye_bore = cut(along: [[-20 mm, 0, 0], [20 mm, 0, 0]], d: 12.2 mm)
+  color eye_body "#a7abae"
+  color neck "#a7abae"
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

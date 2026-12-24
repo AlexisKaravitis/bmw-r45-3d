@@ -1,0 +1,10 @@
+partdown 3
+part "Swinging arm bearing" {
+  material "Bearing steel" (density: 7800 kg/m3)
+  color "#c9ccce"
+  bought
+  designation "Taper roller, swinging arm"
+  sketch plan on yz(108 mm) { ring = circle(d: 27.9 mm) - circle(d: 24.05 mm) }
+  ring = extrude(plan, 13 mm)
+  frame centre = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

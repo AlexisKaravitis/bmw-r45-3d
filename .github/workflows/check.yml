@@ -1,0 +1,18 @@
+# Opens the page in a real browser and uses it. Runs on pull requests, or by hand from the Actions tab.
+name: Check the page
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python3 tests/page.py

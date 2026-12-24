@@ -1,0 +1,22 @@
+partdown 3
+part "Battery tray" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by laser then bend then weld then coat
+  param sheet = 3 mm in 2..4 mm "Estimated: sheet thickness"
+  sketch plan on xy(485.8 mm) {
+    tray = rect(150 mm, 86 mm, center: [0, 393 mm], corner: 4 mm)
+    arms = rect(183.2 mm, 34 mm, center: [0, 419 mm])
+    outline = tray + arms
+  }
+  plate = extrude(plan, sheet, down: true)
+  // Tabs bolted to the frame uprights
+  sketch tab_plan on yz(88.6 mm) { tab = polygon([[402 mm, 483 mm], [402 mm, 486 mm], [440 mm, 540 mm], [466 mm, 540 mm], [466 mm, 492 mm], [436 mm, 483 mm]], corner: [0, 0, 8 mm, 8 mm, 8 mm, 0]) - circle(d: 6.4 mm, center: [452 mm, 505 mm]) - circle(d: 6.4 mm, center: [452 mm, 527 mm]) }
+  tab_l = extrude(tab_plan, sheet)
+  tab_r = mirror(tab_l, across: yz)
+  // Bosses for the strap bolts
+  sketch boss_plan on xy(483 mm) { bosses = circle(d: 14 mm, center: [63 mm, 404 mm]) + circle(d: 14 mm, center: [-63 mm, 404 mm]) }
+  bosses = extrude(boss_plan, 9 mm, down: true)
+  strap_taps = hole(plate.start, at: [[63 mm, 404 mm], [-63 mm, 404 mm]], thread: "M6")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Fork damper tube" {
+  material "Steel tube" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then grind
+  param side: count = 1 in -1..1 "Estimated: 1 is the left leg, -1 the right"
+  param tube_d = 20 mm in 16..20.6 mm "Estimated: tube outside"
+  param head_d = 26.6 mm in 26..27.8 mm "Estimated: head, inside the 28 mm tube bore"
+  let p = [side * 91 mm, -58.4 mm]
+  // Foot in the slider: the fork tube lands on it at full compression
+  sketch foot_plan on xy(15.05 mm) { foot = circle(d: 34 mm, center: p) }
+  foot = extrude(foot_plan, 20.5 mm)
+  sketch tube_plan on xy(35 mm) { tube_o = circle(d: tube_d, center: p) }
+  tube_body = extrude(tube_plan, 191 mm)
+  // Head that carries the spring and catches the ring at full extension
+  sketch head_plan on xy(225.4 mm) { head = circle(d: head_d, center: p) }
+  head = extrude(head_plan, 11.6 mm)
+  sketch bore_plan on xy(237 mm) { bore = circle(d: 11 mm, center: p) }
+  bore = cut(bore_plan, depth: 190 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

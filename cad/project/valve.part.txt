@@ -1,0 +1,28 @@
+partdown 3
+part "Valve" {
+  material "Valve steel" (density: 7800 kg/m3)
+  color "#a9a7a2"
+  made by forge then grind
+  or made by turn, material "304 stainless"
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+  param lean = 29 deg in 25..35 deg "Estimated: lean from the cylinder axis"
+
+  param head_d = 34 mm in 30..36 mm "Published: valve head, 34 inlet and 32 exhaust"
+  param length = 103 mm in 98..104 mm "Published: valve length, 103 inlet and 102.5 exhaust (BMW manual)"
+  param stem_d = 6.95 mm in 6.9..7 mm "Published: stem, 6.96 less 0.015 (BMW manual)"
+  let c = cos(lean)
+  let s = side * sin(lean)
+  let d0 = sqrt(44.37 mm * 44.37 mm - head_d * head_d / 4) + 0.3 mm
+  frame line = place(origin: [159.73 mm, 0, 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  frame face = place(origin: [159.73 mm + d0 * c, d0 * s, 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  // Head, with its tulip
+  sketch head_plan on face { disc = circle(d: head_d) }
+  head = extrude(head_plan, 1.5 mm)
+  frame back_face = place(origin: [159.73 mm + (d0 + 1.4 mm) * c, (d0 + 1.4 mm) * s, 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  sketch cone_plan on back_face { disc = circle(d: head_d - 0.6 mm) }
+  tulip = extrude(cone_plan, 7 mm, draft: 55 deg)
+  // Stem
+  sketch stem_plan on face { rod = circle(d: stem_d) }
+  stem = extrude(stem_plan, length)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Battery strap" {
+  material "1018 steel"
+  color "#1b1c1e"
+  made by laser then bend then coat
+  param width = 18 mm in 12..25 mm "Estimated: strap width"
+  // Over the battery, with a foot bolted to the tray on each side
+  sketch plan on xz(-404 mm - width / 2 + width) { strap = stroke([[-72 mm, 487.1 mm], [-52 mm, 487.1 mm], [-52 mm, 625.6 mm], [52 mm, 625.6 mm], [52 mm, 487.1 mm], [72 mm, 487.1 mm]], width: 2.4 mm) }
+  strap = extrude(plan, width, down: true)
+  holes = hole(strap.top.near([62 mm, 404 mm, 488.3 mm]), at: [[63 mm, 404 mm], [-63 mm, 404 mm]], d: 6.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

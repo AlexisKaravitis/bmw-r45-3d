@@ -1,0 +1,34 @@
+partdown 3
+part "Starter housing" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#b3b6b7"
+  made by cast then machine as "Die casting"
+  or made by machine, material "6061-T6"
+  param half_w = 96 mm in 84..108 mm "Estimated: from photos, +/- 12 mm: half the housing width"
+  param top_z = 626 mm in 615..645 mm "Estimated: from photos, +/- 8 mm: top, in the engine axes"
+  param wall = 4 mm in 3..6 mm "Estimated: wall thickness"
+  let height = top_z - 545.2 mm
+  // Rounded box over the starter motor
+  sketch plan on xy(545.2 mm) { outline = rect(2 * half_w, 248 mm, center: [0, -15.9 mm], corner: 16 mm) }
+  box = extrude(plan, height)
+  rim = fillet(edges(box.top, box.sides), 9 mm)
+  // Black field with upright ribs near the front of both sides, and the black band, left without a name
+  // Hollow inside
+  sketch room_plan on xy(545.2 mm) { room = rect(2 * half_w - 2 * wall, 248 mm - 2 * wall, center: [0, -15.9 mm], corner: 12 mm) }
+  room = cut(room_plan, both: true, depth: 2 * (height - wall))
+  sketch rib_plan_l on yz(96 mm) { field = rect(57 mm, 38 mm, center: [-108.5 mm, 589 mm]) }
+  rib_field_l = cut(rib_plan_l, depth: 2.5 mm)
+  sketch rib_plan_r on yz(-93.5 mm) { field = rect(57 mm, 38 mm, center: [-108.5 mm, 589 mm]) }
+  rib_field_r = cut(rib_plan_r, depth: 3.5 mm)
+  color rib_field_l "#1b1c1e"
+  color rib_field_r "#1b1c1e"
+  sketch rib_rib_plan on yz(93.1 mm) { ribs = repeat(rect(3 mm, 38 mm), at: row(from: [-132.929 mm, 589 mm], to: [-84.0714 mm, 589 mm], count: 7)) }
+  rib_ribs_l = extrude(rib_rib_plan, 3.4 mm)
+  rib_ribs_r = mirror(rib_ribs_l, across: yz)
+  sketch band_plan on yz(95.4 mm) { band = rect(245.5 mm, 23.8 mm, center: [-15.75 mm, 557.1 mm]) }
+  band_l = extrude(band_plan, 1.6 mm)
+  band_r = mirror(band_l, across: yz)
+  color band_l "#1b1c1e"
+  color band_r "#1b1c1e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

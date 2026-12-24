@@ -1,0 +1,12 @@
+partdown 3
+part "Gear linkage rod" {
+  material "Steel, zinc plated" (density: 7850 kg/m3)
+  color "#c9ccce"
+  bought
+  designation "Linkage rod with two ball joints, 78.5 mm"
+  // rough: the ball sockets are drawn as plain sleeves on their studs
+  sketch eye_plan on yz(159 mm) { eyes = circle(d: 14 mm, center: [222 mm, 328 mm]) + circle(d: 14 mm, center: [300 mm, 337 mm]) - circle(d: 7.2 mm, center: [222 mm, 328 mm]) - circle(d: 7.2 mm, center: [300 mm, 337 mm]) }
+  eyes = extrude(eye_plan, 8 mm)
+  rod = tube(along: [[163 mm, 227.4 mm, 328.6 mm], [163 mm, 294.6 mm, 336.4 mm]], d: 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

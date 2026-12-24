@@ -1,0 +1,19 @@
+partdown 3
+part "Rear brake rod and adjuster" {
+  material "1018 steel"
+  color "#c9ccce"
+  made by turn then thread then coat
+  param rod_d = 6 mm in 6..8 mm "Estimated: rod diameter"
+  param length = 393.485 mm in 380..410 mm "Estimated: pedal pin to cam lever in the drawn stance"
+  param play = 11 mm in 10..30 mm "Estimated: gap to the adjuster; the swinging arm takes up to 9.5 mm of it at full bump"
+  sketch rod_plan on xy(-play - 34 mm) { rod = circle(d: rod_d) }
+  rod = extrude(rod_plan, length + play + 27 mm)
+  sketch eye_plan on yz(-3.5 mm) { eye = circle(d: 18 mm, center: [0, length]) - circle(d: 9.4 mm, center: [0, length]) }
+  eye = extrude(eye_plan, 7 mm)
+  // Adjuster nut, which pulls the trunnion when the pedal goes down
+  sketch nut_plan on xy(-play - 17.5 mm) { nut = circle(d: 12 mm) + rect(5 mm, 30 mm, corner: 2 mm) }
+  nut = extrude(nut_plan, 10 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The rod runs 2 degrees inward, past the gearbox and inside the silencer
+  frame eye_at = place(origin: [0, 0, length], z: [0.999262, 0, -0.038413], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Drive shaft" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#7e848a"
+  made by turn then grind
+  or made by weld
+  param shaft_d = 24 mm in 20..30 mm "Estimated: shaft diameter"
+  param length = 255.60 mm in 240..300 mm "Estimated: joint centre to coupling"
+  // Shaft, starting in the rear yoke of the universal joint
+  sketch shaft_plan on xy(26 mm) { rod = circle(d: shaft_d) }
+  shaft = extrude(shaft_plan, length - 26 mm)
+  sketch yoke_plan on xy(16 mm) { hub = circle(d: 40 mm) }
+  yoke = extrude(yoke_plan, 16 mm)
+  // Rear bell of the domed coupling
+  sketch bell_plan on xy(length - 24 mm) { bell = circle(d: 44 mm) }
+  bell = extrude(bell_plan, 20 mm)
+  // Torsional damper cam and spring seat
+  sketch cam_plan on xy(120 mm) { cam = circle(d: 36 mm) }
+  cam = extrude(cam_plan, 26 mm)
+  frame joint_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

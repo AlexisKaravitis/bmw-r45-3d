@@ -1,0 +1,15 @@
+partdown 3
+part "Silencer clamp" {
+  material "304 stainless"
+  color "#dde1e4"
+  bought
+  designation "Exhaust clamp, 42 mm"
+  param bore = 42 mm in 40..46 mm "Estimated: bore, over the silencer's mouth"
+  // Origin on the silencer's inlet, Z along it
+  sketch plan on xy(2 mm) { band = circle(d: bore + 6 mm) + rect(18 mm, 16 mm, center: [30 mm, 0], corner: 2 mm) - circle(d: bore) - rect(30 mm, 3 mm, center: [32 mm, 0]) }
+  band = extrude(plan, 10 mm)
+  frame bolt_at = place(origin: [33 mm, -8 mm, 7 mm], z: [0, -1, 0], x: [1, 0, 0])
+  clear = hole(bolt_at, at: [0, 0], d: 5.4 mm, depth: 8 mm)
+  tap = hole(bolt_at, at: [0, 0], thread: "M5", depth: 16 mm)
+  frame inlet = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

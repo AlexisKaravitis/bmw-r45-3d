@@ -1,0 +1,28 @@
+partdown 3
+part "Mirror" {
+  material "Chromed steel" (density: 7850 kg/m3)
+  color "#dde1e4"
+  bought
+  designation "Round mirror, M10 stem"
+  // rough: the head is drawn solid, so the weight is stated
+  mass 330 g
+  param side: count = 1 in -1..1 "Estimated: 1 is the left side, -1 the right"
+  param head_d = 118 mm in 100..126 mm "Estimated: from photos, +/- 5 mm: head diameter"
+  stem = tube(along: [[side * 198 mm, -204 mm, 995 mm], [side * 198 mm, -204 mm, 1034 mm], [side * 230 mm, -194 mm, 1112 mm], [side * 281 mm, -161 mm, 1137 mm]], d: 9.9 mm, bend: 26 mm)
+  // why: the two mirrors on the factory photo are turned differently, and this place is the mean of both
+  frame nut_at = place(origin: [side * 198 mm, -204 mm, 1008.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch lock_plan on nut_at { nut = ngon(6, across: 14 mm) }
+  locknut = extrude(lock_plan, 5 mm)
+  // Head, facing the rider
+  frame head_at = place(origin: [side * 284 mm, -148 mm, 1137 mm], z: [-side * 0.258819, 0.965926, 0], x: [0.965926, side * 0.258819, 0])
+  sketch head_plan on head_at { head = circle(d: head_d) }
+  head = extrude(head_plan, 8 mm)
+  sketch glass_plan on head_at { glass = circle(d: head_d - 5 mm) }
+  glass = extrude(glass_plan, 8.6 mm)
+  color glass "#9fb4c4"
+  // Shallow domed back
+  frame dome_at = place(origin: [side * 284 mm, -148 mm, 1137 mm], z: [0, 0, 1], x: [0.965926, side * 0.258819, 0])
+  sketch dome_plan on dome_at { half = path([0, 1 mm], line([0, -17 mm]), arc([head_d / 2, -1 mm], through: [head_d * 0.31, -12 mm]), line([head_d / 2, 1 mm])) }
+  back = revolve(dome_plan, axis: y)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

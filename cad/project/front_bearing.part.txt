@@ -1,0 +1,14 @@
+partdown 3
+part "Front crank bearing" {
+  material "Bearing steel" (density: 7800 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "Ball bearing, 35 mm bore"
+  param bore = 35 mm in 34.9..35.1 mm "Published: ball bearing with a 35 mm seat (BMW manual)"
+  param outside = 62 mm in 50..62 mm "Published: bearing housing (BMW manual)"
+  sketch plan on xz(4 mm) { rings = circle(d: outside) - circle(d: outside - 6 mm) + circle(d: bore + 6 mm) - circle(d: bore) }
+  rings = extrude(plan, 8 mm, down: true)
+  sketch balls_plan on xz(2.5 mm) { ring = circle(d: outside - 5 mm) - circle(d: bore + 5 mm) }
+  balls = extrude(balls_plan, 5 mm, down: true)
+  frame centre = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

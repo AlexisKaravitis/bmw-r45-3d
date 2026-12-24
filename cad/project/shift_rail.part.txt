@@ -1,0 +1,10 @@
+partdown 3
+part "Shift fork rail" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#a2a6aa"
+  made by turn then grind
+  param rail_d = 10 mm in 8..14 mm "Estimated: rail diameter"
+  sketch plan on xz(-172.2 mm) { rail = circle(d: rail_d, center: [-121 mm, 428 mm]) }
+  rail = extrude(plan, 110.7 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

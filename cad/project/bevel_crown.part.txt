@@ -1,0 +1,23 @@
+partdown 3
+part "Bevel crown wheel, 35 teeth" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by machine then "spiral bevel cutting" then heat_treat
+  param teeth: count = 35 in 34..35 "Published: crown wheel teeth, 35 on the 26 kW and 34 on the 20 kW"
+  param gear_module = 4 mm in 3..5 mm "Estimated: module at the big end"
+  let cone_a = 75.57923 deg
+  // Local X runs along the axle from the pinion axis toward the wheel. Cut beyond the real rim, then trimmed to it.
+  sketch big on yz(24 mm) { g = gear(teeth, module: gear_module * 24 / 18, cone: cone_a, backlash: 0.15 mm, pressure_angle: 22.5 deg) }
+  sketch small on yz(9.5 mm) { g = gear(teeth, module: gear_module * 9.5 / 18, cone: cone_a, backlash: 0.15 mm, pressure_angle: 22.5 deg) }
+  body = loft([big, small])
+  sketch rim_plan on yz { rim = circle(d: 143 mm) }
+  rim = cut(rim_plan, outside: true)
+  centre_recess = cut(along: [[0, 0, 0], [14.5 mm, 0, 0]], d: 92 mm)
+  // Carrier behind the teeth, with the wheel drive splines
+  sketch back_plan on yz(23.5 mm) { disc = circle(d: 143 mm) }
+  carrier = extrude(back_plan, 5 mm)
+  sketch hub_plan on yz(20 mm) { hub = gear(24, module: 2.25 mm) }
+  spline = extrude(hub_plan, 34 mm)
+  bore = cut(along: [[0, 0, 0], [80 mm, 0, 0]], d: 32 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

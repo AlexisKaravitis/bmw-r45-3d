@@ -1,0 +1,15 @@
+partdown 3
+part "Finned exhaust nut" {
+  material "A356 cast aluminium" (density: 2680 kg/m3)
+  color "#dde1e4"
+  made by cast then turn then thread
+  or made by machine, material "6061-T6"
+  param outer_d = 62 mm in 56..76 mm "Estimated: outside over the fins"
+  sketch plan on xz(86.3 mm) { ring = circle(d: outer_d, center: [212 mm, 0]) - circle(d: 47.2 mm, center: [212 mm, 0]) }
+  ring = extrude(plan, 19.8 mm)
+  sketch cone_plan on xz(102.2 mm) { ring = circle(d: outer_d - 8 mm, center: [212 mm, 0]) - circle(d: 38 mm, center: [212 mm, 0]) }
+  collar = extrude(cone_plan, 9 mm)
+  sketch gap_plan on xz(120 mm) { gaps = move(spin(rect(5 mm, 3 mm, center: [outer_d / 2 - 1.5 mm, 0]), count: 20), by: [212 mm, 0]) }
+  gaps = cut(gap_plan, depth: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

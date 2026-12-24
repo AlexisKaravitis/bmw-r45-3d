@@ -1,0 +1,37 @@
+partdown 3
+part "Upper fork yoke" {
+  material "7075-T6"
+  color "#4a4d50"
+  made by forge then machine
+  or made by machine, material "7075-T6"
+  param low_z = 667 mm in 640..690 mm "Estimated: from photos, +/- 8 mm: underside along the steering axis"
+  param thick = 20 mm in 14..26 mm "Estimated: yoke thickness"
+  param leg_x = 91 mm in 80..100 mm "Estimated: from photos, +/- 8 mm: half the fork leg spacing"
+  sketch plan on xy(low_z) {
+    legs = circle(d: 56 mm, center: [leg_x, -58.4 mm]) + circle(d: 56 mm, center: [-leg_x, -58.4 mm])
+    centre_o = circle(d: 56 mm)
+    web = polygon([[-leg_x, -80.4 mm], [leg_x, -80.4 mm], [leg_x, -38.4 mm], [24 mm, 24 mm], [-24 mm, 24 mm], [-leg_x, -38.4 mm]])
+    ears = rect(26 mm, 24 mm, center: [124 mm, -58.4 mm]) + rect(26 mm, 24 mm, center: [-124 mm, -58.4 mm])
+    slits = rect(42 mm, 2.5 mm, center: [124 mm, -58.4 mm]) + rect(42 mm, 2.5 mm, center: [-124 mm, -58.4 mm])
+    outline = round(legs + centre_o + web + ears, 4 mm) - slits
+  }
+  yoke = extrude(plan, thick)
+  // Handlebar pedestals
+  sketch post_plan on yoke.top { posts = slot(from: [46 mm, -30 mm], to: [46 mm, -10 mm], width: 26 mm) + slot(from: [-46 mm, -30 mm], to: [-46 mm, -10 mm], width: 26 mm) }
+  posts = extrude(post_plan, 22 mm)
+  tube_holes = hole(yoke.bottom, at: [[leg_x, 58.4 mm], [-leg_x, 58.4 mm]], d: 36 mm)
+  stem_hole = cut(along: [[0, 0, 600 mm], [0, 0, 700 mm]], d: 28.1 mm)
+  // Pinch bolts for the fork tubes
+  frame pinch_l = place(origin: [127 mm, -70.4 mm, low_z + thick / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame pinch_r = place(origin: [-127 mm, -70.4 mm, low_z + thick / 2], z: [0, -1, 0], x: [1, 0, 0])
+  clear_l = hole(pinch_l, at: [0, 0], d: 8.4 mm, depth: 12 mm)
+  clear_r = hole(pinch_r, at: [0, 0], d: 8.4 mm, depth: 12 mm)
+  tap_l = hole(pinch_l, at: [0, 0], thread: "M8", depth: 24 mm)
+  tap_r = hole(pinch_r, at: [0, 0], thread: "M8", depth: 24 mm)
+  // Tapped holes for the handlebar clamps
+  clamp_taps = hole(posts.end, at: [[46 mm, -3.5 mm], [46 mm, -36.5 mm], [-46 mm, -3.5 mm], [-46 mm, -36.5 mm]], thread: "M6", depth: 18 mm)
+  // Room underneath for the bearing adjuster
+  sketch adjuster_plan on xy(low_z + 6.5 mm) { room = circle(d: 45 mm) }
+  adjuster_room = cut(adjuster_plan, depth: 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

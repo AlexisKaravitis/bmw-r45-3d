@@ -1,0 +1,16 @@
+partdown 3
+part "Wheel bearing" {
+  material "Bearing steel" (density: 7800 kg/m3)
+  color "#b5b9bd"
+  bought
+  designation "Taper roller bearing {bore:mm} x 47 x {width:mm}"
+  param bore = 17 mm in 15..25 mm "Estimated: bore, to suit the axle"
+  param outside = 47 mm in 40..52 mm "Estimated: outside diameter; the manual shows taper rollers, without sizes"
+  param width = 15.25 mm in 12..18 mm "Estimated: width"
+  // rough: one ring, without separate rollers
+  sketch plan on xy { ring = circle(d: outside - 0.1 mm) - circle(d: bore + 0.1 mm) }
+  ring = extrude(plan, width)
+  sketch groove_plan on xy(width) { groove = circle(d: outside - 9 mm) - circle(d: bore + 9 mm) }
+  groove = cut(groove_plan, depth: 2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

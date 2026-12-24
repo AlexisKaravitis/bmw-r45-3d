@@ -1,0 +1,15 @@
+partdown 3
+part "Valve spring retainer" {
+  material "Forged steel" (density: 7850 kg/m3)
+  color "#8d9196"
+  made by turn
+  param side: count = 1 in -1..1 "Estimated: 1 is the inlet at the back, -1 the exhaust at the front"
+  param lean = 29 deg in 25..35 deg "Estimated: lean from the cylinder axis"
+
+  param cap_d = 31 mm in 28..33 mm "Estimated: retainer diameter"
+  frame high = place(origin: [159.73 mm + 132.8 mm * cos(lean), side * 132.8 mm * sin(lean), 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  sketch cap_plan on high { ring = circle(d: cap_d) - circle(d: 7.1 mm) }
+  retainer = extrude(cap_plan, 4 mm)
+  frame line = place(origin: [159.73 mm, 0, 0], z: [cos(lean), side * sin(lean), 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,112 @@
+partdown 3
+part "Frame" {
+  material "Steel tube, painted" (density: 7850 kg/m3)
+  color "#161719"
+  made by bend then weld then coat
+  // rough: tubes are drawn solid, so the weight is stated
+  mass 14 kg
+  param tube_h = 37 mm in 30..42 mm "Estimated: from photos, +/- 3 mm: oval tube, seen from the side"
+  param tube_w = 26 mm in 22..32 mm "Estimated: oval tube, seen from the front"
+  param head_od = 66 mm in 60..70 mm "Estimated: steering head outside"
+  param bearing_seat = 52 mm in 51.9..52.1 mm "Published: head bearing outside, 28 x 52 x 16 (parts fiche)"
+  param rail_x = 112 mm in 100..120 mm "Estimated: half the spacing of the lower rails"
+  param rake = 27 deg in 26..29 deg "Estimated: rake, from a spec database (63 degrees head angle) and photos"
+  frame head_low = place(origin: [0, -319.8398 mm, 738.2208 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+  // Steering head
+  sketch head_plan on head_low { tube_o = circle(d: head_od) }
+  head = extrude(head_plan, 162 mm)
+  // Left loop of oval tube, from the middle of the lower rail forward and up to the head
+  sketch rail_front on xz(-100 mm) { oval = slot(from: [rail_x, 212 mm - (tube_h - tube_w) / 2], to: [rail_x, 212 mm + (tube_h - tube_w) / 2], width: tube_w) }
+  front_l = sweep(rail_front, along: [[rail_x, 100 mm, 212 mm], [rail_x, -104 mm, 212 mm], [rail_x, -106 mm, 340 mm], [106 mm, -140 mm, 490 mm], [92 mm, -190 mm, 626 mm], [22 mm, -292 mm, 768 mm]], bend: 44 mm)
+  // The same rail to the rear and up past the swinging arm pivot
+  rear_l = sweep(rail_front, along: [[rail_x, 100 mm, 212 mm], [rail_x, 346 mm, 212 mm], [108.5 mm, 430 mm, 262 mm], [138 mm, 452 mm, 328 mm], [138 mm, 452 mm, 410 mm], [106 mm, 452 mm, 500 mm], [106 mm, 452 mm, 610 mm]], bend: 40 mm)
+  // Top tube back to the head
+  top_l = tube(along: [[106 mm, 452 mm, 606 mm], [106 mm, 440 mm, 642 mm], [50 mm, 332 mm, 660 mm], [20 mm, -240 mm, 815 mm]], d: 28 mm, bend: 26 mm)
+  loop_r = mirror(front_l + rear_l + top_l, across: yz)
+  // Cross tubes
+  cross_rear = tube(along: [[-114 mm, 356 mm, 214 mm], [114 mm, 356 mm, 214 mm]], d: 25 mm)
+  cross_top = tube(along: [[-106 mm, 452 mm, 590 mm], [106 mm, 452 mm, 590 mm]], d: 22 mm)
+  cross_tank = tube(along: [[-48 mm, 200 mm, 706 mm], [48 mm, 200 mm, 706 mm]], d: 20 mm)
+  // Lug for the tank's hold-down stud
+  sketch lug_plan on xy(698 mm) { lug = rect(30 mm, 44 mm, center: [0, 178 mm], corner: 6 mm) - circle(d: 10 mm, center: [0, 170 mm]) }
+  tank_lug = extrude(lug_plan, 5 mm)
+  // Gusset plates behind the steering head
+  sketch gusset_plan on yz(16 mm) { plate = polygon([[-300 mm, 764 mm], [-250 mm, 822 mm], [-150 mm, 794 mm], [-250 mm, 706 mm]], corner: 8 mm) }
+  gusset_l = extrude(gusset_plan, 4 mm)
+  // Swinging arm pivot plate
+  sketch pivot_plan on yz(125.5 mm) { plate = polygon([[398 mm, 332 mm], [398 mm, 394 mm], [440 mm, 408 mm], [464 mm, 394 mm], [464 mm, 330 mm]], corner: 12 mm) }
+  pivot_plate_l = extrude(pivot_plan, 26.4 mm)
+  // Engine mounts on the lower rails
+  sketch mount_plan on yz(100 mm) { mounts = polygon([[4 mm, 212 mm], [18 mm, 246 mm], [46 mm, 246 mm], [60 mm, 212 mm]], corner: 8 mm) + polygon([[238 mm, 212 mm], [252 mm, 245 mm], [280 mm, 245 mm], [294 mm, 212 mm]], corner: 8 mm) }
+  mounts_l = extrude(mount_plan, 25.2 mm)
+  // Ears that carry the centre stand hinge
+  sketch ear_plan on yz(104.5 mm) { ear = slot(from: [362 mm, 214 mm], to: [372 mm, 178 mm], width: 32 mm) - circle(d: 12.3 mm, center: [372 mm, 178 mm]) }
+  ear_l = extrude(ear_plan, 7 mm)
+  // Stop that the folded centre stand rests against, and the hook plate for its spring
+  sketch rest_plan on yz(92 mm) { rest = polygon([[410 mm, 189.15 mm], [424 mm, 189.15 mm], [430 mm, 250 mm], [408 mm, 236 mm]], corner: 2 mm) }
+  stand_rest_l = extrude(rest_plan, 14 mm)
+  sketch hook_plan on yz(105 mm) { plate = rect(13 mm, 16 mm, center: [344.5 mm, 195 mm], corner: 3 mm) }
+  hook_plate_l = extrude(hook_plan, 6 mm)
+  // Stop for the lowered centre stand
+  sketch down_plan on yz(97 mm) { block = rect(11 mm, 16 mm, center: [343.5 mm, 198 mm], corner: 1 mm) }
+  stand_stop_l = extrude(down_plan, 10 mm)
+  sketch peg_plan on yz(44 mm) { peg = circle(d: 6 mm, center: [344.3 mm, 194 mm]) }
+  hook_peg_l = extrude(peg_plan, 62 mm)
+  // Lugs for the rider's footrests, welded to the rear of the loop
+  sketch rest_plan_l on yz(112 mm) { lug = polygon([[366 mm, 246 mm], [366 mm, 296 mm], [404 mm, 296 mm], [446 mm, 289 mm], [450 mm, 256 mm], [410 mm, 246 mm]], corner: 4 mm) }
+  rest_lug_l = extrude(rest_plan_l, 23 mm)
+  plates_r = mirror(rest_lug_l + gusset_l + pivot_plate_l + mounts_l + ear_l + stand_rest_l + hook_plate_l + stand_stop_l + hook_peg_l, across: yz)
+  // Side stand bracket under the left rail: one ear with two stop pegs and a spring peg
+  frame side_ear_at = place(origin: [124.8537 mm, 15 mm, 178.7916 mm], z: [-0.853659, 0, -0.520828], x: [0, 1, 0])
+  sketch side_ear_plan on side_ear_at { ear = circle(d: 28 mm) + rect(28 mm, 42 mm, center: [0, -21 mm]) + slot(from: [0, 0], to: [-19.9 mm, 26.4 mm], width: 18 mm) + slot(from: [0, -8 mm], to: [30 mm, -14.2 mm], width: 18 mm) + slot(from: [0, -10 mm], to: [-18.9 mm, -23.3 mm], width: 16 mm) }
+  side_ear = extrude(side_ear_plan, 12 mm, down: true)
+  sketch side_peg_plan on side_ear_at { pegs = circle(d: 10 mm, center: [-19.9 mm, 26.4 mm]) + circle(d: 10 mm, center: [30 mm, -14.2 mm]) }
+  side_pegs = extrude(side_peg_plan, 14 mm)
+  sketch side_hook_plan on side_ear_at { hook = circle(d: 6 mm, center: [-18.9 mm, -23.3 mm]) }
+  side_hook = extrude(side_hook_plan, 39.2 mm)
+  side_tap = hole(side_ear_at, at: [0, 0], thread: "M12", depth: 12 mm)
+  // Stops for the peg on the lower yoke, reached just past the published 42 degrees of lock
+  param lock = 42.3 deg in 41..43 deg "Published: about 42 degrees of steering lock (BMW manual)"
+  let stop_at = lock + 14.363 deg
+  sketch stop_plan on head_low { stops = slot(from: [30 mm * sin(stop_at), -30 mm * cos(stop_at)], to: [44 mm * sin(stop_at), -44 mm * cos(stop_at)], width: 12 mm) + slot(from: [-30 mm * sin(stop_at), -30 mm * cos(stop_at)], to: [-44 mm * sin(stop_at), -44 mm * cos(stop_at)], width: 12 mm) }
+  steering_stops = extrude(stop_plan, 12 mm, from: 1 mm)
+  // Bearing seats and the stem bore
+  sketch seat_plan on head_low { seat = circle(d: bearing_seat) }
+  sketch stem_plan on head_low { hole_o = circle(d: 44 mm) }
+  stem_bore = cut(stem_plan, both: true, depth: 420 mm)
+  low_seat = cut(seat_plan, both: true, depth: 32.4 mm)
+  frame head_high = place(origin: [0, -246.2933 mm, 882.5638 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+  sketch seat_h_plan on head_high { seat = circle(d: bearing_seat) }
+  high_seat = cut(seat_h_plan, depth: 16.2 mm)
+  // Shallow relief that lets the brake rod past at full bump
+  sketch relief_plan on yz(-137.6 mm) { relief = rect(46 mm, 26 mm, center: [452 mm, 302 mm], corner: 6 mm) }
+  rod_relief = cut(relief_plan, depth: 20 mm)
+  // Pivot and engine bolt holes
+  pivot_bore = cut(along: [[-160 mm, 424 mm, 355 mm], [160 mm, 424 mm, 355 mm]], d: 24.2 mm)
+  bolt_front = cut(along: [[-140 mm, 32 mm, 236 mm], [140 mm, 32 mm, 236 mm]], d: 14 mm)
+  bolt_rear = cut(along: [[-140 mm, 266 mm, 236 mm], [140 mm, 266 mm, 236 mm]], d: 14 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 424 mm, 355 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame engine = place(origin: [0, 36 mm, -30 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_front_at = place(origin: [0, 32 mm, 236 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_rear_at = place(origin: [0, 266 mm, 236 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame stand_hook = place(origin: [0, 344.3 mm, 194 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame side_pivot = place(origin: [117 mm, 15 mm, 174 mm], z: [-0.853659, 0, -0.520828], x: [0, 1, 0])
+  // Tapped holes for the footrests and the pillion plates
+  frame rest_l = place(origin: [135 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame rest_r = place(origin: [-135 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  rest_tap_l = hole(rest_l, at: [380 mm, 285 mm], thread: "M12", depth: 22 mm)
+  rest_tap_r = hole(rest_r, at: [380 mm, -285 mm], thread: "M12", depth: 22 mm)
+  rest_tap_2_l = hole(rest_l, at: [439 mm, 273 mm], thread: "M10", depth: 22 mm)
+  rest_tap_2_r = hole(rest_r, at: [439 mm, -273 mm], thread: "M10", depth: 22 mm)
+  frame tray_l = place(origin: [93 mm, 452 mm, 505 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame tray_r = place(origin: [-93 mm, 452 mm, 505 mm], z: [1, 0, 0], x: [0, 0, 1])
+  tray_tap_l = hole(tray_l, at: [[0, 0], [22 mm, 0]], thread: "M6", depth: 14 mm)
+  tray_tap_r = hole(tray_r, at: [[0, 0], [22 mm, 0]], thread: "M6", depth: 14 mm)
+  frame plate_l = place(origin: [151.9 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame plate_r = place(origin: [-151.9 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  plate_taps_l = hole(plate_l, at: [[412 mm, 390 mm], [452 mm, 388 mm]], thread: "M8", depth: 18 mm)
+  plate_taps_r = hole(plate_r, at: [[412 mm, -390 mm], [452 mm, -388 mm]], thread: "M8", depth: 18 mm)
+  frame stand_pivot = place(origin: [0, 372 mm, 178 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

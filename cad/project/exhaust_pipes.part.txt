@@ -1,0 +1,15 @@
+partdown 3
+part "Exhaust pipes and crossover" {
+  material "Chromed steel" (density: 7850 kg/m3)
+  color "#dde1e4"
+  made by bend then weld then coat
+  // rough: drawn solid, so the weight is stated
+  mass 3.4 kg
+  param pipe_d = 35 mm in 32..36 mm "Estimated: outside, from 32 x 1.5 printed in the manual and 35 mm sold headers"
+  // Centreline scaled from photos, +/- 8 mm
+  left_pipe = tube(along: spline([[212 mm, -86 mm, 380 mm], [209 mm, -124 mm, 376 mm], [196 mm, -163 mm, 342 mm], [187 mm, -177 mm, 296 mm], [181 mm, -160 mm, 246 mm], [174 mm, -95 mm, 208 mm], [165 mm, 25 mm, 196 mm], [155 mm, 158 mm, 191 mm], [148 mm, 283 mm, 190 mm], [148 mm, 368 mm, 212 mm]]), d: pipe_d)
+  right_pipe = tube(along: spline([[-212 mm, -48 mm, 380 mm], [-209 mm, -92 mm, 378 mm], [-198 mm, -148 mm, 350 mm], [-187 mm, -176 mm, 298 mm], [-181 mm, -160 mm, 246 mm], [-174 mm, -95 mm, 208 mm], [-165 mm, 25 mm, 196 mm], [-155 mm, 158 mm, 191 mm], [-148 mm, 283 mm, 190 mm], [-148 mm, 368 mm, 212 mm]]), d: pipe_d)
+  // One crossover, as fitted up to 09/1980
+  crossover = tube(along: [[-146 mm, 270 mm, 184 mm], [-110 mm, 270 mm, 176 mm], [110 mm, 270 mm, 176 mm], [146 mm, 270 mm, 184 mm]], d: 30 mm, bend: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

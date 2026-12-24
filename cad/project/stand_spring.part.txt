@@ -1,0 +1,16 @@
+partdown 3
+part "Stand return spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#c4c7ca"
+  made by form as "Spring winding"
+  param coil_end = 70 mm in 40..90 mm "Estimated: hook to the far end of the coil"
+  param wire = 2.2 mm in 1.8..3 mm "Estimated: wire"
+  // rough: the coil keeps its length and the hook rod slides in it, because parts can't stretch here
+  coil = tube(along: helix(d: 10.8 mm, pitch: 3.4 mm, turns: (coil_end - 14 mm) / 3.4 mm, about: place(origin: [0, 0, 13 mm], z: [0, 0, 1], x: [1, 0, 0])), d: wire)
+  sketch cap_plan on xy(10 mm) { cap = circle(d: 13 mm) }
+  cap = extrude(cap_plan, 3 mm)
+  sketch eye_plan on yz(-2 mm) { eye = circle(d: 12 mm) + rect(5 mm, 11 mm, center: [0, 6 mm]) - circle(d: 6.4 mm) }
+  eye = extrude(eye_plan, 4 mm)
+  frame eye_at = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
