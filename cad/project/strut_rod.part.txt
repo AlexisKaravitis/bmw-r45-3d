@@ -15,6 +15,10 @@ part "Spring strut rod and top cover" {
   sketch eye_plan on yz(-13 mm) { eye_o = circle(d: 30 mm, center: [0, length]) }
   eye_body = extrude(eye_plan, 26 mm)
   eye_bore = cut(along: [[-20 mm, 0, length], [20 mm, 0, length]], d: 12.2 mm)
+  // Dust tube that slides over the damper
+  sketch tube_plan on xy(176 mm) { tube_o = circle(d: 42 mm) - circle(d: 40.6 mm) }
+  dust_tube = extrude(tube_plan, 79 mm)
+  color dust_tube "#1b1c1e"
   color seat "#1b1c1e"
   color neck "#1b1c1e"
   color eye_body "#1b1c1e"

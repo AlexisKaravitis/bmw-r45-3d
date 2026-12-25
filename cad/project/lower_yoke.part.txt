@@ -1,7 +1,7 @@
 partdown 3
 part "Lower fork yoke and stem" {
   material "7075-T6"
-  color "#4a4d50"
+  color "#b3b6b7"
   made by forge then machine as "Forged light alloy"
   or made by machine, material "7075-T6"
   param face_z = 501 mm in 480..530 mm "Published: machined face 190 below the fork tube tops (BMW manual)"

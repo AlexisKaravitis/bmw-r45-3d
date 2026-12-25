@@ -257,7 +257,7 @@ export const SYSTEMS = [
           [
             'carbs',
             'Carburettors',
-            'carburettor',
+            'carburettor carb_cable',
             1,
             [330, 120, 60],
             'Two Bing constant-depression carburettors. Airflow lifts a slide inside, so the throat opens only as far as the engine can use.',
@@ -463,7 +463,15 @@ export const SYSTEMS = [
               ['Highest gross weight', '398 kg', 'm'],
             ],
           ],
-          ['rearframe', 'Rear frame', 'rear_frame', 2, [0, 60, 420], 'Bolts to the main frame, and carries the seat and the tops of the struts.', []],
+          [
+            'rearframe',
+            'Rear frame',
+            'rear_frame lift_handle',
+            2,
+            [0, 60, 420],
+            'Bolts to the main frame, and carries the seat and the tops of the struts. The bar on the left is the handle for lifting the bike onto its stand.',
+            [],
+          ],
           [
             'stands',
             'Stands',
@@ -476,7 +484,7 @@ export const SYSTEMS = [
           [
             'rests',
             'Footrests',
-            'footrest footrest_rubber pillion_bracket',
+            'footrest footrest_rubber pillion_bracket pillion_rubber',
             2,
             [260, 120, -120],
             'For the rider and passenger. Their shapes are estimates placed from photos.',
@@ -537,10 +545,10 @@ export const SYSTEMS = [
           [
             'bars',
             'Handlebar and controls',
-            'handlebar bar_clamp bar_cap grip lever lever_blade master_cylinder brake_piston switch_housing mirror',
+            'handlebar bar_clamp bar_cap grip lever lever_blade master_cylinder brake_reservoir brake_piston switch_housing throttle_housing throttle_cable clutch_cable cable_adjuster switch_lead mirror',
             2,
             [0, -300, 560],
-            'Clutch on the left, front brake on the right.',
+            'Clutch on the left, front brake on the right, with the round fluid pot used until September 1980. The yellow switch works the lights and the red one stops the engine.',
             [
               ['Tube', '22 mm', 'm'],
               ['Brake piston', '13 mm', 'm'],

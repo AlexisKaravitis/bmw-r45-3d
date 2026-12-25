@@ -1,0 +1,16 @@
+partdown 3
+part "Lifting handle" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#1b1c1e"
+  made by bend then weld then coat
+  // On the left below the seat, from the factory side photo, +/- 5 mm: to lift the bike on its centre stand
+  param rod_d = 11 mm in 9..14 mm "Estimated: rod diameter"
+  rod = tube(along: [[121 mm, 592 mm, 655 mm], [145 mm, 588 mm, 652 mm], [146 mm, 560 mm, 639 mm], [146 mm, 430 mm, 639 mm], [145 mm, 418 mm, 667 mm]], d: rod_d, bend: 14 mm)
+  // Lug on the seat rail, with its bolt
+  sketch lug_plan on yz(115.8 mm) { lug = slot(from: [580 mm, 658 mm], to: [604 mm, 660 mm], width: 20 mm) }
+  lug = extrude(lug_plan, 5.2 mm)
+  sketch bolt_plan on yz(121 mm) { head = ngon(6, across: 13 mm, center: [606 mm, 660 mm]) }
+  bolt = extrude(bolt_plan, 6 mm)
+  color bolt "#b5b9bd"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -11,10 +11,11 @@ A full-size 1978 to 1981 BMW R45 you can ride, hear, repaint, take apart and loo
 | ![The engine running](docs/img/engine.jpg) | ![Riding](docs/img/ride.jpg) |
 | ![Cut open](docs/img/cut.jpg) | ![Taken apart](docs/img/apart.jpg) |
 | ![The dash](docs/img/dash.jpg) | ![The front brake](docs/img/brake.jpg) |
+| ![The brake lever, fluid pot and grip](docs/img/controls.jpg) | ![The engine and its covers](docs/img/engine-side.jpg) |
 
 ## What it does
 
-- **Explore:** 363 solid CAD parts at full size. Choose any part to see what it does and which of its sizes are known. An eight-step tour explains the engine and the shaft drive.
+- **Explore:** 378 solid CAD parts at full size. Choose any part to see what it does and which of its sizes are known. An eight-step tour explains the engine and the shaft drive.
 - **Garage:** period colours or your own, a custom EU number plate, badge, side cover text and fitted parts. Saves a picture.
 - **Ride:** a road by day, dusk or night, with working lights, dials, warning lamps, trip meter and mirrors. Times 0 to 100 km/h with 35 or 27 hp.
 - **Engine:** pistons, valves, chain and gears at the right ratios, in slow motion if you like.

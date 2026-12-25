@@ -16,6 +16,8 @@ part "Spring strut damper" {
   // Three-position spring adjuster
   sketch cam_plan on xy(seat_z - 14 mm) { collar = circle(d: 60 mm) - spin(rect(6 mm, 9 mm, center: [29 mm, 0]), count: 6) }
   adjuster = extrude(cam_plan, 14 mm)
+  // Hand lever for the spring adjuster
+  preload_lever = tube(along: [[18 mm, 20 mm, seat_z - 7 mm], [28 mm, 34 mm, seat_z - 7 mm], [32 mm, 66 mm, seat_z - 11 mm]], d: 7 mm, bend: 10 mm)
   rod_bore = cut(along: [[0, 0, 30 mm], [0, 0, 170 mm]], d: 14 mm)
   eye_bore = cut(along: [[-20 mm, 0, 0], [20 mm, 0, 0]], d: 12.2 mm)
   color eye_body "#a7abae"

@@ -3,9 +3,15 @@ part "Handlebar grip" {
   material "Rubber" (density: 1150 kg/m3)
   color "#1c1c1d"
   bought
-  designation "Grip, 22 mm bar"
+  designation "Ribbed grip, 22 mm bar, closed end"
   param side: count = 1 in -1..1 "Estimated: 1 is the left side, -1 the right"
-  grip_body = tube(along: [[side * 225 mm, -209.52 mm, 982.05 mm], [side * 319 mm, -184.6 mm, 953.8 mm]], d: 33 mm)
-  bore = cut(along: [[side * 212 mm, -213 mm, 986 mm], [side * 340 mm, -179 mm, 947.5 mm]], d: 23 mm)
+  // Shape from the rider's view of a 1978 bike, +/- 3 mm: collar at the switches, ribs along it and a closed, thicker end
+  frame half_at = place(origin: [side * 216.639 mm, -211.762 mm, 984.604 mm], z: [-0.23717, side * 0.96883, side * 0.07137], x: [side * 0.28816, 0, 0.95759])
+  sketch half on half_at { wall = polygon([[11.5 mm, 0 mm], [22 mm, 0 mm], [22 mm, 3.6 mm], [19.4 mm, 6.5 mm], [17.6 mm, 12 mm], [16.5 mm, 20 mm], [16.1 mm, 32 mm], [16.5 mm, 107 mm], [18.2 mm, 108.5 mm], [18.2 mm, 115 mm], [16.6 mm, 116.5 mm], [0 mm, 116.5 mm], [0 mm, 113 mm], [11.5 mm, 113 mm]], corner: [0, 1.2 mm, 1.2 mm, 6 mm, 14 mm, 20 mm, 30 mm, 0, 0.8 mm, 1.6 mm, 1 mm, 0, 0, 0]) }
+  grip_body = revolve(half, axis: y)
+  // Grooves between the ribs
+  frame flute_at = place(origin: [side * 315.442 mm, -185.385 mm, 954.873 mm], z: [side * 0.92773, 0.24767, -0.27917], x: [side * 0.28816, 0, 0.95759])
+  sketch flute_plan on flute_at { grooves = spin(rect(4.4 mm, 2 mm, center: [17.1 mm, 0]), count: 24) }
+  flutes = cut(flute_plan, depth: 94 mm)
   frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
 }

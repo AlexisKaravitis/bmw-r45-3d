@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { pose, valveOpen, SPRING_HOME, pistonX, CRANK_Z, YL, YR } from './motion.js';
-import { unzip, points, normals, indices } from './unpack.js';
+import { unzip, points, normals, fineNormals, indices } from './unpack.js';
 import { createScene } from './scene.js';
-import { reflections, smooth, createSettle } from './studio.js';
+import { reflections, createSettle } from './studio.js';
 import { STOCK, DIAL } from './garage.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z),
@@ -13,11 +13,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z),
 
 // ---------- finishes ----------
 const CHROME =
-  'exhaust_pipes silencer handlebar mirror stanchion exhaust_nut exhaust_clamp tank_cap headlight_lens strut_rod headlight_bracket air_hose'.split(
-    ' ',
-  );
-const SHINY =
-  /^(exhaust_pipes|silencer|handlebar|mirror|stanchion|tank|front_mudguard|headlight\w*|side_cover_\w|tail\w*|rocker_cover|seat|rear_mudguard|fork_leg\w*|instruments|dash_shell)$/;
+  'exhaust_pipes silencer handlebar mirror stanchion exhaust_nut exhaust_clamp headlight_lens strut_rod headlight_bracket air_hose'.split(' ');
 const CASTINGS = 'crankcase cylinder head front_cover timing_cover top_cover sump gearbox_case gearbox_cover rear_drive airbox rocker_cover'.split(
   ' ',
 );
@@ -43,9 +39,15 @@ function finish(file, color, mat, G) {
           : { color: G.paint, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.04 },
     );
   else if (color === '#ece9e2') Object.assign(o, G.matt ? { color: G.stripe, roughness: 0.62 } : { color: G.stripe, roughness: 0.4, clearcoat: 1 });
-  else if (file === 'seat') Object.assign(o, { color: G.seat, roughness: 0.8 });
+  else if (file === 'seat' && color !== '#8d9195') Object.assign(o, { color: G.seat, roughness: 0.8 });
   else if (color === '#e6eef2') Object.assign(o, { color: '#dfe7ec', metalness: 0.8, roughness: 0.2, clearcoat: 1 });
-  else if (/e8850c|e8920f|b3121c|c8261e|2f9a4a|2f6fd0/.test(color))
+  else if (file === 'brake_reservoir' && /e6e1cd|cdbb7c/.test(color)) {
+    // milky plastic: it lets some light through, so its shaded side stays bright
+    const t = color === '#cdbb7c' ? '#d6c896' : '#ebe7d8';
+    Object.assign(o, { color: t, roughness: 0.38, clearcoat: 0.4, emissive: t, emissiveIntensity: 0.12 });
+  } else if (/^(upper_yoke|lower_yoke|bar_clamp|bar_cap)$/.test(file)) Object.assign(o, { color: '#9da1a4', metalness: 0.7, roughness: 0.56 });
+  else if (/^#(b9bdc0|8d9195|c9ccce|c9cccf|c3b27a|a7abae|b5b9bd)$/.test(color)) Object.assign(o, { metalness: 0.88, roughness: 0.32 });
+  else if (/e8850c|e8920f|b3121c|d23a26|c8261e|2f9a4a|2f6fd0/.test(color))
     Object.assign(o, { roughness: 0.22, clearcoat: 1, emissive: c, emissiveIntensity: 0.08 });
   else if (color === '#161719') Object.assign(o, { color: G.frame, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.12 });
   else if (/ubber|vinyl/.test(mat) || /tyre|seat$|boot|grip/.test(file)) Object.assign(o, { roughness: 0.86 });
@@ -160,12 +162,11 @@ export async function createViewer(canvas, onProgress) {
   model.parts.forEach((q, i) => {
     const info = model.files[q.f] || { m: '', p: [] },
       meshes = [];
-    for (const [color, nv, ni, a, b, c, w] of q.p) {
+    for (const [color, nv, ni, a, b, c, w, fine] of q.p) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(points(B, a, nv, q.b), 3));
-      g.setAttribute('normal', new THREE.BufferAttribute(normals(B, b, nv), 4, true));
+      g.setAttribute('normal', new THREE.BufferAttribute((fine ? fineNormals : normals)(B, b, nv), 4, true));
       g.setIndex(new THREE.BufferAttribute(indices(B, c, ni, w), 1));
-      if (SHINY.test(q.f)) smooth(g);
       const m = new THREE.Mesh(g);
       m.matrixAutoUpdate = false;
       m.castShadow = m.receiveShadow = true;

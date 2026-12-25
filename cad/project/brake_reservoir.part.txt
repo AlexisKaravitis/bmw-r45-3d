@@ -1,0 +1,26 @@
+partdown 3
+part "Brake fluid reservoir" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#e6e1cd"
+  bought
+  designation "Round reservoir with screw lid, bikes to 09/1980"
+  param pot_d = 48 mm in 42..56 mm "Estimated: from photos, +/- 4 mm: diameter of the pot"
+  param lid_d = 53 mm in 46..58 mm "Estimated: from photos, +/- 4 mm: diameter of the lid"
+  // Cream plastic pot: the fluid shows through as the darker lower part
+  sketch fluid_plan on xy(997.05 mm) { pot = circle(d: pot_d, center: [-160 mm, -271 mm]) }
+  fluid = extrude(fluid_plan, 12.5 mm)
+  sketch pot_plan on xy(1009.55 mm) { pot = circle(d: pot_d - 0.5 mm, center: [-160 mm, -271 mm]) }
+  pot = extrude(pot_plan, 9 mm)
+  color fluid "#cdbb7c"
+  // Black lid with a ribbed edge and three screws
+  sketch lid_plan on xy(1018.5 mm) { lid = circle(d: lid_d, center: [-160 mm, -271 mm]) - move(spin(rect(2.4 mm, 1.7 mm, center: [lid_d / 2, 0]), count: 40), by: [-160 mm, -271 mm]) }
+  lid = extrude(lid_plan, 10 mm)
+  sketch dish_plan on xy(1028.5 mm) { dish = circle(d: lid_d - 9 mm, center: [-160 mm, -271 mm]) }
+  dish = cut(dish_plan, depth: 1.2 mm)
+  sketch screw_plan on xy(1027.2 mm) { heads = move(spin(circle(d: 7 mm, center: [15.5 mm, 0]), count: 3), by: [-160 mm, -271 mm]) }
+  screws = extrude(screw_plan, 1.8 mm)
+  color lid "#1b1c1e"
+  color dish "#1b1c1e"
+  color screws "#a7abae"
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

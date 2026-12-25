@@ -1,0 +1,15 @@
+partdown 3
+part "Clutch cable adjuster" {
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 250 MPa)
+  color "#b5b9bd"
+  bought
+  designation "Adjuster screw with lock ring, M8"
+  // Sits against the lug on the left switch housing
+  screw = tube(along: [[162.9 mm, -257 mm, 984 mm], [146 mm, -257 mm, 984 mm]], d: 8 mm)
+  frame knurl_at = place(origin: [162.9 mm, -257 mm, 984 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  sketch lock_plan on knurl_at { ring = circle(d: 14 mm) - spin(rect(2 mm, 1.2 mm, center: [7 mm, 0]), count: 20) }
+  lock_ring = extrude(lock_plan, 3.5 mm)
+  sketch head_plan on knurl_at { head = circle(d: 13 mm) - spin(rect(2 mm, 1.2 mm, center: [6.5 mm, 0]), count: 18) }
+  head = extrude(head_plan, 9 mm, from: 5 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

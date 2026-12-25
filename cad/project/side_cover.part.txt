@@ -12,11 +12,10 @@ part "Side cover" {
   rim = fillet(edges(panel.end), 5 mm)
   hollow = shell(open: panel.start, wall: thick)
   // Two rows of slanted air slots
-  sketch slot_plan on yz(x) { slots = slot(from: [355.60 mm, 614 mm], to: [373.40 mm, 580 mm], width: 6 mm) + slot(from: [379.10 mm, 569 mm], to: [396.40 mm, 536 mm], width: 6 mm) + slot(from: [367.35 mm, 614 mm], to: [385.15 mm, 580 mm], width: 6 mm) + slot(from: [390.85 mm, 569 mm], to: [408.15 mm, 536 mm], width: 6 mm) + slot(from: [379.10 mm, 614 mm], to: [396.90 mm, 580 mm], width: 6 mm) + slot(from: [402.60 mm, 569 mm], to: [419.90 mm, 536 mm], width: 6 mm) + slot(from: [390.85 mm, 614 mm], to: [408.65 mm, 580 mm], width: 6 mm) + slot(from: [414.35 mm, 569 mm], to: [431.65 mm, 536 mm], width: 6 mm) + slot(from: [402.60 mm, 614 mm], to: [420.40 mm, 580 mm], width: 6 mm) + slot(from: [426.10 mm, 569 mm], to: [443.40 mm, 536 mm], width: 6 mm) }
+  sketch slot_plan on yz(x) { slots = slot(from: [355.60 mm, 614 mm], to: [373.40 mm, 580 mm], width: 7.4 mm) + slot(from: [379.10 mm, 569 mm], to: [396.40 mm, 536 mm], width: 7.4 mm) + slot(from: [367.35 mm, 614 mm], to: [385.15 mm, 580 mm], width: 7.4 mm) + slot(from: [390.85 mm, 569 mm], to: [408.15 mm, 536 mm], width: 7.4 mm) + slot(from: [379.10 mm, 614 mm], to: [396.90 mm, 580 mm], width: 7.4 mm) + slot(from: [402.60 mm, 569 mm], to: [419.90 mm, 536 mm], width: 7.4 mm) + slot(from: [390.85 mm, 614 mm], to: [408.65 mm, 580 mm], width: 7.4 mm) + slot(from: [414.35 mm, 569 mm], to: [431.65 mm, 536 mm], width: 7.4 mm) + slot(from: [402.60 mm, 614 mm], to: [420.40 mm, 580 mm], width: 7.4 mm) + slot(from: [426.10 mm, 569 mm], to: [443.40 mm, 536 mm], width: 7.4 mm) }
   slots = cut(slot_plan, both: true, depth: 40 mm)
-  // Plate for the model name, left blank
-  sketch badge_plan on yz(x + 11 mm) { plate = rect(76 mm, 18 mm, center: [499 mm, 562 mm], corner: 3 mm) }
-  badge = extrude(badge_plan, 2 mm)
-  color badge "#c4c8ca"
+  // Crease under the top edge
+  sketch crease_plan on yz(x + 13 mm) { line = stroke([[330 mm, 632.5 mm], [420 mm, 634.5 mm], [600 mm, 630.5 mm]], width: 2.2 mm) }
+  crease = cut(crease_plan, depth: 1.9 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

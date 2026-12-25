@@ -27,6 +27,8 @@ part "Carburettor" {
   neck = extrude(neck_plan, 20 mm)
   sketch bowl_plan on xy(-54 mm) { disc = circle(d: 50 mm, center: [x, y0 + 38 mm]) }
   bowl = extrude(bowl_plan, 32.4 mm)
+  // Arm that holds the two cables
+  cable_arm = tube(along: [[190 mm, 95 mm, 36 mm], [203 mm, 95 mm, 36 mm], [207 mm, y0 + 27 mm, 38 mm]], d: 8 mm, bend: 6 mm)
   // Throttle spindle and lever on the outside
   sketch spindle_plan on yz(x + 18 mm) { rod = circle(d: 9 mm, center: [y0 + 17 mm, 0]) }
   spindle = extrude(spindle_plan, 12 mm)

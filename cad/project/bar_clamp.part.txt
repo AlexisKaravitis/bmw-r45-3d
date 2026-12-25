@@ -1,7 +1,7 @@
 partdown 3
 part "Handlebar clamp, lower half" {
   material "A356 cast aluminium" (density: 2680 kg/m3)
-  color "#4a4d50"
+  color "#b3b6b7"
   made by forge then machine
   or made by machine, material "6061-T6"
   param width = 24 mm in 18..32 mm "Estimated: clamp width"

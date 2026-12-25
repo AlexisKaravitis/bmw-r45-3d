@@ -96,69 +96,6 @@ export function reflections(renderer) {
   };
 }
 
-// ---------- smooth normals: the file keeps them to half a degree, which shows as dents in chrome ----------
-export function smooth(g, limit = 0.9) {
-  const p = g.attributes.position,
-    n = g.attributes.normal,
-    ix = g.index.array,
-    N = p.count,
-    cell = new Map(),
-    group = new Int32Array(N).fill(-1),
-    reps = [],
-    old = V(0, 0, 0),
-    a = V(0, 0, 0),
-    b = V(0, 0, 0),
-    c = V(0, 0, 0),
-    e = V(0, 0, 0),
-    f = V(0, 0, 0),
-    k = V(0, 0, 0);
-  for (let i = 0; i < N; i++) {
-    const key = Math.round(p.getX(i) * 25) + ',' + Math.round(p.getY(i) * 25) + ',' + Math.round(p.getZ(i) * 25);
-    let l = cell.get(key);
-    if (!l) cell.set(key, (l = []));
-    old.fromBufferAttribute(n, i);
-    let hit = -1;
-    for (const r of l)
-      if (n.getX(r) * old.x + n.getY(r) * old.y + n.getZ(r) * old.z > 0.97) {
-        hit = group[r];
-        break;
-      }
-    if (hit < 0) {
-      hit = reps.length;
-      reps.push(V(0, 0, 0));
-    }
-    group[i] = hit;
-    l.push(i);
-  }
-  for (let t = 0; t < ix.length; t += 3) {
-    const q = [ix[t], ix[t + 1], ix[t + 2]];
-    a.fromBufferAttribute(p, q[0]);
-    b.fromBufferAttribute(p, q[1]);
-    c.fromBufferAttribute(p, q[2]);
-    f.copy(b).sub(a).cross(e.copy(c).sub(a));
-    if (f.lengthSq() < 1e-12) continue;
-    f.normalize();
-    for (let j = 0; j < 3; j++) {
-      a.fromBufferAttribute(p, q[j]);
-      e.fromBufferAttribute(p, q[(j + 1) % 3])
-        .sub(a)
-        .normalize();
-      k.fromBufferAttribute(p, q[(j + 2) % 3])
-        .sub(a)
-        .normalize();
-      reps[group[q[j]]].addScaledVector(f, Math.acos(Math.max(-1, Math.min(1, e.dot(k)))));
-    }
-  }
-  const o = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    old.fromBufferAttribute(n, i).normalize();
-    a.copy(reps[group[i]]).normalize();
-    if (!(a.dot(old) > limit)) a.copy(old);
-    a.toArray(o, i * 3);
-  }
-  g.setAttribute('normal', new THREE.BufferAttribute(o, 3));
-}
-
 // ---------- while nothing moves: many pictures with the lights shifted a little each time, averaged into one ----------
 export function createSettle(renderer, scene, camera, sun, fixed) {
   const type =

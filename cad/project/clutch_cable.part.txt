@@ -1,0 +1,10 @@
+partdown 3
+part "Clutch cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Clutch cable, from the lever to the gearbox"
+  // rough: drawn as far as the dash, where it disappears underneath
+  cable = tube(along: spline([[142.72 mm, -254.47 mm, 977.49 mm], [130 mm, -259 mm, 973 mm], [110 mm, -267 mm, 966 mm], [86 mm, -279 mm, 960 mm], [60 mm, -288 mm, 958 mm]]), d: 6.4 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

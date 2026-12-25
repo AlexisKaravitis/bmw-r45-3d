@@ -13,9 +13,12 @@ part "Lever perch" {
   ear_top = extrude(ear_plan, ear_t)
   sketch ear_low_plan on xy(978.6 mm) { ear = slot(from: [side * 200 mm, -228 mm], to: [side * 200 mm, -268 mm], width: 20 mm) }
   ear_low = extrude(ear_low_plan, ear_t, down: true)
-  // Boss for the mirror
-  sketch boss_plan on xy(988 mm) { boss = circle(d: 16 mm, center: [side * 198 mm, -204 mm]) }
-  boss = extrude(boss_plan, 20 mm)
+  // Flat-topped block over the ears, with the thread for the mirror at its outer front corner
+  sketch block_plan on xy(989.4 mm) { block = rect(25.5 mm, 26 mm, center: [side * 199.75 mm, -235 mm], corner: 3 mm) }
+  block = extrude(block_plan, 14.6 mm)
+  frame boss_at = place(origin: [side * 206.0636545 mm, -239.3514608 mm, 992.2192466 mm], z: [side * -0.1111720290, 0.3232621982, 0.9397565276], x: [side * 0.9937756763, 0.0293867732, 0.1074538165])
+  sketch boss_plan on boss_at { boss = circle(d: 17 mm) }
+  boss = extrude(boss_plan, 16 mm)
   bore = cut(along: [[side * 150 mm, -234 mm, 988 mm], [side * 212 mm, -213 mm, 986 mm]], d: 22 mm)
   bore_2 = cut(along: [[side * 205 mm, -215.4 mm, 986.2 mm], [side * 325 mm, -183 mm, 952 mm]], d: 22 mm)
   // Slit and screw that clamp the perch to the bar
@@ -26,7 +29,8 @@ part "Lever perch" {
   frame screw_at = place(origin: [side * 184 mm, -206.8 mm, 992 mm], z: [0, 0, 1], x: [1, 0, 0])
   clear_hole = hole(screw_at, at: [0, 0], d: 5.4 mm, depth: 5 mm)
   tap = hole(screw_at, at: [0, 0], thread: "M5", depth: 18 mm)
-  mirror_tap = hole(boss.end, at: [side * 198 mm, -204 mm], thread: "M10", depth: 14 mm)
+  frame boss_top = place(origin: [side * 204.2849020 mm, -234.1792656 mm, 1007.2553511 mm], z: [side * -0.1111720290, 0.3232621982, 0.9397565276], x: [side * 0.9937756763, 0.0293867732, 0.1074538165])
+  mirror_tap = hole(boss_top, at: [0, 0], thread: "M10", depth: 14 mm)
   pivot_hole = cut(along: [[side * 200 mm, -268 mm, 960 mm], [side * 200 mm, -268 mm, 1000 mm]], d: 8.1 mm)
   // Two tapped holes for the master cylinder or the switch housing
   frame end_at = place(origin: [side * 176 mm, -225.2 mm, 987.2 mm], z: [-side * 0.947083, -0.319641, 0.032556], x: [side * 0.030834, 0.010406, 0.999470])

@@ -20,6 +20,11 @@ part "Crankcase" {
   sketch flank_plan on yz(half_w - 2 mm) { flank = rect(210 mm, 38 mm, center: [6 mm, 526 mm]) }
   flank_l = extrude(flank_plan, 23 mm)
   flank_r = mirror(flank_l, across: yz)
+  // Raised frame round each cylinder foot
+  sketch foot_l_plan on yz(half_w - 0.5 mm) { ring = rect(150 mm, 146 mm, center: [-2 mm, 408 mm], corner: 16 mm) - rect(117.4 mm, 99.4 mm, center: [-offset / 2, crank_z], corner: 14.6 mm) }
+  foot_l = extrude(foot_l_plan, 4 mm)
+  sketch foot_r_plan on yz(-half_w + 0.5 mm) { ring = rect(172 mm, 146 mm, center: [offset / 2 + 3 mm, 408 mm], corner: 16 mm) - rect(117.4 mm, 99.4 mm, center: [offset / 2, crank_z], corner: 14.6 mm) }
+  foot_r = extrude(foot_r_plan, 4 mm, down: true)
   // Crank chamber
   sketch chamber_plan on xz(48 mm) { room = rect(2 * half_w - 18 mm, 148 mm, center: [0, crank_z - 3 mm], corner: 30 mm) }
   chamber = cut(chamber_plan, depth: 96 mm)

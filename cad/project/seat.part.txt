@@ -28,10 +28,25 @@ part "Dual seat" {
   // Channel underneath for the mudguard and the wheel at full bump
   sketch channel_plan on yz { room = rect(480 mm, 160 mm, center: [770 mm, 677 mm], corner: 14 mm) }
   channel = cut(channel_plan, both: true, depth: 130 mm)
-  // Pleats across the top and a raised strap between them
-  sketch pleat_plan on xy(745 mm) { lines = repeat(rect(400 mm, 4 mm), at: row(from: [0, 420 mm], to: [0, 636 mm], count: 9)) + repeat(rect(400 mm, 4 mm), at: row(from: [0, 736 mm], to: [0, 898 mm], count: 7)) }
+  // Pleats across the top, down to a stitched line on each side, like the photos
+  sketch pleat_plan on xy(745 mm) { lines = repeat(rect(236 mm, 4 mm), at: row(from: [0, 420 mm], to: [0, 636 mm], count: 9)) + repeat(rect(236 mm, 4 mm), at: row(from: [0, 736 mm], to: [0, 898 mm], count: 7)) }
   pleats = offset(body.sides, by: -2.2 mm, within: pleat_plan)
+  sketch stitch_plan on yz {
+    front = stroke([[368 mm, 790 mm], [402 mm, 722 mm], [622 mm, 722 mm], [650 mm, 790 mm]], width: 3.4 mm)
+    back = stroke([[712 mm, 800 mm], [736 mm, 733 mm], [838 mm, 736 mm], [930 mm, 850 mm]], width: 3.4 mm)
+    pleats_front = rect(3.4 mm, 78 mm, center: [420 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [447 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [474 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [501 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [528 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [555 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [582 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [609 mm, 761 mm]) + rect(3.4 mm, 78 mm, center: [636 mm, 761 mm])
+    pleats_back = rect(3.4 mm, 127 mm, center: [736 mm, 796.5 mm]) + rect(3.4 mm, 127 mm, center: [763 mm, 796.5 mm]) + rect(3.4 mm, 127 mm, center: [790 mm, 796.5 mm]) + rect(3.4 mm, 127 mm, center: [817 mm, 796.5 mm]) + rect(3.4 mm, 116.8 mm, center: [844 mm, 801.6 mm]) + rect(3.4 mm, 84.4 mm, center: [871 mm, 817.8 mm]) + rect(3.4 mm, 52 mm, center: [898 mm, 834 mm])
+    lines = front + back + pleats_front + pleats_back
+  }
+  stitches_l = offset(body.near([139 mm, 560 mm, 700 mm]), by: -2 mm, within: stitch_plan)
+  stitches_r = offset(body.near([-139 mm, 560 mm, 700 mm]), by: -2 mm, within: stitch_plan, down: true)
+  // Raised strap between the two places, with a press stud on each side
   sketch strap_plan on xy(700 mm) { strap = rect(400 mm, 34 mm, center: [0, 686 mm]) }
   strap = offset(body.sides, by: 2.5 mm, within: strap_plan)
+  sketch stud_plan on yz(139 mm) { stud = circle(d: 13 mm, center: [686 mm, 702 mm]) }
+  stud_l = extrude(stud_plan, 6 mm)
+  stud_r = mirror(stud_l, across: yz)
+  color stud_l "#8d9195"
+  color stud_r "#8d9195"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

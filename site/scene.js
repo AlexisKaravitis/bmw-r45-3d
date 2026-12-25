@@ -1,6 +1,6 @@
 // Everything around the bike: lamps that light up, day and night, the road, and the owner's plate, badge and dial faces.
 import * as THREE from 'three';
-import { drawPlate, drawBadge, drawSide, drawDial, drawSwitchRing, drawArrow, drawWall, SHAPES, DIAL } from './garage.js';
+import { drawPlate, drawBadge, drawSide, drawDial, drawSwitchRing, drawSwitchWords, drawArrow, drawWall, SHAPES, DIAL } from './garage.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z),
   D = Math.PI / 180,
   still = m => {
@@ -115,7 +115,7 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
   const lampOf = (p, c) =>
     p.file === 'headlight_lens' && c === '#e6eef2'
       ? L.head
-      : p.file === 'tail_lamp'
+      : p.file === 'tail_lamp' && c === '#b3121c'
         ? L.tail
         : p.file === 'indicator' && c === '#e8850c'
           ? L[p.name.replace(/^indicator_(.)\w+_(.)$/, '$1$2')]
@@ -227,21 +227,28 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
       hasBadge,
     );
   }
-  const sideT = canvasTex(1024, 256),
-    sideM = sheet({ map: sideT, alphaTest: 0.25 });
+  const sideT = canvasTex(1024, 320),
+    sideM = sheet({ map: sideT, alphaTest: 0.25, clearcoat: 1, clearcoatRoughness: 0.06 });
+  // the model name, straight on the paint of both side covers, where the factory photo has it
   for (const [s, n] of [
     [1, 'side_cover_l'],
     [-1, 'side_cover_r'],
+  ])
+    decal(new THREE.PlaneGeometry(100, 31.25), sideM, n, basis(V(s * 133.3, 492, 556), V(s, 0, 0), V(0, 0, 1)), () => true);
+  // the printed words on the two switch housings
+  for (const [n, o, z, x] of [
+    ['switch_housing', V(182.52, -202.153, 1000.516), V(-0.245, 0.784, 0.57), V(-0.947, -0.32, 0.033)],
+    ['throttle_housing', V(-176.364, -204.231, 1000.728), V(0.245, 0.784, 0.57), V(-0.947, 0.32, -0.033)],
   ]) {
-    const p = byName.get(n),
-      m = p?.meshes.find(m => m.userData.color === '#c4c8ca');
-    if (!m) continue;
-    m.geometry.computeBoundingBox();
-    const b = m.geometry.boundingBox,
-      c = b.getCenter(V(0, 0, 0)),
-      z = b.getSize(V(0, 0, 0)),
-      w = Math.min(z.y * 0.94, z.z * 0.8 * 4);
-    decal(new THREE.PlaneGeometry(w, w / 4), sideM, n, basis(V(s > 0 ? b.max.x + 0.3 : b.min.x - 0.3, c.y, c.z), V(s, 0, 0), V(0, 0, 1)), () => true);
+    const t = canvasTex(768, 512, c => drawSwitchWords(c, n === 'switch_housing')),
+      up = z.clone().cross(x);
+    decal(
+      new THREE.PlaneGeometry(54, 36),
+      sheet({ map: t, alphaTest: 0.2, clearcoat: 0, roughness: 0.6 }),
+      n,
+      basis(o.addScaledVector(z, 0.15), z, up),
+      () => true,
+    );
   }
   // tyre walls: a band that follows the rubber's own curve, with the size on it
   const walls = [];
@@ -405,10 +412,11 @@ export function createScene({ scene, body, camera, S, byName, sun, rim, floor, r
       [88, -318, 785, 0],
       [66, -318, 860, 0],
       [56, -326, 920, 0],
-      [20, -312, 950, 0],
-      [-60, -290, 952, 0],
-      [-120, -262, 977, 0],
-      [-150, -257, 984, 0],
+      [20, -314, 950, 0],
+      [-60, -304, 950, 0],
+      [-112, -268, 968, 0],
+      [-126, -256, 977.5, 0],
+      [-138, -254.5, 978.2, 0],
     ],
     hose = add(
       still(new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: '#17181a', roughness: 0.72, fog: false }))),

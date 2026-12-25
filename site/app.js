@@ -168,6 +168,17 @@ for (const p of parts) {
     if (p.file === 'dial_case') p.off.y -= 10;
     if (p.file === 'dash_shell') p.off.y -= 110;
     if (p.file === 'disc_carrier') p.off.x -= 90;
+    const out = Math.sign(p.c.x);
+    if (p.file === 'grip') p.off.x += out * 130;
+    if (p.file === 'mirror') p.off.set(p.off.x + out * 60, p.off.y, p.off.z + 90);
+    if (/^(switch|throttle)_housing$/.test(p.file)) p.off.set(p.off.x + out * 40, p.off.y + 130, p.off.z + 30);
+    if (p.file === 'lever_blade') p.off.set(p.off.x + out * 60, p.off.y - 60, p.off.z - 20);
+    if (p.file === 'brake_reservoir') p.off.z += 80;
+    if (p.file === 'cable_adjuster') p.off.set(p.off.x - 40, p.off.y - 50, p.off.z);
+    if (/^(throttle_cable|clutch_cable|switch_lead)$/.test(p.file)) p.off.set(p.off.x, p.off.y - 40, p.off.z - 70);
+    if (p.file === 'carb_cable') p.off.set(p.off.x, p.off.y - 30, p.off.z + 110);
+    if (/^(pillion|footrest)_rubber$/.test(p.file)) p.off.x += out * 120;
+    if (p.file === 'lift_handle') p.off.x += 150;
     if (p.file === 'caliper') p.off.x += 170;
     if (p.file === 'caliper_piston') p.off.x += p.name.endsWith('_o') ? 120 : -20;
     if (p.file === 'brake_pad') p.off.x += p.name.endsWith('_o') ? 80 : 20;
@@ -286,7 +297,7 @@ const box = it => {
   return b.isEmpty() ? new THREE.Box3().union(it.parts[0].box) : b;
 };
 // the side that some items are best seen from
-const SIDE = { dials: [0.12, 0.62, 0.77], frontbrake: [0.94, 0.12, 0.3] };
+const SIDE = { dials: [0.12, 0.62, 0.77], bars: [0.3, 0.6, 0.74], frontbrake: [0.94, 0.12, 0.3] };
 function choose(it, fly) {
   chosen = it || null;
   S.sel = new Set(it ? it.parts.map(p => p.i) : []);

@@ -268,14 +268,51 @@ export function drawBadge(cv, G, img) {
 export function drawSide(cv, G) {
   const c = cv.getContext('2d');
   cv.width = 1024;
-  cv.height = 256;
-  c.clearRect(0, 0, 1024, 256);
-  c.fillStyle = '#17181a';
+  cv.height = 320;
+  c.clearRect(0, 0, 1024, 320);
+  c.fillStyle = G.stripe;
+  c.textBaseline = 'alphabetic';
+  const t = (G.side || 'R 45').trim(),
+    m = /^R ?(\d+)$/i.exec(t);
+  if (!m) {
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    fit(c, t, 980, 230);
+    c.fillText(t, 512, 168);
+    return;
+  }
+  // a small R and tall figures, as on the bike, in this page's own letters
+  c.textAlign = 'left';
+  const put = (w, x, size, wide) => {
+    c.font = `700 ${size}px ${FONT}`;
+    const k = wide / c.measureText(w).width;
+    c.setTransform(k, 0, 0, 1, x, 0);
+    c.fillText(w, 0, 300);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  };
+  put('R', 30, 200, 190);
+  put(m[1], 250, 400, 740);
+}
+// The words on the switches: left horn, lights and indicators, right starter and engine stop.
+export function drawSwitchWords(c, left) {
+  // 768 x 512 for a face of 54 x 36 mm, so 14.2 units to the millimetre
+  const k = 768 / 54,
+    word = (t, x, y, col) => {
+      c.fillStyle = col;
+      c.font = `600 ${2.9 * k}px ${FONT}`;
+      c.fillText(t, 384 + x * k, 256 - y * k);
+    };
+  c.clearRect(0, 0, 768, 512);
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  const t = G.side || 'R 45';
-  fit(c, t, 960, 210);
-  c.fillText(t, 512, 134);
+  if (left) {
+    word('HORN', -10.5, -2.2, '#ea5a4c');
+    word('LIGHTS', 12.5, -8, '#d8b72a');
+    word('L – TURN – R', 0, -15.6, '#d9dad6');
+  } else {
+    word('START', 11, -4, '#8fa596');
+    word('ENGINE', -9, -7.4, '#d9dad6');
+  }
 }
 // Where the two dials sit on the bike, and how their needles turn. The speedometer starts at 10 km/h, where its needle rests on a stop.
 export const DIAL = {

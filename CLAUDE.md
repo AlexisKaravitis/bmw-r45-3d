@@ -23,7 +23,7 @@ Before you say something works: run `npm test`, run the page test if you touched
 | `site/index.html`, `style.css` | Page shell and styles. Colours are CSS variables with `light-dark()` |
 | `site/app.js` | The interface: tabs, panels, tour, keyboard, sound control, storage, dedication, main loop (`tick`, `loop`) |
 | `site/viewer.js` | The 3D view: finishes, springs, chain, cameras, picking, cutting, photo |
-| `site/studio.js` | Light: reflections, tone mapping, smooth normals, and the picture that refines at rest |
+| `site/studio.js` | Light: reflections, tone mapping, and the picture that refines at rest |
 | `site/scene.js` | Lamps, plate, badge, dash, brake hose, tyre walls, road, weather, mirrors |
 | `site/motion.js` | `pose()` (where every group of parts is), valve lift, `Drive` (engine, clutch, gears, road) |
 | `site/engine-voice.js` | The sound model: `Voice` (engine) and `Ears` (listener). See `docs/SOUND.md` |
@@ -55,7 +55,8 @@ More: `docs/ARCHITECTURE.md`, `docs/SOUND.md`, `docs/CAD.md`, `docs/RECIPES.md`.
 
 ## Mistakes already made
 
-- **Chrome looked dented:** meshes store normals to half a degree. `smooth()` in `studio.js` recomputes them for the files named in `SHINY` (`viewer.js`). Add shiny new parts there.
+- **Chrome looked dented:** normals worked out from the triangles, or kept to 8 bits, show in every reflection. `export.py` now takes them from the CAD surface itself, and `pack.py` keeps 16 bits for the files named in `FINE`. Add shiny new parts there.
+- **Two sets of axes:** the engine parts are drawn 36 mm further forward and 30 mm higher than they sit on the bike (`frame engine` in `frame.part.txt`). A measurement from a photo is in bike axes, so convert it before comparing.
 - **Dark rubber went black:** three's Neutral tone mapping crushes it. `studio.js` has a changed version as `CustomToneMapping`.
 - **Glow and beams in the refining picture:** they add up in linear light there, so `asLight()` in `scene.js` swaps their strength. New additive effects need the same, and `GLOW` blending so they leave alpha alone.
 - **Black or white specks:** a shader took `pow()` of a slightly negative number. Clamp first.

@@ -4,11 +4,23 @@ part "Tail and brake lamp" {
   color "#b3121c"
   bought
   designation "Tail lamp, 21 W brake light"
-  param rear_y = 1203 mm in 1185..1220 mm "Estimated: from photos, +/- 8 mm: rear end of the lamp"
-  param half_w = 78 mm in 65..95 mm "Estimated: half width"
-  // Lens, bulging to the rear
-  sketch plan on xy(675 mm) { outline = polygon([[-half_w, 1151 mm], [half_w, 1151 mm], [half_w, rear_y - 16 mm], [half_w * 0.75, rear_y - 9 mm], [half_w * 0.45, rear_y - 3 mm], [half_w * 0.15, rear_y], [-half_w * 0.15, rear_y], [-half_w * 0.45, rear_y - 3 mm], [-half_w * 0.75, rear_y - 9 mm], [-half_w, rear_y - 16 mm]], corner: [0, 0, 8 mm, 40 mm, 40 mm, 40 mm, 40 mm, 40 mm, 40 mm, 8 mm]) }
-  lamp = extrude(plan, 51 mm)
-  rim = fillet(edges(lamp.top + lamp.bottom, lamp.sides), 3 mm)
+  param rear_y = 1192 mm in 1180..1205 mm "Estimated: from the factory side photo, +/- 4 mm: rear face"
+  param half_w = 80 mm in 70..90 mm "Estimated: from a rear photo, +/- 6 mm: half width"
+  // Six-sided lens, narrower at the bottom: the lamp above, the reflector below
+  sketch lens_plan on xz(-1158 mm) { outline = polygon([[-half_w, 729 mm], [half_w, 729 mm], [half_w, 668 mm], [half_w * 0.78, 635 mm], [-half_w * 0.78, 635 mm], [-half_w, 668 mm]], corner: [9 mm, 9 mm, 8 mm, 6 mm, 6 mm, 8 mm]) }
+  lens = extrude(lens_plan, rear_y - 1158 mm, down: true)
+  rim = fillet(edges(lens.end), 4 mm)
+  // Step between lamp and reflector, and the fine ribs of the lens
+  sketch step_plan on yz { step = rect(3 mm, 2.4 mm, center: [rear_y, 671 mm]) }
+  step = cut(step_plan, both: true, depth: 200 mm)
+  sketch rib_plan on xz(-rear_y) { ribs = repeat(rect(1.2 mm, 47 mm), at: row(from: [-66 mm, 699 mm], to: [66 mm, 699 mm], count: 23)) }
+  ribs = cut(rib_plan, both: true, depth: 1.6 mm)
+  // Reflector panel, and the two screws
+  sketch reflector_plan on xz(-rear_y) { panel = polygon([[-68 mm, 665 mm], [68 mm, 665 mm], [59 mm, 641 mm], [-59 mm, 641 mm]], corner: 3 mm) }
+  reflector = extrude(reflector_plan, 0.8 mm, down: true)
+  sketch screw_plan on xz(-rear_y) { heads = circle(d: 6 mm, center: [73 mm, 676 mm]) + circle(d: 6 mm, center: [-73 mm, 676 mm]) }
+  screws = extrude(screw_plan, 1 mm, down: true)
+  color reflector "#d23a26"
+  color screws "#c9ccce"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

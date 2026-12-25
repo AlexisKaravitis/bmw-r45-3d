@@ -1,0 +1,43 @@
+Grips, controls, covers and lamps: what they were redrawn from, 25 December 2026
+----------------------------------------------------------------------------------------------------
+The whole bike was checked again against photographs. Photographs belong to others and are not in this repository; only sizes and notes are.
+None of these sizes is published. All of them are read from pictures, so each carries a margin.
+
+HOW IT WAS MEASURED
+Two side photos have a solved camera (docs/research/photo-measurements.txt): BMW's factory photo of the left side, and a photo of the right side of a 1978-80 bike. Each was flattened to true millimetres in the plane of the part, and the finished model was drawn from the same camera and laid over the photo.
+Shapes and colours come from seven photos of an R45 first registered in September 1978 that had one owner | dalmuehle.net, "Angebot BMW R 45". The dealer says that it has a wider handlebar, a later brake caliper and a braided hose, so those three were not copied
+
+GRIPS AND CONTROLS
+Grip | black rubber with 24 or so ribs along it, a collar of 44 at the switches, 33 over the ribs, a closed end of 36 | rider's view of the 1978 bike, +/-3. Number of ribs counted on the visible half, +/-3
+Lever | black, dog-leg, about 16 wide falling to 11, ball of 16 at the end ; perch turned about 20 degrees down on the bar | right-side photo and a three-quarter photo of another early bike, +/-5 and +/-5 degrees
+Left switches | horn button in a red ring, blank disc, yellow light switch, indicator switch underneath ; words HORN, LIGHTS, L-TURN-R | 1978 bike, and a close-up of a loose pair of R45/R65 switches on Kleinanzeigen
+Right switches | red engine stop, starter button ; words ENGINE, START ; round drum of the twist grip next to the collar | the same
+Fluid pot | round, cream plastic, black ribbed lid with screws ; 48 pot, 53 lid, 32 high in all | both photos, +/-4. Later bikes, from 09/1980, have a square black one | Motorworks, "Handlebar master cylinder, pre 09/1980"
+Mirror | short upright, then a long straight arm to the middle of the head | 1978 bike and the right-side photo. The factory photo shows the later, taller stem
+Yokes and bar clamps | bare alloy | rider's view of the 1978 bike
+
+TANK, SEAT, SIDES AND TAIL
+Fuel cap | black, flush, 116 flange, 92 lid, half-moon handle that folds flat, lock in the middle | 1978 bike, +/-6
+Side cover | slots 7.4 wide in two rows of five ; crease below the top edge ; "R 45" straight on the paint, 92 long, figures 29 high | factory photo, +/-2. The letters here are this page's own, not BMW's
+Seat | pleats run down the sides to a stitched line on each half ; strap between them with a press stud on each side | 1978 bike, +/-10
+Lifting handle | black rod on the left below the seat, from y 592 to y 420 at height 639 | factory photo, +/-5
+Tail lamp | six-sided lens, 160 wide and 94 high, reflector in the lower third ; rear face at y 1192, top at 731 | side from the factory photo, +/-4 ; width and height from a rear photo of a 1979 R65 (Bonhams), +/-6
+
+ENGINE SIDE
+Front cover | one raised line down the middle, plain sides, a sunk bolt on each side at engine height 506, an upright grille of three columns below it. The slots across the front in the first version were invented and are gone | right-side photo, +/-5 ; loose covers on eBay UK and Teilehandel Horbank for the back and the grille
+Rocker cover | V-shaped notch in the top edge for the plug cap, 26 wide and 36 deep ; black square of 24 round the nut | factory photo, +/-3 ; Euro MotoElectrics for the shape
+Exhaust nut | 18 short, thick teeth, 67 over them | 1978 bike, +/-3
+Plug cap | metal elbow, rubber sleeve, lead forward and in under the tank | 1978 bike and right-side photo, +/-10
+Intake ducts | long cast tubes that slope 48 degrees down and back to the hoses ; the first version had short stubs | right-side photo, +/-8
+Carburettor cables | two on each side, down from under the tank | right-side photo, +/-10. Which is throttle and which is choke is a guess
+Horn | on the right, not the left | right-side photo and two others
+
+FRONT AND REAR
+Headlight bolts | domed washers of 30 | both side photos, +/-1
+Cross plate | black, in front of the lower yoke | 1978 bike, +/-8
+Dust covers on the fork | two rings at the foot, then a smooth cone, 42 high | right-side photo, +/-4
+Footrest rubbers | thicker ends, ribs along the middle | 1978 bike, +/-4
+Struts | black tube round the rod, hand lever on the spring adjuster | 1978 bike. Length of the lever estimated
+
+STILL ESTIMATED
+Everything behind the switches and inside the twist grip ; the run of all cables once they are out of sight ; the back of the tail lamp ; how the lifting handle is fixed.

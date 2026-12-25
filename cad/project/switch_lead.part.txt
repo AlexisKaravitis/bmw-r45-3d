@@ -1,0 +1,11 @@
+partdown 3
+part "Switch lead" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Wiring from the switches"
+  param side: count = 1 in -1..1 "Estimated: 1 is the left side, -1 the right"
+  // rough: drawn as far as the dash, where it disappears underneath
+  cable = tube(along: spline([[side * 156.6 mm, -228.4 mm, 966.6 mm], [side * 145 mm, -232.5 mm, 959.5 mm], [side * 128 mm, -241 mm, 945.5 mm], [side * 112 mm, -252 mm, 940.5 mm], [side * 97 mm, -259.5 mm, 942 mm], [side * 80 mm, -263 mm, 944 mm], [side * 64 mm, -268 mm, 946 mm]]), d: 7.5 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

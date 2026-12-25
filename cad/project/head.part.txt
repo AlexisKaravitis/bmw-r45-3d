@@ -23,7 +23,7 @@ part "Cylinder head" {
   // Six big fins, cut back at the ports
   sketch fin_plan on yz(joint_x + 4 mm) {
     plate = polygon([[-98 mm, 23.6 mm], [-72.2 mm, 68.8 mm], [-31 mm, 92.4 mm], [13.8 mm, 93.5 mm], [53.3 mm, 73.1 mm], [96.3 mm, 23.6 mm], [94.6 mm, -23.6 mm], [60.2 mm, -66.6 mm], [8.6 mm, -91.4 mm], [-48.2 mm, -84.9 mm], [-89.4 mm, -36.5 mm]], corner: [69.8 mm, 70.0 mm, 70.0 mm, 70.0 mm, 70.0 mm, 55.1 mm, 65.7 mm, 70.0 mm, 70.0 mm, 66.7 mm, 70.0 mm])
-    exhaust_gap = rect(50 mm, 66 mm, center: [-109 mm, 0])
+    exhaust_gap = rect(50 mm, 72 mm, center: [-109 mm, 0])
     inlet_gap = rect(50 mm, 70 mm, center: [109 mm, 0])
     outline = plate - exhaust_gap - inlet_gap
   }

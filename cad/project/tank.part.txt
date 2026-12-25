@@ -40,10 +40,10 @@ part "Fuel tank" {
   hollow = shell(wall: wall)
   // Filler neck
   param neck_d = 44 mm in 38..54 mm "Estimated: filler opening"
-  sketch neck_plan on xy(878 mm) { ring = circle(d: neck_d + 30 mm, center: [0, -24 mm]) }
-  neck = extrude(neck_plan, 12 mm)
+  sketch neck_plan on xy(880 mm) { ring = circle(d: 125 mm, center: [0, -24 mm]) }
+  neck = extrude(neck_plan, 9 mm)
   // Recess for the cap
-  sketch recess_plan on xy(920 mm) { recess = circle(d: 66 mm, center: [0, -24 mm]) }
+  sketch recess_plan on xy(920 mm) { recess = circle(d: 119 mm, center: [0, -24 mm]) }
   recess = cut(recess_plan, depth: 32 mm)
   filler = cut(along: [[0, -24 mm, 860 mm], [0, -24 mm, 910 mm]], d: neck_d)
   // Spigots for the two fuel taps

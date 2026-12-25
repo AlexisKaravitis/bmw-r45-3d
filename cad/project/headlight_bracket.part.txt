@@ -14,12 +14,18 @@ part "Headlight bracket" {
   sketch low_plan on low_at { ring_o = circle(d: 44 mm) }
   clamp_low = extrude(low_plan, 20 mm)
   tube_bore = cut(along: [[91 mm, -390.7 mm, 727.76 mm], [91 mm, -295.4 mm, 914.9 mm]], d: 36 mm)
+  // Half of the cross plate in front of the lower yoke, from photos, +/- 8 mm
+  frame cross_at = place(origin: [0, -418.7 mm, 771.2 mm], z: [0, -cos(27 deg), sin(27 deg)], x: [1, 0, 0])
+  sketch cross_plan on cross_at { plate = polygon([[0.1 mm, -19 mm], [78 mm, -19 mm], [93 mm, -10 mm], [93 mm, 12 mm], [84 mm, 18 mm], [0.1 mm, 18 mm]], corner: [0, 10 mm, 4 mm, 4 mm, 10 mm, 0]) }
+  cross = extrude(cross_plan, 3 mm)
   // Bolt that holds the headlight
   sketch bolt_plan on yz(96 mm) { head = ngon(6, across: 13 mm, center: [-422 mm, 885 mm]) + circle(d: 1 mm, center: [-422 mm, 885 mm]) }
-  sketch washer_plan on yz(96 mm) { ring = circle(d: 20 mm, center: [-422 mm, 885 mm]) }
-  washer = extrude(washer_plan, 1.6 mm)
-  bolt_head = extrude(bolt_plan, 7 mm)
+  sketch washer_plan on yz(96 mm) { ring = circle(d: 30 mm, center: [-422 mm, 885 mm]) }
+  washer = extrude(washer_plan, 4 mm)
+  dome = fillet(edges(washer.end), 3 mm)
+  bolt_head = extrude(bolt_plan, 8 mm)
   color washer "#dde1e4"
+  color dome "#dde1e4"
   color bolt_head "#dde1e4"
   frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
 }

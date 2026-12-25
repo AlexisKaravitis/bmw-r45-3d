@@ -5,12 +5,16 @@ part "Lamp housing and plate holder" {
   made by injection_mold
   or made by print, material "ABS"
   param plate_w = 200 mm in 180..280 mm "Estimated: number plate width"
-  param half_w = 74 mm in 65..90 mm "Estimated: half width of the lamp housing"
+  param half_w = 80 mm in 70..90 mm "Estimated: from a rear photo, +/- 6 mm: half width of the lamp housing"
   // Housing from the tail loop to the lamp, scaled from photos, +/- 6 mm
-  sketch arm_plan on yz(-half_w) { arm = polygon([[1057 mm, 697 mm], [1057 mm, 719 mm], [1066 mm, 717 mm], [1111 mm, 724 mm], [1150.8 mm, 731 mm], [1150.8 mm, 668 mm], [1115 mm, 664 mm], [1060 mm, 658 mm]], corner: [0, 0, 0, 0, 3 mm, 3 mm, 0, 4 mm]) }
+  sketch arm_plan on yz(-half_w) { arm = polygon([[1057 mm, 697 mm], [1057 mm, 717 mm], [1111 mm, 724.5 mm], [1157.95 mm, 731 mm], [1157.95 mm, 636 mm], [1141 mm, 636 mm], [1116 mm, 660 mm], [1060 mm, 658 mm]], corner: [0, 6 mm, 60 mm, 2 mm, 0, 4 mm, 8 mm, 4 mm]) }
   arm = extrude(arm_plan, 2 * half_w)
   sketch neck_plan on xy(760 mm) { plan = polygon([[-46 mm, 1050 mm], [46 mm, 1050 mm], [half_w, 1106 mm], [half_w, 1160 mm], [-half_w, 1160 mm], [-half_w, 1106 mm]], corner: [0, 0, 30 mm, 0, 0, 30 mm]) }
   neck = cut(neck_plan, outside: true, depth: 200 mm)
+  // Six-sided like the lens, seen from behind
+  sketch hood_plan on xz(-1000 mm) { outline = polygon([[-half_w, 740 mm], [half_w, 740 mm], [half_w, 668 mm], [half_w * 0.78, 635 mm], [-half_w * 0.78, 635 mm], [-half_w, 668 mm]], corner: [0, 0, 8 mm, 6 mm, 6 mm, 8 mm]) }
+  hood = cut(hood_plan, outside: true, depth: 200 mm)
+  hood_edge = fillet(edges(arm.near([0, 1130 mm, 727 mm]), arm), 5 mm)
   // Plate holder, hanging behind the mudguard
   sketch holder_plan on yz(-plate_w / 2) { sheet = stroke([[1122 mm, 666 mm], [1131 mm, 634 mm], [1167 mm, 437 mm]], width: 3 mm) }
   holder = extrude(holder_plan, plate_w)

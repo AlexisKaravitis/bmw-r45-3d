@@ -14,7 +14,7 @@ part "Pillion footrest and silencer plate" {
   plate = extrude(plate_plan, plate_t)
   peg = tube(along: [[158 mm, 554 mm, 372 mm], [262 mm, 554 mm, 372 mm]], d: peg_d)
   // Gusset under the peg
-  sketch gusset_plan on xz(-550 mm) { gusset = polygon([[159 mm, 364 mm], [208 mm, 364 mm], [159 mm, 330 mm]]) }
+  sketch gusset_plan on xz(-550 mm) { gusset = polygon([[159 mm, 364 mm], [170.5 mm, 364 mm], [170.5 mm, 356 mm], [159 mm, 338 mm]]) }
   gusset = extrude(gusset_plan, 8 mm, down: true)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

@@ -1,7 +1,7 @@
 partdown 3
 part "Upper fork yoke" {
   material "7075-T6"
-  color "#4a4d50"
+  color "#b3b6b7"
   made by forge then machine
   or made by machine, material "7075-T6"
   param low_z = 667 mm in 640..690 mm "Estimated: from photos, +/- 8 mm: underside along the steering axis"

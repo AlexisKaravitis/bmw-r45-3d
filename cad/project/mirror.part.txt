@@ -8,9 +8,11 @@ part "Mirror" {
   mass 330 g
   param side: count = 1 in -1..1 "Estimated: 1 is the left side, -1 the right"
   param head_d = 118 mm in 100..126 mm "Estimated: from photos, +/- 5 mm: head diameter"
-  stem = tube(along: [[side * 198 mm, -204 mm, 995 mm], [side * 198 mm, -204 mm, 1034 mm], [side * 230 mm, -194 mm, 1112 mm], [side * 281 mm, -161 mm, 1137 mm]], d: 9.9 mm, bend: 26 mm)
+  // Short upright, then a long arm to the ball joint behind the head, like the 1978 bike
+  stem = tube(along: [[side * 206 mm, -240 mm, 987 mm], [side * 206 mm, -240 mm, 1030 mm], [side * 288 mm, -176 mm, 1133 mm], [side * 287.5 mm, -160 mm, 1137 mm]], d: 9.9 mm, bend: 12 mm)
+  joint_cup = tube(along: [[side * 289.1 mm, -167 mm, 1137 mm], [side * 286 mm, -155.4 mm, 1137 mm]], d: 16 mm)
   // why: the two mirrors on the factory photo are turned differently, and this place is the mean of both
-  frame nut_at = place(origin: [side * 198 mm, -204 mm, 1008.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_at = place(origin: [side * 206 mm, -240 mm, 1000.1 mm], z: [0, 0, 1], x: [1, 0, 0])
   sketch lock_plan on nut_at { nut = ngon(6, across: 14 mm) }
   locknut = extrude(lock_plan, 5 mm)
   // Head, facing the rider

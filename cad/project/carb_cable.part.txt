@@ -1,0 +1,14 @@
+partdown 3
+part "Carburettor cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Throttle and choke cables at the carburettor"
+  param lane: count = 0 in 0..1 "Estimated: 0 is the throttle cable, 1 the choke cable"
+  // From photos of the right side, +/- 10 mm. Same axes as the cylinder
+  cable = tube(along: spline([[84 mm, 82 mm + 12 mm * lane, 221.4 mm], [112 mm, 81 mm + 10 mm * lane, 214.5 mm], [150 mm, 85 mm + 9 mm * lane, 170 mm], [181 mm - 9 mm * lane, 91 mm + 4 mm * lane, 112 mm], [203 mm - 13 mm * lane, 95 mm, 67 mm]]), d: 5.6 mm)
+  // Metal end and adjuster on the carburettor's cable arm
+  ferrule = tube(along: [[203 mm - 13 mm * lane, 95 mm, 71 mm], [203 mm - 13 mm * lane, 95 mm, 40.15 mm]], d: 8 mm)
+  color ferrule "#b9bdc0"
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

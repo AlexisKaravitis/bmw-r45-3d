@@ -5,13 +5,21 @@ part "Hand lever" {
   made by forge then machine
   or made by machine, material "6061-T6"
   param side: count = 1 in -1..1 "Estimated: 1 is the clutch on the left, -1 the front brake on the right"
-  param blade_d = 11 mm in 9..14 mm "Estimated: blade thickness"
+  param ball_d = 16 mm in 13..19 mm "Estimated: from photos, +/- 2 mm: ball at the end"
   // Hub on the pivot bolt, with the nose that works the cable or the piston
-  sketch hub_plan on xy(979 mm) { hub = circle(d: 17 mm, center: [side * 200 mm, -268 mm]) + rect(14 mm, 19 mm, center: [side * 196.5 mm, -259 mm], corner: 2 mm) }
+  sketch hub_plan on xy(979 mm) { hub = circle(d: 18 mm, center: [side * 200 mm, -268 mm]) + rect(14 mm, 19 mm, center: [side * 196.5 mm, -259 mm], corner: 2 mm) + polygon([[side * 201 mm, -276.9 mm], [side * 212.5 mm, -286.5 mm], [side * 212.5 mm, -271.5 mm], [side * 206 mm, -261.2 mm]]) }
   hub = extrude(hub_plan, 10 mm)
-  blade = tube(along: [[side * 200 mm, -268 mm, 984 mm], [side * 218 mm, -284 mm, 983 mm], [side * 262 mm, -268 mm, 970 mm], [side * 336 mm, -248 mm, 949 mm]], d: blade_d - 1.5 mm, bend: 14 mm)
-  sketch tip_plan on xy(942 mm) { ball_o = circle(d: 15 mm, center: [side * 336 mm, -248 mm]) }
-  tip = extrude(tip_plan, 14 mm)
+  // Dog-leg blade, dropping to the ball end like the photos
+  sketch s0 on yz(side * 212.5 mm) { o = rect(15 mm, 10 mm, center: [-279 mm, 984 mm], corner: 4.4 mm) }
+  sketch s1 on yz(side * 224 mm) { o = rect(16 mm, 14 mm, center: [-284 mm, 983.6 mm], corner: 6 mm) }
+  sketch s2 on yz(side * 240 mm) { o = rect(15 mm, 16 mm, center: [-285 mm, 982 mm], corner: 6.5 mm) }
+  sketch s3 on yz(side * 266 mm) { o = rect(13.5 mm, 16 mm, center: [-279 mm, 975.5 mm], corner: 6 mm) }
+  sketch s4 on yz(side * 296 mm) { o = rect(12 mm, 14 mm, center: [-270.5 mm, 964 mm], corner: 5.5 mm) }
+  sketch s5 on yz(side * 326 mm) { o = rect(10 mm, 11 mm, center: [-262.6 mm, 951.6 mm], corner: 4.8 mm) }
+  blade = loft([s0, s1, s2, s3, s4, s5])
+  frame ball_at = place(origin: [side * 332 mm, -261 mm, 949.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch ball_plan on ball_at { half = path([0, -ball_d / 2], arc([0, ball_d / 2], through: [ball_d / 2, 0])) }
+  ball = revolve(ball_plan, axis: y)
   bore = cut(along: [[side * 200 mm, -268 mm, 960 mm], [side * 200 mm, -268 mm, 1000 mm]], d: 8.1 mm)
   frame pivot = place(origin: [side * 200 mm, -268 mm, 984 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

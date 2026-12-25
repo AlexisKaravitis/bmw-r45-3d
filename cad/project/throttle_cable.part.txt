@@ -1,0 +1,11 @@
+partdown 3
+part "Throttle cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1d"
+  bought
+  designation "Throttle cable, one for each carburettor"
+  param lane: count = 0 in 0..1 "Estimated: 1 is the lower of the two cables"
+  // rough: drawn as far as the dash, where it disappears underneath
+  cable = tube(along: spline([[-157.4 mm + 2.6 mm * lane, -226 mm + 6.5 mm * lane, 1006 mm - 3.6 mm * lane], [-147 mm + 1 mm * lane, -228.5 mm + 6.3 mm * lane, 1006.5 mm - 3.8 mm * lane], [-129 mm + 0 mm * lane, -238 mm + 4 mm * lane, 1002 mm - 6 mm * lane], [-111 mm + 0 mm * lane, -256 mm + 0.5 mm * lane, 987 mm - 7.6 mm * lane], [-88 mm + 0 mm * lane, -274 mm + 0 mm * lane, 966.5 mm - 7.5 mm * lane], [-62 mm + 0 mm * lane, -286 mm + 0 mm * lane, 958.5 mm - 7 mm * lane]]), d: 5.4 mm)
+  frame steer = place(origin: [0, -547.97 mm, 290.49 mm], z: [0, sin(27 deg), cos(27 deg)], x: [1, 0, 0])
+}

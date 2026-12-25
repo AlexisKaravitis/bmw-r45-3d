@@ -11,11 +11,19 @@ part "Front brake master cylinder" {
   barrel = tube(along: [[-186 mm, -257 mm, 984 mm], [-153 mm, -257 mm, 984 mm]], d: 20 mm)
   sketch web_plan on xy(977 mm) { web = rect(7 mm, 24 mm, center: [-171.8 mm, -247 mm]) }
   web = extrude(web_plan, 14 mm)
-  // Reservoir on top
-  sketch post_plan on xy(990 mm) { post = rect(7 mm, 12 mm, center: [-171.8 mm, -246 mm]) }
-  post = extrude(post_plan, 25 mm)
-  sketch plan on xy(1014 mm) { body = rect(62 mm, 34 mm, center: [-176 mm, -230 mm], corner: 7 mm) }
-  reservoir = extrude(plan, 14 mm)
+  // Neck and cup under the round reservoir; the cup is level on the bike, so it leans here
+  neck = tube(along: [[-164 mm, -257 mm, 984 mm], [-161.03 mm, -266.83 mm, 997.41 mm]], d: 17 mm)
+  frame cup_at = place(origin: [-160.24 mm, -270.35 mm, 996.4 mm], z: [0.111172, 0.323262, 0.939757], x: [0.993776, -0.029387, -0.107454])
+  sketch cup_plan on cup_at { cup = circle(d: 50 mm) }
+  cup = extrude(cup_plan, 14 mm)
+  // Union for the brake hose
+  frame union_at = place(origin: [-153.5 mm, -257 mm, 984 mm], z: [1, 0, 0], x: [0, 0, 1])
+  sketch union_plan on union_at { nut = ngon(6, across: 14 mm) }
+  union_nut = extrude(union_plan, 8 mm)
+  sketch ferrule_plan on union_at { ferrule = circle(d: 11 mm) }
+  ferrule = extrude(ferrule_plan, 15.5 mm)
+  color union_nut "#c3b27a"
+  color ferrule "#c9ccce"
   bore = cut(along: [[-190 mm, -257 mm, 984 mm], [-158 mm, -257 mm, 984 mm]], d: piston_d + 0.1 mm)
   bar_bore = cut(along: [[-150 mm, -234 mm, 988 mm], [-212 mm, -213 mm, 986 mm]], d: 22.6 mm)
   frame screws_at = place(origin: [-168.139 mm, -227.853 mm, 987.471 mm], z: [0.947083, -0.319641, 0.032556], x: [-0.030834, 0.010406, 0.999470])

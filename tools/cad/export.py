@@ -88,7 +88,6 @@ def paint(name,file,F):
         box(BK,r(-122.4,33),r(538.3,12.6),95.2,None,EY,EZ);box(BK,r(-122.25,31.5),r(415,230),80,95.4,EY,EZ)
     if file=='top_cover':
         box(BK,r(-15.75,245.5),r(557.1,23.8),95.2,None,EY,EZ);box(BK,r(-108.5,57),r(589,38),80,95.4,EY,EZ)
-    if file=='side_cover': box('#c4c8ca',r(499,76),r(562,18))
     if file=='tail_cowl':
         for i,(P,T) in enumerate(F):
             if np.abs(P[:,0]).max()<83.2 and P[:,1].min()>963.7 and P[:,2].min()>714 and P[:,2].max()<791.3: out[i]=BK
@@ -98,18 +97,13 @@ def paint(name,file,F):
         if file=='headlight_lens':
             cx,cz=(al[:,0].max()+al[:,0].min())/2,(al[:,2].max()+al[:,2].min())/2;R0=(al[:,0].max()-al[:,0].min())/2
             if np.hypot(P[:,0]-cx,P[:,2]-cz).min()>R0-11.3: out[i]='#dde1e4'
-        if file=='headlight_bracket' and X.min()>95.8 and X.max()>96.2: out[i]='#dde1e4'
         if file=='indicator':
             fr=al[:,1].mean()<0;e=al[:,1].min() if fr else al[:,1].max()
             if np.abs(P[:,1]-e).max()<LENS+.1: out[i]='#e8850c'
         if file=='reflector' and X.min()>np.abs(al[:,0]).max()-2.1: out[i]='#e8920f'
         if file=='rocker_cover':
             y=17 if sd>0 else 55
-            if np.abs(P[:,1]-y).max()<13.8 and np.abs(P[:,2]-380).max()<16.3 and X.min()>300: out[i]='#dde1e4' if np.hypot(P[:,1]-y,P[:,2]-380).max()<8.7 else BK
-        if file in('strut_rod','strut_body'):
-            u=np.array([0,664-718,659-377.]);u/=np.linalg.norm(u);t=(P-np.array([0,718,377.]))@u
-            if file=='strut_rod' and t.min()>254.6-32.88-1: out[i]=BK
-            if file=='strut_body' and t.max()<20.6: out[i]='#a7abae'
+            if np.abs(P[:,1]-y).max()<12.4 and np.abs(P[:,2]-380).max()<12.4 and X.min()>300: out[i]='#dde1e4' if np.hypot(P[:,1]-y,P[:,2]-380).max()<8.7 else BK
         if file=='dial':
             o=np.array([sd*67.2,-326.533,1030.92]);h=((P-o)@np.array([0,.718579,.695445])).max()
             if h>2.4: out[i]='needle'
@@ -124,6 +118,22 @@ def paint(name,file,F):
         for q in BOSS:
             for i,(P,T) in enumerate(F):
                 if np.linalg.norm(P-q,axis=1).max()<36.5: out[i]='#c4c8ca'
+    return out
+import os
+FC=json.load(open(proj+'/../face-colours.json')) if os.path.exists(proj+'/../face-colours.json') else {}
+def listed(name,F):
+    '''Colours of single faces from cad/face-colours.json, matched by centre and area.'''
+    out={}
+    if not FC.get(name): return out
+    C=[]
+    for P,T in F:
+        t=P[T];a=np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)/2;C.append(((t.mean(1)*a[:,None]).sum(0)/max(a.sum(),1e-9),a.sum()))
+    miss=0
+    for x,y,z,ar,c in FC[name]:
+        k=[np.linalg.norm(q-np.array([x,y,z]))+2*abs(math.log(max(a,1e-6)/max(ar,1e-6))) for q,a in C];i=int(np.argmin(k))
+        if k[i]<1.2: out[i]=c
+        else: miss+=1
+    if miss: print('face colours not matched',name,miss,'of',len(FC[name]))
     return out
 def labelcolor(l):
     c=Quantity_Color()
@@ -168,9 +178,16 @@ for (name,file),l in zip(uses,comps):
             N=np.zeros((n,3));v=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]])
             for k in range(3): np.add.at(N,T[:,k],v)
             L=np.linalg.norm(N,axis=1);L[L==0]=1;N/=L[:,None]
+            # better: the surface's own direction at each point, so that chrome reflects without dents
+            if t.HasUVNodes():
+                srf=BRepAdaptor_Surface(f);p0,du,dv=gp_Pnt(),gp_Vec(),gp_Vec();X=np.zeros((n,3))
+                for i in range(1,n+1):
+                    q=t.UVNode(i);srf.D1(q.X(),q.Y(),p0,du,dv);w=du.Crossed(dv);m_=w.Magnitude()
+                    if m_>1e-9: X[i-1]=w.X()/m_,w.Y()/m_,w.Z()/m_
+                g_=(X*N).sum(1);X[g_<0]*=-1;ok=np.abs(g_)>.8;N[ok]=X[ok]
             faces.append((P,T,N))
         e.Next()
-    cs=paint(name,file,[(P,T) for P,T,N in faces])
+    cs=paint(name,file,[(P,T) for P,T,N in faces]);cs.update(listed(name,[(P,T) for P,T,N in faces]))
     for i,(P,T,N) in enumerate(faces):
         g=groups.setdefault(cs.get(i,base),[[],[],[],0]);g[0].append(P);g[1].append(N);g[2].append(T+g[3]);g[3]+=len(P)
     # sharp CAD edges only: smooth joins and seams stay out of the line drawing

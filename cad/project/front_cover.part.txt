@@ -4,21 +4,45 @@ part "Front engine cover" {
   color "#b3b6b7"
   made by cast then machine as "Die casting"
   or made by machine, material "6061-T6"
-  param half_w = 94 mm in 86..98 mm "Estimated: from photos, +/- 8 mm: half the cover width"
+  param half_w = 94 mm in 86..98 mm "Estimated: from photos, +/- 6 mm: half the cover width"
   param wall = 4 mm in 3..6 mm "Estimated: wall thickness"
-  // Side outline scaled from factory photos, +/- 6 mm: foremost low down, leaning back to the top
-  sketch side_plan on yz(-half_w) { outline = polygon([[-140.2 mm, 268 mm], [-196 mm, 268 mm], [-216 mm, 284 mm], [-225 mm, 318 mm], [-227 mm, 368 mm], [-224 mm, 438 mm], [-215 mm, 510 mm], [-202 mm, 570 mm], [-186 mm, 606 mm], [-168 mm, 622 mm], [-140.2 mm, 628 mm]], corner: [0, 20 mm, 24 mm, 60 mm, 200 mm, 300 mm, 200 mm, 90 mm, 24 mm, 16 mm, 0]) }
-  body = extrude(side_plan, 2 * half_w)
-  // Rounded nose, seen from above
-  sketch top_plan on xy(700 mm) { plan = polygon([[-half_w, -140.2 mm], [-half_w, -160 mm], [-half_w + 7 mm, -180 mm], [-half_w + 26 mm, -207 mm], [-half_w + 54 mm, -224 mm], [half_w - 54 mm, -224 mm], [half_w - 26 mm, -207 mm], [half_w - 7 mm, -180 mm], [half_w, -160 mm], [half_w, -140.2 mm]], corner: [0, 40 mm, 50 mm, 40 mm, 60 mm, 60 mm, 40 mm, 50 mm, 40 mm, 0]) }
-  nose = cut(top_plan, outside: true, depth: 500 mm)
-  // Rounded corners, seen from the front
-  sketch front_plan on xz(400 mm) { oval = rect(2 * half_w, 366 mm, center: [0, 446 mm], corner: 82 mm) }
+  // Sections from the bottom up. The nose line comes from the factory side photo, +/- 4 mm, and the raised line down the middle from a 1978-80 bike
+  sketch s0 on xy(268 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -141.70 mm], [-90 mm, -145.00 mm], [-78 mm, -156.00 mm], [-50 mm, -165.50 mm], [0 mm, -172.00 mm], [50 mm, -165.50 mm], [78 mm, -156.00 mm], [90 mm, -145.00 mm], [94 mm, -141.70 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s1 on xy(271 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -141.70 mm], [-90 mm, -157.00 mm], [-78 mm, -168.00 mm], [-50 mm, -177.50 mm], [0 mm, -184.00 mm], [50 mm, -177.50 mm], [78 mm, -168.00 mm], [90 mm, -157.00 mm], [94 mm, -141.70 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s2 on xy(276 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -150.50 mm], [-90 mm, -169.50 mm], [-78 mm, -180.50 mm], [-50 mm, -190.00 mm], [0 mm, -196.50 mm], [50 mm, -190.00 mm], [78 mm, -180.50 mm], [90 mm, -169.50 mm], [94 mm, -150.50 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s3 on xy(284 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -161.50 mm], [-90 mm, -180.50 mm], [-78 mm, -191.50 mm], [-50 mm, -201.00 mm], [0 mm, -207.50 mm], [50 mm, -201.00 mm], [78 mm, -191.50 mm], [90 mm, -180.50 mm], [94 mm, -161.50 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s4 on xy(296 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -170.50 mm], [-90 mm, -189.50 mm], [-78 mm, -200.50 mm], [-50 mm, -210.00 mm], [0 mm, -216.50 mm], [50 mm, -210.00 mm], [78 mm, -200.50 mm], [90 mm, -189.50 mm], [94 mm, -170.50 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s5 on xy(312 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -176.60 mm], [-90 mm, -195.60 mm], [-78 mm, -206.60 mm], [-50 mm, -216.10 mm], [0 mm, -222.60 mm], [50 mm, -216.10 mm], [78 mm, -206.60 mm], [90 mm, -195.60 mm], [94 mm, -176.60 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s6 on xy(340 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -180.18 mm], [-90 mm, -199.18 mm], [-78 mm, -210.18 mm], [-50 mm, -219.68 mm], [0 mm, -226.18 mm], [50 mm, -219.68 mm], [78 mm, -210.18 mm], [90 mm, -199.18 mm], [94 mm, -180.18 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s7 on xy(376 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -180.73 mm], [-90 mm, -199.73 mm], [-78 mm, -210.73 mm], [-50 mm, -220.23 mm], [0 mm, -226.73 mm], [50 mm, -220.23 mm], [78 mm, -210.73 mm], [90 mm, -199.73 mm], [94 mm, -180.73 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s8 on xy(412 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -179.00 mm], [-90 mm, -198.00 mm], [-78 mm, -209.00 mm], [-50 mm, -218.50 mm], [0 mm, -225.00 mm], [50 mm, -218.50 mm], [78 mm, -209.00 mm], [90 mm, -198.00 mm], [94 mm, -179.00 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s9 on xy(446 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -175.33 mm], [-90 mm, -194.33 mm], [-78 mm, -205.33 mm], [-50 mm, -214.83 mm], [0 mm, -221.33 mm], [50 mm, -214.83 mm], [78 mm, -205.33 mm], [90 mm, -194.33 mm], [94 mm, -175.33 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s10 on xy(480 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -170.50 mm], [-90 mm, -189.50 mm], [-78 mm, -200.50 mm], [-50 mm, -210.00 mm], [0 mm, -216.50 mm], [50 mm, -210.00 mm], [78 mm, -200.50 mm], [90 mm, -189.50 mm], [94 mm, -170.50 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s11 on xy(512 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -164.53 mm], [-90 mm, -183.53 mm], [-78 mm, -194.53 mm], [-50 mm, -204.03 mm], [0 mm, -210.53 mm], [50 mm, -204.03 mm], [78 mm, -194.53 mm], [90 mm, -183.53 mm], [94 mm, -164.53 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s12 on xy(542 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -157.50 mm], [-90 mm, -176.50 mm], [-78 mm, -187.50 mm], [-50 mm, -197.00 mm], [0 mm, -203.50 mm], [50 mm, -197.00 mm], [78 mm, -187.50 mm], [90 mm, -176.50 mm], [94 mm, -157.50 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s13 on xy(570 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -149.00 mm], [-90 mm, -168.00 mm], [-78 mm, -179.00 mm], [-50 mm, -188.50 mm], [0 mm, -195.00 mm], [50 mm, -188.50 mm], [78 mm, -179.00 mm], [90 mm, -168.00 mm], [94 mm, -149.00 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s14 on xy(594 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -141.70 mm], [-90 mm, -157.22 mm], [-78 mm, -168.22 mm], [-50 mm, -177.72 mm], [0 mm, -184.22 mm], [50 mm, -177.72 mm], [78 mm, -168.22 mm], [90 mm, -157.22 mm], [94 mm, -141.70 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s15 on xy(612 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -141.70 mm], [-90 mm, -144.83 mm], [-78 mm, -155.83 mm], [-50 mm, -165.33 mm], [0 mm, -171.83 mm], [50 mm, -165.33 mm], [78 mm, -155.83 mm], [90 mm, -144.83 mm], [94 mm, -141.70 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  sketch s16 on xy(622 mm) { o = polygon([[-94 mm, -140.20 mm], [-94 mm, -141.70 mm], [-90 mm, -141.70 mm], [-78 mm, -145.00 mm], [-50 mm, -154.50 mm], [0 mm, -161.00 mm], [50 mm, -154.50 mm], [78 mm, -145.00 mm], [90 mm, -141.70 mm], [94 mm, -141.70 mm], [94 mm, -140.20 mm]], corner: [0, 0, 14 mm, 30 mm, 50 mm, 0, 50 mm, 30 mm, 14 mm, 0, 0]) }
+  body = loft([s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16])
+  // Rounded top and bottom, seen from the front
+  sketch front_plan on xz(400 mm) { oval = rect(2 * half_w, 354 mm, center: [0, 445 mm], corner: 82 mm) }
   oval = cut(front_plan, outside: true, depth: 500 mm)
   // Hollow, open at the back
   hollow = shell(open: body.near([0, -140.2 mm, 450 mm]), wall: wall)
-  // Cooling slots low on the front
-  sketch slot_plan on xz(236 mm) { slots = repeat(rect(64 mm, 5 mm, corner: 2 mm), at: row(from: [0, 326 mm], to: [0, 386 mm], count: 6)) }
-  slots = cut(slot_plan, depth: 30 mm)
+  // Bolt on each side, in its own recess
+  sketch post_plan on yz(66 mm) { post = circle(d: 25 mm, center: [-166 mm, 506 mm]) }
+  post_l = extrude(post_plan, 23 mm)
+  post_r = mirror(post_l, across: yz)
+  recess_l = cut(along: [[75 mm, -166 mm, 506 mm], [100 mm, -166 mm, 506 mm]], d: 17 mm)
+  recess_r = cut(along: [[-75 mm, -166 mm, 506 mm], [-100 mm, -166 mm, 506 mm]], d: 17 mm)
+  sketch bolt_plan on yz(74.9 mm) { head = circle(d: 11 mm, center: [-166 mm, 506 mm]) - ngon(6, across: 5 mm, center: [-166 mm, 506 mm]) }
+  bolt_l = extrude(bolt_plan, 6 mm)
+  bolt_r = mirror(bolt_l, across: yz)
+  color bolt_l "#c9ccce"
+  color bolt_r "#c9ccce"
+  // Upright grille low on each side: three columns of openings
+  sketch grille_plan on yz { openings = repeat(rect(6 mm, 26 mm, corner: 1.5 mm), at: grid(center: [-164 mm, 393 mm], count: [3, 5], step: [9.4 mm, 30 mm])) }
+  grille = cut(grille_plan, both: true, depth: 240 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

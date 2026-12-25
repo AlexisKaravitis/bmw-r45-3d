@@ -52,6 +52,13 @@ export function normals(B, at, n) {
   }
   return o;
 }
+// the same to 16 bits, for the parts that shine
+export function fineNormals(B, at, n) {
+  const q = ints(B, at, n, 3),
+    o = new Int16Array(n * 4);
+  for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) o[i * 4 + a] = (q[a * n + i] << 16) >> 16;
+  return o;
+}
 export function indices(B, at, n, w) {
   const o = new Uint32Array(n);
   let top = 0;

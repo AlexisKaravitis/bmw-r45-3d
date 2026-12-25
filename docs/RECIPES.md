@@ -16,7 +16,7 @@
 
 **A new tab.** A button in `index.html`, an entry in `PANELS`, its name in the two address lists near the end of `app.js`, and what should happen in `setMode()`.
 
-**A finish.** `finish()` in `viewer.js` picks it from the part's file name, CAD colour and material. For something shiny, add the file to `SHINY` too.
+**A finish.** `finish()` in `viewer.js` picks it from the part's file name, CAD colour and material. For something shiny, add the file to `FINE` in `tools/cad/pack.py` too and pack the model again: that keeps its reflections clean.
 
 **The dials, switch ring and warning lamps.** `drawDial()` and `drawSwitchRing()` in `garage.js` draw them, and `DIAL` there says where the dials sit and how far each needle turns. The lamps in the rev counter are small lit panels made in `scene.js`, under "the dash".
 
